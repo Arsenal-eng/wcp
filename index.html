@@ -140,7 +140,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 
 /* Tactical examples for Weytzeug move annotations */
-.tactic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tactic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .tactic-card{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:14px;padding:14px;min-width:0;box-shadow:0 4px 14px #0000000a}
 .tactic-card h4{margin:8px 0 5px;font-size:1rem}.tactic-card p{font-size:.84rem;line-height:1.45;color:var(--gray);margin:0 0 10px}
 .tactic-sticker{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:5px 9px;font-weight:900;font-size:.78rem;letter-spacing:.02em}
@@ -379,34 +379,34 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
   <h3 style="margin-top:28px">Какие ходы WGE должен распознавать</h3>
   <div class="tactic-grid interactive-tactics">
-   <article class="tactic-card" data-demo="kasparov">
-    <span class="tactic-sticker brilliant">!! · Жертва ладьи</span>
-    <h4>Каспаров — Топалов · 1999</h4>
-    <p><b>Wijk aan Zee, 4-й тур.</b> После 24.Rxd4!! белые отдают ладью за пешку и запускают охоту на чёрного короля. Теперь выбери ответ чёрных.</p>
-    <div class="tactic-board playable-tactic-board" data-position="b2r3r/k4p1p/p2q1np1/NppP4/3R1Q2/P4PPB/1PP4P/1K2R3" aria-label="Позиция после 24 Rxd4"></div>
+   <article class="tactic-card" data-demo="traxler">
+    <span class="tactic-sticker brilliant">!! · Жертва слона</span>
+    <h4>Контратака Тракслера · 5...Bxf2+!</h4>
+    <p><b>Два способа ответить на жертву.</b> Чёрные отдают слона с шахом, чтобы вытащить короля и начать атаку. Белым лучше не брать слона.</p>
+    <div class="tactic-board playable-tactic-board" data-position="r1bqk2r/pppp1Npp/2n2n2/8/2B1P3/8/PPPP1bPP/RNBQK2R" aria-label="Позиция после 5...Bxf2+ в контратаке Тракслера"></div>
     <div class="tactic-choices">
-     <button type="button" data-position="b2r3r/k4p1p/p2q1np1/N1pP4/3p1Q2/P4PPB/1PP4P/1K2R3" data-grade="? · Ошибка" data-score="Позиция белых лучше" data-class="bad" data-note="24...cxd4? Топалов взял ладью. После 25.Re7+ король попадает под длительную атаку. Именно этот практический выбор сделал жертву Каспарова знаменитой.">24...cxd4?</button>
-     <button type="button" data-position="b2r3r/5p1p/pk1q1np1/NppP4/3R1Q2/P4PPB/1PP4P/1K2R3" data-grade="! Лучшее сопротивление" data-score="Примерно равная игра" data-class="best" data-note="24...Kb6! Король уходит от тактического удара и не принимает жертву. По современному анализу это было сильнее сыгранного взятия.">24...Kb6!</button>
+     <button type="button" data-position="r1b1k2r/ppppqNpp/2n2n2/8/2B1P3/8/PPPP1bPP/RNBQ1K1R" data-grade="! Лучший практический ответ" data-score="Белые сохраняют преимущество" data-class="best" data-note="6.Kf1! Белые не берут слона, уводят короля из-под дальнейших шахов. После 6...Qe7 7.Nxh8 Bb6 чёрные получают активность, но белые сохраняют материальный перевес. Это наиболее надёжная защита.">6.Kf1! Qe7</button>
+     <button type="button" data-position="r1bqk2r/pppp1Npp/2n5/4p3/2B1n3/8/PPPP1KPP/RNBQ3R" data-grade="? · Рискованное принятие" data-score="Чёрные получают сильную атаку" data-class="bad" data-note="6.Kxf2?! Nxe4+! Белые забирают слона, но чёрные немедленно вскрывают центр шахом. Король оказывается под атакой; например, 7.Ke1? Qh4+! ведёт к дальнейшим тактическим потерям. Само взятие не проигрывает автоматически, но требует очень точной защиты.">6.Kxf2?! Nxe4+</button>
     </div>
-    <div class="tactic-result" aria-live="polite"><b>Выбери ответ чёрных</b><span>Сравни практическое решение Топалова с лучшей защитой.</span></div>
+    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>Сравни осторожное уклонение с принятием жертвы.</span></div>
     <button class="tactic-reset" type="button">↺ Reset</button>
-    <small>Партия: <a href="https://www.chess.com/news/view/25-years-ago-kasparov-topalov-1999" target="_blank" rel="noopener">разбор Chess.com</a> · <a href="https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999" target="_blank" rel="noopener">анализ ChessBase</a></small>
+    <small>Разбор: <a href="https://en.wikipedia.org/wiki/Traxler_Counterattack" target="_blank" rel="noopener">Traxler Counterattack</a> · <a href="https://www.chessreps.com/openings/traxler-counterattack" target="_blank" rel="noopener">вариант 6.Kf1</a></small>
    </article>
-   <article class="tactic-card" data-demo="fischer">
-    <span class="tactic-sticker brilliant">!! · Жертва ферзя</span>
-    <h4>Фишер — Бирн · 1956</h4>
-    <p><b>«Партия века», Нью-Йорк.</b> 13-летний Бобби Фишер сыграл 17...Be6!! и предложил ферзя. Выбери, как белые могли ответить на жертву.</p>
-    <div class="tactic-board playable-tactic-board" data-position="r3r1k1/pp3pbp/2p1b1p1/2B5/2BP4/Q1n2N2/P4PPP/3R1K1R" aria-label="Позиция после 17 Be6"></div>
+   <article class="tactic-card" data-demo="vienna">
+    <span class="tactic-sticker brilliant">!! · Жертва слона и выигрыш ферзя</span>
+    <h4>Венская партия · Giraffe Attack</h4>
+    <p><b>Ловушка на жадность.</b> После 3...Nf6 чёрные атакуют ферзя. Взятие пешки g7 позволяет провести ...Bxf2+! и заманить короля под вилку.</p>
+    <div class="tactic-board playable-tactic-board" data-position="rnbqk2r/pppp1ppp/5n2/2b1p3/4P1Q1/2N5/PPPP1PPP/R1B1KBNR" aria-label="Позиция после 3...Nf6 в Венской партии"></div>
     <div class="tactic-choices">
-     <button type="button" data-position="r3r1k1/pp3pbp/1Bp1b1p1/8/2BP4/Q1n2N2/P4PPP/3R1K1R" data-grade="? · Ошибка в партии" data-score="Преимущество чёрных" data-class="bad" data-note="18.Bxb6? Бирн принимает вызов и забирает ферзя. Фишер отвечает 18...Bxc4+! и запускает серию шахов, известную как «ветряная мельница».">18.Bxb6?</button>
-     <button type="button" data-position="r3r1k1/pp3pbp/2p1B1p1/2B5/3P4/Q1n2N2/P4PPP/3R1K1R" data-grade="! Альтернатива" data-score="Чёрные сохраняют атаку" data-class="best" data-note="18.Bxe6!? Белые не берут ферзя, а уничтожают жертвующего слона. Но после 18...Qb5+ чёрные сохраняют сильную атаку.">18.Bxe6!?</button>
+     <button type="button" data-position="rnbqk2r/pppp1ppp/5n2/2b1p3/4P3/2N2Q2/PPPP1PPP/R1B1KBNR" data-grade="! Осторожный отход" data-score="Белые избегают ловушки" data-class="best" data-note="4.Qf3! Вместо взятия g7 белые отводят ферзя и не дают чёрным провести комбинацию ...Rg8 и ...Bxf2+. Это не означает, что у белых есть дебютное преимущество, но ловушка больше не работает.">4.Qf3!</button>
+     <button type="button" data-position="rnbqk1r1/pppp1p1p/7n/4p3/4P3/2N5/PPPP3P/R1B1KB1R" data-grade="?? · Ловушка сработала" data-score="Чёрные выиграли ферзя" data-class="bad" data-note="4.Qxg7? Rg8 5.Qh6 Bxf2+! 6.Kxf2 Ng4+! 7.Ke1 Nxh6. Белые забирают пешку и гонятся за ладьёй, но промежуточный шах слоном вынуждает короля выйти, а конь выигрывает ферзя на h6.">4.Qxg7? ... 7...Nxh6</button>
     </div>
-    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>Посмотри, почему принятие жертвы оказалось опасным.</span></div>
+    <div class="tactic-result" aria-live="polite"><b>Выбери решение белых</b><span>Не хватай пешку, если за ней спрятана тактика.</span></div>
     <button class="tactic-reset" type="button">↺ Reset</button>
-    <small>Партия: <a href="https://www.chess.com/article/view/game-of-the-century-chess" target="_blank" rel="noopener">разбор Chess.com</a> · <a href="https://en.chessbase.com/newsroom/post/game-of-the-century-a-full-summary" target="_blank" rel="noopener">разбор ChessBase</a></small>
+    <small>Разбор линии: <a href="https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._e4/1...e5/2._Nc3/2...Bc5/3._Qg4" target="_blank" rel="noopener">Wikibooks · Giraffe Attack</a></small>
    </article>
   </div>
-  <p class="tactic-note">Это реальные позиции из опубликованных партий. Кнопки показывают выбранные продолжения и пояснения, а не выдают заранее заданные числа за расчёт Weytzeug. Оценки движка можно будет добавить отдельно после фактического анализа этих FEN на одинаковой глубине и с одинаковыми лимитами.</p>
+  <p class="tactic-note">Доски показывают позиции после выбранных продолжений. В Тракслере 6.Kf1! считается наиболее надёжной защитой, а 6.Kxf2?! требует точной игры. В Венской партии лучший способ не попасть в ловушку — не брать пешку g7: 4.Qxg7? позволяет комбинацию ...Bxf2+ и ...Ng4+. Иллюстрации объясняют тактические идеи, а не являются фактическими оценками Weytzeug.</p>
 
   <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
