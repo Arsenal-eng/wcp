@@ -72,34 +72,43 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 @media(max-width:620px){.analysis-demo{grid-template-columns:1fr}.variant-art{height:84px}}
 
 
-/* Expanded chess-variant gallery */
+/* Expanded chess-variant gallery: larger boards and sculpted piece set */
 .variant-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
 .variant-heading h3{margin:0 0 5px}.variant-heading p{max-width:680px;color:var(--gray);margin:0;font-size:.92rem}
-.variant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.variant-card-v2{overflow:hidden;border:1px solid #e4d8bd;border-radius:12px;background:#fffdf7;min-width:0}
-.variant-visual{padding:14px 14px 10px;background:linear-gradient(135deg,#f3ead7,#e9dfca);border-bottom:1px solid #e4d8bd;display:flex;flex-direction:column;align-items:center;gap:8px}
-.variant-board{width:min(100%,224px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:4px solid #4f392a;border-radius:4px;box-shadow:0 4px 10px #38281926;overflow:hidden}
-.variant-board.board-7{width:min(100%,196px);grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
-.variant-square{display:grid;place-items:center;position:relative;font:clamp(15px,2.4vw,25px)/1 Georgia,serif;color:#211d19}
-.variant-square.light{background:#f1e4c9}.variant-square.dark{background:#8c674b;color:#17130f}
-.variant-square .piece-white{color:#fffaf0;text-shadow:0 1px 2px #30271f,0 0 2px #30271f}
-.variant-square .piece-black{color:#252a31;text-shadow:0 1px 1px #fff5}
-.variant-square.blast{background:#d36d48!important;box-shadow:inset 0 0 0 2px #8f2f25}.variant-square.mandatory-capture{background:#e5c76d!important;box-shadow:inset 0 0 0 2px #92701b}
-.variant-square.center-goal{background:#d9bd59!important;box-shadow:inset 0 0 0 2px #8b6a16}
-.variant-square.duck-square{background:#b4c5a4!important}
-.variant-square .duck-mark{font-size:clamp(14px,2.2vw,22px)}
-.diagram-label{font-size:.76rem;color:#62584b;text-align:center;min-height:18px}
-.diagram-counter,.diagram-reserve{width:min(100%,224px);display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:#514638}
-.diagram-counter span,.diagram-reserve span{background:#fffaf0;border:1px solid #dfcfad;border-radius:5px;padding:5px 7px}
+.variant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.variant-card-v2{overflow:hidden;border:1px solid #e4d8bd;border-radius:14px;background:#fffdf7;min-width:0;box-shadow:0 5px 16px #392a1710}
+.variant-visual{padding:20px 14px 13px;background:radial-gradient(ellipse at 50% 0%,#fff9e9 0%,transparent 65%),linear-gradient(135deg,#e9dcc2,#d9c6a5);border-bottom:1px solid #d6c5a5;display:flex;flex-direction:column;align-items:center;gap:10px}
+.variant-board{width:min(100%,330px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:7px solid #51351f;border-radius:5px;background:#51351f;box-shadow:0 8px 18px #24170f40, inset 0 0 0 2px #c79b5e;overflow:hidden}
+.variant-board.board-7{width:min(100%,300px);grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
+.variant-square{display:grid;place-items:center;position:relative;overflow:hidden}
+.variant-square:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(115deg,transparent 0 7px,#fff 8px,transparent 9px 16px)}
+.variant-square.light{background:linear-gradient(145deg,#f6e8c9,#d9bd8c)}
+.variant-square.dark{background:linear-gradient(145deg,#9b7049,#68452d)}
+.variant-square .piece-icon{width:88%;height:88%;position:relative;z-index:1;filter:drop-shadow(0 2px 1px #20160f66)}
+.variant-square.blast{background:#d36d48!important;box-shadow:inset 0 0 0 3px #8f2f25}
+.variant-square.mandatory-capture{background:#e5c76d!important;box-shadow:inset 0 0 0 3px #92701b}
+.variant-square.center-goal{background:linear-gradient(145deg,#f4d875,#c79a2e)!important;box-shadow:inset 0 0 0 3px #8b6a16}
+.variant-square.duck-square{background:linear-gradient(145deg,#d2dfbd,#879e74)!important}
+.variant-square .duck-mark{font-size:clamp(22px,3vw,34px);position:relative;z-index:1;filter:drop-shadow(0 2px 1px #26351f66)}
+.diagram-label{font-size:.78rem;color:#62584b;text-align:center;min-height:18px;font-weight:600}
+.diagram-counter,.diagram-reserve{width:min(100%,330px);display:flex;justify-content:space-between;gap:8px;font-size:.75rem;color:#514638}
+.diagram-counter span,.diagram-reserve span{background:#fffaf0;border:1px solid #dfcfad;border-radius:6px;padding:6px 9px}
 .diagram-reserve{flex-direction:column;text-align:center}
-.variant-copy{padding:14px 16px 16px}
+.variant-copy{padding:16px 18px 18px}
 .variant-meta{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#8a6746;margin-bottom:5px}
-.variant-copy h4{font-size:1.08rem;line-height:1.2;color:var(--dark);margin:0 0 8px}
-.variant-copy p{font-size:.88rem;line-height:1.48;margin:0;color:#49453e}
-.rule-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
-.rule-chips span{font-size:.69rem;font-weight:700;color:#5a432f;background:#f2e7ca;border:1px solid #e6d6ad;border-radius:5px;padding:4px 7px}
+.variant-copy h4{font-size:1.12rem;line-height:1.2;color:var(--dark);margin:0 0 8px}
+.variant-copy p{font-size:.9rem;line-height:1.52;margin:0;color:#49453e}
+.rule-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.rule-chips span{font-size:.7rem;font-weight:700;color:#5a432f;background:#f2e7ca;border:1px solid #e6d6ad;border-radius:5px;padding:4px 7px}
 .variant-footnote{font-size:.78rem;color:var(--gray);margin:13px 0 0}
-@media(max-width:680px){.variant-grid{grid-template-columns:1fr}.variant-board{width:min(100%,245px)}.variant-copy p{font-size:.9rem}}
+.variant-card-v2[data-variant="atomic"] .variant-visual{background:radial-gradient(ellipse at center,#f4d2b7,#e6c6a5 70%)}
+.variant-card-v2[data-variant="duck"] .variant-visual{background:linear-gradient(135deg,#dce8d1,#c3d2b5)}
+.variant-card-v2[data-variant="threecheck"] .variant-visual{background:linear-gradient(135deg,#e4e6f0,#c9cede)}
+.variant-card-v2[data-variant="koth"] .variant-visual{background:linear-gradient(135deg,#f2e7bd,#dfcd91)}
+.variant-card-v2[data-variant="crazyhouse"] .variant-visual{background:linear-gradient(135deg,#e5d8ee,#cdbbdc)}
+.variant-card-v2[data-variant="antichess"] .variant-visual{background:linear-gradient(135deg,#e7e2dc,#c9c0b5)}
+.variant-card-v2[data-variant="horde"] .variant-visual{background:linear-gradient(135deg,#e9d8c8,#d4b69c)}
+@media(max-width:680px){.variant-grid{grid-template-columns:1fr}.variant-board{width:min(100%,330px)}.variant-board.board-7{width:min(100%,300px)}.variant-copy p{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -347,27 +356,43 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <script>
 (function(){
- const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"Ж",J:"Ж",c:"♘",C:"♘",f:"▣",F:"▣",h:"♕",H:"♕",e:"♗",E:"♗",t:"♜",T:"♜",D:"🦆","!":"×"};
+ const standard={
+  p:'<path d="M50 12c-10 0-16 7-16 16 0 7 4 12 10 15l-4 9-13 25h46L60 52l-4-9c6-3 10-8 10-15 0-9-6-16-16-16z"/><path d="M25 81h50v7H25z"/>',
+  r:'<path d="M22 13h13v13h10V13h10v13h10V13h13v28H22zM30 43h40l-5 34H35z"/><path d="M24 80h52v8H24z"/>',
+  n:'<path d="M25 81h52v7H25zM31 77c0-15 5-24 16-31-7-8-7-18 1-28 4 8 11 11 19 10-2 12-1 20 7 29 5 6 7 12 7 20z"/><circle cx="59" cy="35" r="2.8" fill="#6b4a2d"/>',
+  b:'<path d="M50 10c-12 8-16 18-11 29 3 6 8 9 11 12-12 8-17 16-18 27h36c-1-11-6-19-18-27 4-4 9-7 11-13 4-11 0-21-11-28z"/><path d="M24 81h52v8H24z"/><path d="M42 25l16 16" stroke="#6b4a2d" stroke-width="4"/>',
+  q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
+  k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
+ };
+ const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"Ж",J:"Ж",c:"C",C:"C",f:"F",F:"F",h:"H",H:"H",e:"E",E:"E",t:"T",T:"T",D:"🦆","!":"×"};
+ function pieceSvg(ch,variant){
+  const white=ch===ch.toUpperCase(), key=ch.toLowerCase();
+  if("prnbqk".includes(key)){
+   const fill=white?"url(#ivory)":"url(#obsidian)",stroke=white?"#80694a":"#080b10";
+   return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef0"/><stop offset=".48" stop-color="#e4d5b6"/><stop offset="1" stop-color="#a98c61"/></linearGradient><linearGradient id="obsidian" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68717c"/><stop offset=".45" stop-color="#252b34"/><stop offset="1" stop-color="#080b10"/></linearGradient></defs><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.5" stroke-linejoin="round">'+standard[key]+'</g><path d="M30 76h40" stroke="'+(white?"#fff8df":"#9da5ad")+'" stroke-width="2" opacity=".65"/></svg>';
+  }
+  const label=variant==="author2"?({h:"H",c:"C",e:"E",t:"T",f:"P"}[key]||glyph[ch]||ch):(glyph[ch]||ch);
+  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="customMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+(white?"#fff8df":"#69717b")+'"/><stop offset=".5" stop-color="'+(white?"#d8c49c":"#242a33")+'"/><stop offset="1" stop-color="'+(white?"#92744c":"#080b10")+'"/></linearGradient></defs><path d="M50 8 84 27v42L50 91 16 69V27z" fill="url(#customMetal)" stroke="'+(white?"#80694a":"#090c12")+'" stroke-width="3"/><path d="M50 17v65M24 31l52 37" stroke="'+(white?"#fff8df":"#aab0b8")+'" stroke-width="2" opacity=".45"/><text x="50" y="61" text-anchor="middle" font-family="Georgia,serif" font-size="'+(label.length>1?28:40)+'" font-weight="bold" fill="'+(white?"#59452d":"#e6e9ed")+'" stroke="'+(white?"#fff0ce":"#111820")+'" stroke-width=".8">'+label+'</text></svg>';
+ }
  document.querySelectorAll(".variant-board").forEach(board=>{
-   const rows=(board.dataset.board||"").split("/");
-   const variant=board.closest(".variant-card-v2")?.dataset.variant;
-   const size=rows.length===7?7:8;
-   board.classList.toggle("board-7",size===7);
-   rows.forEach((row,y)=>Array.from(row).forEach((ch,x)=>{
-     const cell=document.createElement("span");
-     cell.className="variant-square "+(((x+y)%2)?"dark":"light");
-     if(ch==="*")cell.classList.add("center-goal");
-     if(ch==="x")cell.classList.add("blast");
-     if(ch==="!")cell.classList.add("mandatory-capture");
-     if(ch==="D")cell.classList.add("duck-square");
-     if(ch!=="."&&ch!==" "&&ch!=="*"){
-       const mark=document.createElement("span");
-       if(ch==="D"){mark.className="duck-mark";mark.textContent="🦆";}
-       else {mark.className=ch===ch.toUpperCase()?"piece-white":"piece-black";mark.textContent=(variant==="author2"&&(ch==="f"||ch==="F")?(ch==="F"?"♙":"♟"):(glyph[ch]||ch));}
-       cell.appendChild(mark);
-     }
-     board.appendChild(cell);
-   }));
+  const rows=(board.dataset.board||"").split("/");
+  const variant=board.closest(".variant-card-v2")?.dataset.variant;
+  const size=rows.length===7?7:8;
+  board.classList.toggle("board-7",size===7);
+  rows.forEach((row,y)=>Array.from(row).forEach((ch,x)=>{
+   const cell=document.createElement("span");
+   cell.className="variant-square "+(((x+y)%2)?"dark":"light");
+   if(ch==="*")cell.classList.add("center-goal");
+   if(ch==="x")cell.classList.add("blast");
+   if(ch==="!")cell.classList.add("mandatory-capture");
+   if(ch==="D")cell.classList.add("duck-square");
+   if(ch!=="."&&ch!==" "&&ch!=="*"){
+    if(ch==="D"){const duck=document.createElement("span");duck.className="duck-mark";duck.textContent="🦆";cell.appendChild(duck);}
+    else if(ch==="x"||ch==="!"){const mark=document.createElement("b");mark.textContent=ch==="x"?"✹":"×";mark.style.cssText="position:relative;z-index:1;font-size:clamp(17px,2.4vw,27px);color:#fff8e9";cell.appendChild(mark);}
+    else {cell.innerHTML=pieceSvg(ch,variant);}
+   }
+   board.appendChild(cell);
+  }));
  });
 })();
 </script>
