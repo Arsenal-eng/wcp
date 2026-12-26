@@ -211,7 +211,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Царь горы · King of the Hill</h4><p>Действуют обычные шахматные правила, но появляется второй путь к победе. Достаточно безопасно привести своего короля на одну из четырёх центральных клеток: d4, e4, d5 или e5. Поэтому центр становится не просто важной зоной, а прямой целью партии.</p><div class="rule-chips"><span>4 клетки центра</span><span>Мгновенная победа</span><span>Обычный мат тоже работает</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="crazyhouse">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><div class="diagram-reserve"><span>Резерв белых: <b>♞ ♟</b></span><span>Взятые фигуры можно вернуть на доску</span></div></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><div class="diagram-reserve" data-reserve-demo></div></div>
       <div class="variant-copy"><div class="variant-meta">Фигуры возвращаются в игру</div><h4>Crazyhouse · «Дурдом»</h4><p>Взятую фигуру соперника игрок получает в резерв уже своего цвета. Вместо обычного хода её можно выставить на любую свободную клетку. Пешку нельзя поставить на первую или восьмую горизонталь. Даже почти проигранная позиция может мгновенно измениться: новая фигура появляется прямо возле короля.</p><div class="rule-chips"><span>Резерв</span><span>Выставление фигур</span><span>Тактические ловушки</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="antichess">
@@ -428,7 +428,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    D:"Утка", "!":"Маркер взятия", x:"Зона взрыва", "*":"Центр"};
   const size=initial.length, files=initial[0].length;
   let state=initial.map(r=>r.slice()), turn="white", selected=null, targets=[], last=null, inspect=null, pendingDuck=false, effectSquares=[];
+  const reserves={white:[],black:[]};let selectedReserve=null;
   const controls=document.createElement("div");controls.className="variant-controls";
+  const reserveBox=document.createElement("div");reserveBox.className="diagram-reserve";reserveBox.hidden=variant!=="crazyhouse";
   const help=document.createElement("div");help.className="variant-help";help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";
   const all=document.createElement("button");all.textContent="Все";all.className="active";
   controls.appendChild(all);
@@ -438,7 +440,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    const btn=document.createElement("button");btn.textContent=names[type]||type.toUpperCase();
    btn.addEventListener("click",()=>showPiece(type,btn));controls.appendChild(btn);
   });
-  board.after(controls,help);
+  board.after(controls,reserveBox,help);
   function side(ch){return !ch||ch==='.'||ch===' '||ch==='D'||ch==='x'||ch==='!'||ch==='*'?0:(ch===ch.toUpperCase()?1:-1);}
   function inside(r,c){return r>=0&&r<size&&c>=0&&c<files;}
   function pieceMoves(r,c,onlyGeometry=true){
@@ -502,7 +504,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    return out;
   }
   function showPiece(type,btn){
-   inspect=type;selected=null;targets=[];
+   inspect=type;selected=null;selectedReserve=null;targets=[];
    controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
    state=Array.from({length:size},()=>Array(files).fill('.'));
    let source=null;
@@ -516,11 +518,33 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   }
   function findPiece(){for(let r=0;r<size;r++)for(let c=0;c<files;c++)if(state[r][c]!=='.')return [r,c];return null;}
   function reset(){
-   state=initial.map(r=>r.slice());turn="white";selected=null;targets=[];last=null;inspect=null;pendingDuck=false;effectSquares=[];
+   state=initial.map(r=>r.slice());turn="white";selected=null;selectedReserve=null;targets=[];last=null;inspect=null;pendingDuck=false;effectSquares=[];reserves.white=[];reserves.black=[];
    controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===all));
    help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";render();
   }
   all.addEventListener("click",reset);
+  function renderReserve(){
+   if(variant!=="crazyhouse")return;
+   reserveBox.innerHTML="";
+   ["white","black"].forEach(color=>{
+    const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap";
+    const label=document.createElement("b");label.textContent=(color==="white"?"Белые":"Чёрные")+" · ";row.appendChild(label);
+    if(!reserves[color].length){const empty=document.createElement("span");empty.textContent="пусто";row.appendChild(empty);}
+    reserves[color].forEach(type=>{
+     const ch=color==="white"?type.toUpperCase():type.toLowerCase();
+     const btn=document.createElement("button");btn.type="button";btn.title="Выставить "+(names[type]||type.toUpperCase());
+     btn.style.cssText="border:1px solid #bda77f;border-radius:6px;background:#fffaf0;padding:3px 7px;cursor:pointer;min-width:34px;min-height:34px";
+     if(color!==turn)btn.disabled=true;
+     if(selectedReserve===type&&color===turn)btn.style.background="#e5c76d";
+     const svg=templates.get(ch);
+     if(svg){const holder=document.createElement("span");holder.innerHTML=svg;const icon=holder.firstElementChild;if(icon){icon.style.width="27px";icon.style.height="27px";btn.appendChild(icon);}}
+     else btn.textContent=ch;
+     btn.addEventListener("click",()=>{if(color!==turn)return;selectedReserve=type;selected=null;targets=[];help.textContent="Выбрана фигура из резерва. Нажмите на свободную клетку для выставления.";render();});
+     row.appendChild(btn);
+    });
+    reserveBox.appendChild(row);
+   });
+  }
   function render(){
    board.innerHTML="";
    for(let r=0;r<size;r++)for(let c=0;c<files;c++){
@@ -545,15 +569,26 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     }
     cell.addEventListener("click",()=>clickSquare(r,c));board.appendChild(cell);
    }
+   renderReserve();
   }
   const templates=new Map();
   [...board.querySelectorAll(".variant-square")].forEach((el,i)=>{const ch=initial[Math.floor(i/files)][i%files];if(ch!=='.'&&ch!=='*'&&ch!=='x'&&ch!=='!'&&ch!=='D'&&!templates.has(ch)){const svg=el.querySelector("svg");if(svg)templates.set(ch,svg.outerHTML);}});
   function clickSquare(r,c){
    if(inspect)return;
    const ch=state[r][c],color=side(ch);
+   if(selectedReserve){
+    if(ch!=='.')return;
+    if(selectedReserve==='p'&&(r===0||r===size-1)){help.textContent="Пешку нельзя выставить на первую или последнюю горизонталь.";return;}
+    const pocket=turn==="white"?reserves.white:reserves.black;
+    const index=pocket.indexOf(selectedReserve);if(index<0){selectedReserve=null;render();return;}
+    state[r][c]=turn==="white"?selectedReserve.toUpperCase():selectedReserve.toLowerCase();
+    pocket.splice(index,1);selectedReserve=null;turn=turn==="white"?"black":"white";
+    help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру.";
+    render();return;
+   }
    if(pendingDuck){
     if(ch!=='.')return;
-    // Утка одна: сначала убираем её с предыдущей клетки.
+    // Перед установкой удаляем все старые утки: на доске всегда ровно одна.
     for(let rr=0;rr<size;rr++)for(let cc=0;cc<files;cc++)if(state[rr][cc]==='D')state[rr][cc]='.';
     state[r][c]='D';pendingDuck=false;turn=turn==="white"?"black":"white";
     help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру.";
@@ -565,6 +600,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    }
    if(targets.some(([rr,cc])=>rr===r&&cc===c)){
     const [sr,sc]=selected, moving=state[sr][sc], captured=state[r][c];
+    if(variant==="crazyhouse"&&captured!=='.'&&captured.toLowerCase()!=='k'&&captured!=='D')reserves[turn].push(captured.toLowerCase());
     state[r][c]=moving;state[sr][sc]='.';last=[sr,sc,r,c];selected=null;targets=[];
     if(variant==="atomic"&&captured!=='.'){
      effectSquares=[];
