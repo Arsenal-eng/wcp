@@ -30,6 +30,7 @@ p{margin:8px 0}small,.muted{color:var(--gray)}
 #conclusion{background:var(--cream)}
 #sources{background:#fafafa}
 #demo{background:var(--dark);color:white}#demo h2{color:white;border-color:var(--yellow)}#demo a{color:var(--yellow)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.stat{min-height:180px}.number{font-size:3rem;line-height:1.05;font-weight:800;color:var(--brown);margin:14px 0 8px}.chart-note{margin-top:18px;padding:17px;border:1px dashed var(--line);border-radius:9px}.chart-empty{height:74px;display:flex;align-items:end;gap:10px;margin:12px 0}.chart-empty span{display:block;flex:1;background:var(--yellow);border:1px solid #e8dbb5;border-radius:5px 5px 0 0;height:18%}.chart-empty span:nth-child(2){height:36%}.chart-empty span:nth-child(3){height:26%}.chart-empty span:nth-child(4){height:50%}.chart-empty span:nth-child(5){height:42%}
 footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30px}
 @media(max-width:600px){header{padding:32px 18px 22px}main{width:calc(100% - 20px);margin-top:14px}section{padding:19px 16px}.arrow{transform:rotate(90deg);width:100%;text-align:center;line-height:1}}
 </style>
@@ -39,34 +40,34 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   <h1>WannaChess</h1>
   <p>Шахматная онлайн-платформа и собственный движок Weytzeug</p>
   <nav>
-    <a href="#intro">Исследование</a><a href="#chapter-1">Платформа</a><a href="#chapter-2">Движок</a><a href="#conclusion">Итоги</a><a href="#sources">Источники</a>
+    <a href="#intro">Цель</a><a href="#chapter-1">Платформа</a><a href="#chapter-2">Движок</a><a href="#tests">Испытания</a><a href="#conclusion">Итоги</a>
   </nav>
 </header>
 <main>
 <section id="intro">
   <div class="kicker">Исследовательский проект</div>
-  <h2>Человек + ИИ = программный продукт?</h2>
+  <h2>Человек + ИИ = WannaChess</h2>
   <div class="grid">
-    <div class="tile"><h3>Проблема</h3><strong>Эффективность совместной разработки</strong></div>
-    <div class="tile"><h3>Объект</h3><strong>Разработка ПО человеком и ИИ</strong></div>
-    <div class="tile"><h3>Предмет</h3><strong>WannaChess и Weytzeug</strong></div>
-    <div class="tile"><h3>Гипотеза</h3><strong>ИИ эффективен при контроле человека</strong></div>
-    <div class="tile"><h3>Цель</h3><strong>Создать и исследовать шахматную платформу</strong></div>
-    <div class="tile"><h3>Срок разработки</h3><strong>Около 2 недель</strong></div>
+    <div class="tile"><h3>Проблема</h3><strong>Может ли ИИ помочь создать сложное ПО?</strong></div>
+    <div class="tile"><h3>Объект</h3><strong>Совместная разработка</strong></div>
+    <div class="tile"><h3>Предмет</h3><strong>WannaChess + Weytzeug</strong></div>
+    <div class="tile"><h3>Гипотеза</h3><strong>ИИ ускоряет работу под контролем человека</strong></div>
+    <div class="tile"><h3>Цель</h3><strong>Создать и проверить платформу</strong></div>
+    <div class="tile"><h3>Срок</h3><strong>≈ 2 недели</strong></div>
   </div>
-  <div style="margin-top:18px"><span class="tag">Методы</span> Анализ · проектирование · программирование · тестирование · сравнение</div>
+  <div style="margin-top:18px"><span class="tag">Методы</span> Проектирование → разработка → тестирование → сравнение</div>
 </section>
 
 <section id="chapter-1" class="chapter">
   <div class="kicker">Глава I</div><h2>WannaChess — платформа</h2>
-  <h3>Эволюция проекта</h3>
+  <h3>Как развивался проект</h3>
   <div class="flow" aria-label="Этапы создания">
     <div class="node"><b>Офлайн-шахматы</b><small>Стартовая идея</small></div><div class="arrow">→</div>
     <div class="node"><b>Варианты</b><small>Новые режимы</small></div><div class="arrow">→</div>
     <div class="node"><b>Мультиплеер</b><small>Игра онлайн</small></div><div class="arrow">→</div>
     <div class="node primary"><b>Weytzeug</b><small>Собственный движок</small></div>
   </div>
-  <h3 style="margin-top:26px">Основные модули</h3>
+  <h3 style="margin-top:26px">Функции платформы</h3>
   <div class="grid">
     <div class="tile"><strong>♟ Игровая система</strong><small>Классические шахматы</small></div>
     <div class="tile"><strong>♜ Варианты</strong><small>Авторские правила и режимы</small></div>
@@ -75,11 +76,11 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="tile"><strong>⚙ Инструменты</strong><small>Тестирование и обучение</small></div>
     <div class="tile"><strong>♞ Weytzeug</strong><small>Собственный шахматный ИИ</small></div>
   </div>
-  <h3 style="margin-top:26px">Распределение работы</h3>
+  <h3 style="margin-top:26px">Кто что делал</h3>
   <div class="flow">
-    <div class="node"><b>Человек</b><small>Идеи · задачи · решения · проверка</small></div>
+    <div class="node"><b>Человек</b><small>Постановка задач · решения · проверка</small></div>
     <div class="arrow">+</div>
-    <div class="node"><b>ИИ</b><small>Код · анализ · поиск ошибок</small></div>
+    <div class="node"><b>ИИ</b><small>≈ 90% кода · анализ · отладка</small></div>
     <div class="arrow">→</div>
     <div class="node primary"><b>WannaChess</b><small>Совместный результат</small></div>
   </div>
@@ -87,7 +88,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <section id="chapter-2" class="chapter">
   <div class="kicker">Глава II</div><h2>Weytzeug — шахматный движок</h2>
-  <h3>Принцип работы</h3>
+  <h3>Как выбирается ход</h3>
   <div class="flow">
     <div class="node"><b>Позиция</b><small>Текущее состояние доски</small></div><div class="arrow">→</div>
     <div class="node"><b>Генерация</b><small>Легальные ходы</small></div><div class="arrow">→</div>
@@ -95,7 +96,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="node"><b>Оценка</b><small>Сравнение позиций</small></div><div class="arrow">→</div>
     <div class="node primary"><b>Лучший ход</b><small>Выбор решения</small></div>
   </div>
-  <h3 style="margin-top:26px">Что исследуется</h3>
+  <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
     <div class="tile"><strong>01 · Правила</strong><small>Легальность ходов и специальные случаи</small></div>
     <div class="tile"><strong>02 · Поиск</strong><small>Алгоритмы расчёта вариантов</small></div>
@@ -104,7 +105,36 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="tile"><strong>05 · Скорость</strong><small>Глубина, узлы, время расчёта</small></div>
     <div class="tile"><strong>06 · Проверка</strong><small>Тесты корректности и качества</small></div>
   </div>
-  <p class="muted" style="margin-top:18px">Численные результаты и графики добавляются только после проведения и фиксации измерений.</p>
+</section>
+
+<section id="tests" class="chapter">
+  <div class="kicker">Экспериментальная часть</div><h2>Результаты испытаний</h2>
+  <div class="grid stats">
+    <div class="tile stat">
+      <div class="kicker">Weytzeug vs Stockfish</div>
+      <div class="number">—</div>
+      <strong>Среднее число ходов</strong>
+      <small>Партий: — · Дата: —</small>
+    </div>
+    <div class="tile stat">
+      <div class="kicker">Weytzeug vs Weytzeug</div>
+      <div class="number">—</div>
+      <strong>Среднее число ходов</strong>
+      <small>Партий: — · Дата: —</small>
+    </div>
+    <div class="tile stat">
+      <div class="kicker">Задачи Stockfish</div>
+      <div class="number">—</div>
+      <strong>Решено задач</strong>
+      <small>Всего проверено: — · Дата: —</small>
+    </div>
+  </div>
+  <div class="chart-note">
+    <b>Сравнение результатов</b>
+    <div class="chart-empty"><span></span><span></span><span></span><span></span><span></span></div>
+    <small>Графики появятся после фиксации партий и результатов задач.</small>
+  </div>
+  <p class="muted">Важно: среднее число ходов показывает длину партий, а не силу движка. Для оценки силы отдельно учитываются победы, ничьи и поражения.</p>
 </section>
 
 <section id="conclusion">
@@ -114,11 +144,11 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="node"><b>Движок</b><small>Weytzeug</small></div><div class="arrow">+</div>
     <div class="node"><b>Совместная разработка</b><small>Человек и ИИ</small></div>
   </div>
-  <p style="margin-top:18px"><b>Главный вопрос:</b> насколько эффективна совместная разработка сложного ПО?</p>
-  <p class="muted">Окончательный вывод — по результатам тестирования.</p>
+  <p style="margin-top:18px"><b>Проверяем:</b> работоспособность платформы · качество игры · скорость движка.</p>
+  <p class="muted">Итоговый вывод — после завершения испытаний.</p>
 </section>
 
-<section id="sources">
+<section id="sources" style="display:none">
   <div class="kicker">Материалы</div><h2>Источники</h2>
   <div class="grid">
     <div class="tile"><strong>Levy Rozman</strong><small>How to Win at Chess · 2023</small><p><a href="https://www.penguinrandomhouse.com/books/719889/how-to-win-at-chess-by-levy-rozman/9781984862075/">Издатель</a></p></div>
@@ -130,9 +160,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <section id="demo">
   <div class="kicker" style="color:var(--yellow)">Демонстрация продукта</div><h2>Попробовать WannaChess</h2>
-  <p>Сканируй QR-код или открой платформу по ссылке.</p>
-  <p><a href="https://github.com/Arsenal-eng/WannaChess">Репозиторий проекта</a></p>
-  <small style="color:#ddd">Адрес работающего сайта будет добавлен после проверки.</small>
+  <p><a href="https://github.com/Arsenal-eng/WannaChess">Открыть репозиторий WannaChess →</a></p>
 </section>
 </main>
 <footer>WannaChess · Исследовательский проект</footer>
