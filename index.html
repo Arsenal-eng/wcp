@@ -430,7 +430,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   let state=initial.map(r=>r.slice()), turn="white", selected=null, targets=[], last=null, inspect=null, pendingDuck=false, effectSquares=[];
   const reserves={white:[],black:[]};let selectedReserve=null;
   const controls=document.createElement("div");controls.className="variant-controls";
-  const reserveBox=document.createElement("div");reserveBox.className="diagram-reserve";reserveBox.hidden=variant!=="crazyhouse";
+  const reserveBox=document.createElement("div");reserveBox.className="diagram-reserve";reserveBox.style.display=variant==="crazyhouse"?"flex":"none";
   const help=document.createElement("div");help.className="variant-help";help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";
   const all=document.createElement("button");all.textContent="Все";all.className="active";
   controls.appendChild(all);
@@ -546,6 +546,12 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    });
   }
   function render(){
+   if(variant==="duck"){
+    let kept=false;
+    for(let rr=0;rr<size;rr++)for(let cc=0;cc<files;cc++)if(state[rr][cc]==='D'){
+     if(kept)state[rr][cc]='.';else kept=true;
+    }
+   }
    board.innerHTML="";
    for(let r=0;r<size;r++)for(let c=0;c<files;c++){
     const ch=state[r][c],cell=document.createElement("span");
