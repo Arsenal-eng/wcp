@@ -219,7 +219,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Цель перевёрнута</div><h4>Антишахматы · Losing Chess</h4><p>Задача — не поставить мат, а избавиться от собственных фигур. Если можно взять фигуру соперника, взятие обязательно: игрок не вправе выбрать тихий ход. Побеждает тот, кто первым теряет все фигуры или остаётся без доступных ходов. Шаха и мата в обычном смысле нет.</p><div class="rule-chips"><span>Обязательное взятие</span><span>Избавиться от фигур</span><span>Без шаха и мата</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="horde">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../pp....pp/pppppppp/pppppppp/pppppppp/pppppppp"></div><span class="diagram-label">36 пешек против стандартной чёрной армии</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../PP....PP/PPPPPPPP/PPPPPPPP/PPPPPPPP/PPPPPPPP"></div><span class="diagram-label">36 пешек против стандартной чёрной армии</span></div>
       <div class="variant-copy"><div class="variant-meta">Неравные стартовые армии</div><h4>Орда · Horde</h4><p>Чёрные начинают обычной армией, а белые — 36 пешками без короля. Задачи сторон разные: белым нужно поставить мат чёрному королю, чёрным — уничтожить все пешки орды. Это проверка того, как численное преимущество и отсутствие короля меняют стратегию.</p><div class="rule-chips"><span>36 пешек</span><span>Без белого короля</span><span>Разные цели</span></div></div>
     </article>
   </div>
@@ -505,12 +505,12 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    inspect=type;selected=null;targets=[];
    controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
    state=Array.from({length:size},()=>Array(files).fill('.'));
-   let found=false;
-   for(let r=0;r<size;r++)for(let c=0;c<files;c++)if(initial[r][c]!=='.'&&initial[r][c].toLowerCase()===type){
-    if(!found){state[r][c]=initial[r][c];found=true;}
-   }
-   if(!found){help.textContent="Эта фигура отсутствует в стартовой позиции.";render();return;}
-   const pos=findPiece();targets=pieceMoves(pos[0],pos[1]);
+   let source=null;
+   for(let r=0;r<size&&!source;r++)for(let c=0;c<files;c++)if(initial[r][c]!=='.'&&initial[r][c].toLowerCase()===type){source=initial[r][c];break;}
+   if(!source){help.textContent="Эта фигура отсутствует в стартовой позиции.";render();return;}
+   const centerRow=Math.floor(size/2),centerCol=Math.floor(files/2);
+   state[centerRow][centerCol]=source.toUpperCase();
+   const pos=[centerRow,centerCol];targets=pieceMoves(pos[0],pos[1]);
    help.textContent=(names[type]||type.toUpperCase())+": подсвечены возможные направления хода.";
    render();
   }
