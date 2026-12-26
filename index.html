@@ -195,11 +195,11 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Авторская разработка WannaChess</div><h4>Авторский №2</h4><p>Семь бойцов впереди и шесть типов фигур с разными правилами. Боец ходит по диагонали вперёд, но берёт прямо; башня проходит до двух клеток в любом направлении; верблюд прыгает ходом 3+1; эпископ идёт вперёд на одну клетку и берёт по диагонали на любое расстояние; король ходит по диагонали, а берёт по прямой; помощник действует наоборот. Победа — взятие короля.</p><div class="rule-chips"><span>7×7</span><span>Верблюд 3+1</span><span>Эпископ</span><span>Помощник</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="atomic">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/..xxx.../..xxx.../..xxx.../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Красная зона — пример радиуса взрыва 3×3</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Взрыв появляется только при взятии фигуры</span></div>
       <div class="variant-copy"><div class="variant-meta">Изменено правило взятия</div><h4>Ядерные шахматы</h4><p>Каждое взятие вызывает взрыв на поле 3×3 вокруг клетки, где произошло взятие. Взявшая и взятая фигуры уничтожаются, соседние фигуры тоже исчезают, но пешки рядом с эпицентром обычно выживают. Можно выиграть, уничтожив короля соперника взрывом. Поэтому обычные защитные построения и жертвы работают совершенно иначе.</p><div class="rule-chips"><span>Взрыв 3×3</span><span>Пешки выживают рядом</span><span>Уничтожить короля</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="duck">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...D..../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Утка показана в условном примере после хода</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Утка появляется после первого хода</span></div>
       <div class="variant-copy"><div class="variant-meta">Нейтральная фигура-препятствие</div><h4>Шахматы с уткой</h4><p>После каждого хода фигурой игрок обязан поставить нейтральную утку на свободную клетку. Она блокирует клетку и проход через неё, но конь может перепрыгнуть препятствие. Шаха и мата нет: короля можно взять. Утка превращает доску в постоянно меняющийся лабиринт и может перекрывать линии атаки или спасать короля.</p><div class="rule-chips"><span>Утка 🦆</span><span>Блокирует поле</span><span>Взятие короля</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="threecheck">
@@ -207,7 +207,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Три шаха · 3-Check</h4><p>Почти все классические правила сохраняются, но каждый объявленный шах записывается в счётчик. Кто первым даст три шаха, тот выигрывает, даже если мат ещё не поставлен. Двойной шах за один ход считается как один. Мат также остаётся обычным способом победы.</p><div class="rule-chips"><span>Счётчик шахов</span><span>3 шаха = победа</span><span>Мат тоже работает</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="koth">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...**.../...**.../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Центральная зона: d4, e4, d5, e5</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Центр отмечается при входе короля</span></div>
       <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Царь горы · King of the Hill</h4><p>Действуют обычные шахматные правила, но появляется второй путь к победе. Достаточно безопасно привести своего короля на одну из четырёх центральных клеток: d4, e4, d5 или e5. Поэтому центр становится не просто важной зоной, а прямой целью партии.</p><div class="rule-chips"><span>4 клетки центра</span><span>Мгновенная победа</span><span>Обычный мат тоже работает</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="crazyhouse">
@@ -215,7 +215,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Фигуры возвращаются в игру</div><h4>Crazyhouse · «Дурдом»</h4><p>Взятую фигуру соперника игрок получает в резерв уже своего цвета. Вместо обычного хода её можно выставить на любую свободную клетку. Пешку нельзя поставить на первую или восьмую горизонталь. Даже почти проигранная позиция может мгновенно измениться: новая фигура появляется прямо возле короля.</p><div class="rule-chips"><span>Резерв</span><span>Выставление фигур</span><span>Тактические ловушки</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="antichess">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...!..../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Знак × напоминает: взятие обязательно, если доступно</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Взятие обязательно, если оно доступно</span></div>
       <div class="variant-copy"><div class="variant-meta">Цель перевёрнута</div><h4>Антишахматы · Losing Chess</h4><p>Задача — не поставить мат, а избавиться от собственных фигур. Если можно взять фигуру соперника, взятие обязательно: игрок не вправе выбрать тихий ход. Побеждает тот, кто первым теряет все фигуры или остаётся без доступных ходов. Шаха и мата в обычном смысле нет.</p><div class="rule-chips"><span>Обязательное взятие</span><span>Избавиться от фигур</span><span>Без шаха и мата</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="horde">
@@ -427,7 +427,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    {p:"Пешка",r:"Ладья",n:"Конь",b:"Слон",q:"Ферзь",k:"Король",j:"Шут",f:"Форт",c:"Кентавр",h:"Помощник",e:"Епископ",t:"Ладья (авторская)",
    D:"Утка", "!":"Маркер взятия", x:"Зона взрыва", "*":"Центр"};
   const size=initial.length, files=initial[0].length;
-  let state=initial.map(r=>r.slice()), turn="white", selected=null, targets=[], last=null, inspect=null;
+  let state=initial.map(r=>r.slice()), turn="white", selected=null, targets=[], last=null, inspect=null, pendingDuck=false, effectSquares=[];
   const controls=document.createElement("div");controls.className="variant-controls";
   const help=document.createElement("div");help.className="variant-help";help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";
   const all=document.createElement("button");all.textContent="Все";all.className="active";
@@ -516,7 +516,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   }
   function findPiece(){for(let r=0;r<size;r++)for(let c=0;c<files;c++)if(state[r][c]!=='.')return [r,c];return null;}
   function reset(){
-   state=initial.map(r=>r.slice());turn="white";selected=null;targets=[];last=null;inspect=null;
+   state=initial.map(r=>r.slice());turn="white";selected=null;targets=[];last=null;inspect=null;pendingDuck=false;effectSquares=[];
    controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===all));
    help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";render();
   }
@@ -530,6 +530,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     if(ch==='x')cell.classList.add("blast");
     if(ch==='!')cell.classList.add("mandatory-capture");
     if(ch==='D')cell.classList.add("duck-square");
+    if(effectSquares.some(([er,ec])=>er===r&&ec===c))cell.classList.add("blast");
     if(selected&&selected[0]===r&&selected[1]===c)cell.classList.add("selected");
     if(targets.some(([rr,cc])=>rr===r&&cc===c))cell.classList.add(ch==='.'?"legal-target":"legal-capture");
     if(last&&((last[0]===r&&last[1]===c)||(last[2]===r&&last[3]===c)))cell.classList.add("last-played");
@@ -550,13 +551,35 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   function clickSquare(r,c){
    if(inspect)return;
    const ch=state[r][c],color=side(ch);
+   if(pendingDuck){
+    if(ch!=='.')return;
+    state[r][c]='D';pendingDuck=false;turn=turn==="white"?"black":"white";
+    help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру.";
+    render();return;
+   }
    if(!selected){
     if(color===(turn==="white"?1:-1)){selected=[r,c];targets=pieceMoves(r,c);render();}
     return;
    }
    if(targets.some(([rr,cc])=>rr===r&&cc===c)){
-    const [sr,sc]=selected;state[r][c]=state[sr][sc];state[sr][sc]='.';last=[sr,sc,r,c];turn=turn==="white"?"black":"white";
-    selected=null;targets=[];help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру, затем клетку для хода.";render();return;
+    const [sr,sc]=selected, moving=state[sr][sc], captured=state[r][c];
+    state[r][c]=moving;state[sr][sc]='.';last=[sr,sc,r,c];selected=null;targets=[];
+    if(variant==="atomic"&&captured!=='.'){
+     effectSquares=[];
+     for(let rr=Math.max(0,r-1);rr<=Math.min(size-1,r+1);rr++)for(let cc=Math.max(0,c-1);cc<=Math.min(files-1,c+1);cc++){
+      const piece=state[rr][cc];
+      if(piece!=='.'&&piece!=='D'&&!(piece.toLowerCase()==='p'&&(rr!==r||cc!==c))){state[rr][cc]='.';effectSquares.push([rr,cc]);}
+     }
+     help.textContent="Взрыв! Фигуры в радиусе 3×3 уничтожены, соседние пешки выжили.";
+     render();setTimeout(()=>{effectSquares=[];render();},650);
+    }
+    if(variant==="duck"){
+     pendingDuck=true;help.textContent="Теперь поставьте утку на любую свободную клетку.";render();return;
+    }
+    turn=turn==="white"?"black":"white";
+    if(variant==="koth"&&moving.toLowerCase()==='k'&&r>=2&&r<=5&&c>=2&&c<=5)help.textContent="Король достиг центра! Условие победы Царя горы выполнено.";
+    else help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру, затем клетку для хода.";
+    render();return;
    }
    if(color===(turn==="white"?1:-1)){selected=[r,c];targets=pieceMoves(r,c);}else{selected=null;targets=[];}
    render();
