@@ -339,47 +339,34 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
   <h3 style="margin-top:28px">Какие ходы WGE должен распознавать</h3>
   <div class="tactic-grid interactive-tactics">
-   <article class="tactic-card" data-demo="queen">
-    <span class="tactic-sticker bad">?? · Зевок</span>
-    <h4>Ферзь под ударом ладьи</h4>
-    <p>Выбери ход белых. WGE заранее показывает учебную оценку каждого варианта.</p>
-    <div class="tactic-board playable-tactic-board" data-position="3r3k/8/8/8/8/8/3Q4/4K3" aria-label="Играбельная шахматная доска"></div>
+   <article class="tactic-card" data-demo="kasparov">
+    <span class="tactic-sticker brilliant">!! · Жертва ладьи</span>
+    <h4>Каспаров — Топалов · 1999</h4>
+    <p><b>Wijk aan Zee, 4-й тур.</b> После 24.Rxd4!! белые отдают ладью за пешку и запускают охоту на чёрного короля. Теперь выбери ответ чёрных.</p>
+    <div class="tactic-board playable-tactic-board" data-position="b2r3r/k4p1p/p2q1np1/NppP4/3R1Q2/P4PPB/1PP4P/1K2R3" aria-label="Позиция после 24 Rxd4"></div>
     <div class="tactic-choices">
-     <button type="button" data-position="3r3k/8/8/8/3Q4/8/8/4K3" data-grade="?? · Зевок" data-score="−8.7" data-class="bad" data-note="Ферзь оказался прямо на линии чёрной ладьи. После Rxd4 белые теряют ферзя.">Qd4??</button>
-     <button type="button" data-position="3r3k/8/8/8/8/8/4Q3/4K3" data-grade="✓ Хороший ход" data-score="+0.3" data-class="good" data-note="Ферзь остаётся вне прямого удара. Материального проигрыша нет.">Qe2</button>
-     <button type="button" data-position="3Q3k/8/8/8/8/8/8/4K3" data-grade="! Сильный ход" data-score="+1.4" data-class="best" data-note="Белые меняют ферзей на выгодных условиях в этой учебной позиции.">Qxd8+</button>
+     <button type="button" data-position="b2r3r/k4p1p/p2q1np1/N1pP4/3p1Q2/P4PPB/1PP4P/1K2R3" data-grade="? · Ошибка" data-score="Позиция белых лучше" data-class="bad" data-note="24...cxd4? Топалов взял ладью. После 25.Re7+ король попадает под длительную атаку. Именно этот практический выбор сделал жертву Каспарова знаменитой.">24...cxd4?</button>
+     <button type="button" data-position="b2r3r/5p1p/pk1q1np1/NppP4/3R1Q2/P4PPB/1PP4P/1K2R3" data-grade="! Лучшее сопротивление" data-score="Примерно равная игра" data-class="best" data-note="24...Kb6! Король уходит от тактического удара и не принимает жертву. По современному анализу это было сильнее сыгранного взятия.">24...Kb6!</button>
     </div>
-    <div class="tactic-result" aria-live="polite"><b>Оценка: выбери ход</b><span>Здесь появится вердикт Weytzeug.</span></div>
+    <div class="tactic-result" aria-live="polite"><b>Выбери ответ чёрных</b><span>Сравни практическое решение Топалова с лучшей защитой.</span></div>
     <button class="tactic-reset" type="button">↺ Reset</button>
+    <small>Партия: <a href="https://www.chess.com/news/view/25-years-ago-kasparov-topalov-1999" target="_blank" rel="noopener">разбор Chess.com</a> · <a href="https://en.chessbase.com/newsroom/post/throwback-thursday-kasparov-wijjk-1999" target="_blank" rel="noopener">анализ ChessBase</a></small>
    </article>
-   <article class="tactic-card" data-demo="mate">
-    <span class="tactic-sticker bad">?? · Пропущенный мат</span>
-    <h4>Угроза на первой горизонтали</h4>
-    <p>Сравни спокойный ход с тем, который позволяет чёрным поставить мат.</p>
-    <div class="tactic-board playable-tactic-board" data-position="k3r3/8/8/8/8/8/5PPP/6K1" aria-label="Играбельная шахматная доска"></div>
+   <article class="tactic-card" data-demo="fischer">
+    <span class="tactic-sticker brilliant">!! · Жертва ферзя</span>
+    <h4>Фишер — Бирн · 1956</h4>
+    <p><b>«Партия века», Нью-Йорк.</b> 13-летний Бобби Фишер сыграл 17...Be6!! и предложил ферзя. Выбери, как белые могли ответить на жертву.</p>
+    <div class="tactic-board playable-tactic-board" data-position="r3r1k1/pp3pbp/2p1b1p1/2B5/2BP4/2n2N2/P2P1PPP/3R1K1R" aria-label="Позиция после 17 Be6"></div>
     <div class="tactic-choices">
-     <button type="button" data-position="k3r3/8/8/8/8/P7/5PPP/6K1" data-grade="?? · Зевок" data-score="−M1" data-class="bad" data-note="Ход a3 игнорирует угрозу. Чёрная ладья ставит мат на e1.">a3??</button>
-     <button type="button" data-position="k3r3/8/8/8/8/8/4PPPP/6K1" data-grade="✓ Защита" data-score="0.0" data-class="good" data-note="Белые сохраняют контроль над первой горизонталью и не допускают немедленного мата.">f3</button>
-     <button type="button" data-position="k3r3/8/8/8/8/8/5PPP/4K3" data-grade="! Спасение" data-score="+0.2" data-class="best" data-note="Король уходит с опасной линии. Угроза мата устранена.">Ke1</button>
+     <button type="button" data-position="r3r1k1/pp3pbp/1Bp1b1p1/8/2BP4/2n2N2/P2P1PPP/3R1K1R" data-grade="? · Ошибка в партии" data-score="Преимущество чёрных" data-class="bad" data-note="18.Bxb6? Бирн принимает вызов и забирает ферзя. Фишер отвечает 18...Bxc4+! и запускает серию шахов, известную как «ветряная мельница».">18.Bxb6?</button>
+     <button type="button" data-position="r3r1k1/pp3pbp/2p1B1p1/2B5/3P4/2n2N2/P2P1PPP/3R1K1R" data-grade="! Альтернатива" data-score="Чёрные сохраняют атаку" data-class="best" data-note="18.Bxe6!? Белые не берут ферзя, а уничтожают жертвующего слона. Но после 18...Qb5+ чёрные сохраняют сильную атаку.">18.Bxe6!?</button>
     </div>
-    <div class="tactic-result" aria-live="polite"><b>Оценка: выбери ход</b><span>Здесь появится вердикт Weytzeug.</span></div>
+    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>Посмотри, почему принятие жертвы оказалось опасным.</span></div>
     <button class="tactic-reset" type="button">↺ Reset</button>
-   </article>
-   <article class="tactic-card brilliant-card" data-demo="brilliant">
-    <span class="tactic-sticker brilliant">!! · Бриллиант</span>
-    <h4>Жертва ферзя ради мата</h4>
-    <p>Нажимай ходы по порядку. После каждого выбора доска и оценка обновятся, а комбинация раскроется целиком.</p>
-    <div class="tactic-board playable-tactic-board" data-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R" aria-label="Играбельная шахматная доска"></div>
-    <div class="tactic-choices">
-     <button type="button" data-position="R3rQk1/4B1p1/8/4N3/8/3B4/8/K6R" data-grade="!! · Бриллиант" data-score="+M2" data-class="brilliant" data-note="Qf8+!! Жертва ферзя вынуждает чёрных принять её. После Rxf8 белые проводят матовую комбинацию.">Qf8+!!</button>
-     <button type="button" data-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R" data-grade="?! · Неточность" data-score="+1.1" data-class="bad" data-note="Ферзь остаётся на f6. Выигрышная форсированная комбинация упущена.">Qe6?!</button>
-     <button type="button" data-position="R3r1k1/4B1p1/8/4N3/8/3B4/8/K6R" data-grade="✓ Продолжение" data-score="+M1" data-class="best" data-note="После Rxf8 белая ладья забирает фигуру на f8 с матом.">Rxf8#</button>
-    </div>
-    <div class="tactic-result" aria-live="polite"><b>Оценка: выбери ход</b><span>Учебная комбинация с заранее заданными оценками.</span></div>
-    <button class="tactic-reset" type="button">↺ Reset</button>
+    <small>Партия: <a href="https://www.chess.com/article/view/game-of-the-century-chess" target="_blank" rel="noopener">разбор Chess.com</a> · <a href="https://en.chessbase.com/newsroom/post/game-of-the-century-a-full-summary" target="_blank" rel="noopener">разбор ChessBase</a></small>
    </article>
   </div>
-  <p class="tactic-note">Интерактивная демонстрация: оценки заранее заданы для показа интерфейса и не вычисляются движком в реальном времени. Это не результаты фактического анализа Weytzeug.</p>
+  <p class="tactic-note">Это реальные позиции из опубликованных партий. Кнопки показывают выбранные продолжения и пояснения, а не выдают заранее заданные числа за расчёт Weytzeug. Оценки движка можно будет добавить отдельно после фактического анализа этих FEN на одинаковой глубине и с одинаковыми лимитами.</p>
 
   <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
