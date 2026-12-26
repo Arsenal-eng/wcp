@@ -182,7 +182,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Три шаха · 3-Check</h4><p>Почти все классические правила сохраняются, но каждый объявленный шах записывается в счётчик. Кто первым даст три шаха, тот выигрывает, даже если мат ещё не поставлен. Двойной шах за один ход считается как один. Мат также остаётся обычным способом победы.</p><div class="rule-chips"><span>Счётчик шахов</span><span>3 шаха = победа</span><span>Мат тоже работает</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="koth">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...HH.../...HH.../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Центральная зона: d4, e4, d5, e5</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...**.../...**.../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Центральная зона: d4, e4, d5, e5</span></div>
       <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Царь горы · King of the Hill</h4><p>Действуют обычные шахматные правила, но появляется второй путь к победе. Достаточно безопасно привести своего короля на одну из четырёх центральных клеток: d4, e4, d5 или e5. Поэтому центр становится не просто важной зоной, а прямой целью партии.</p><div class="rule-chips"><span>4 клетки центра</span><span>Мгновенная победа</span><span>Обычный мат тоже работает</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="crazyhouse">
@@ -190,7 +190,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="variant-copy"><div class="variant-meta">Фигуры возвращаются в игру</div><h4>Crazyhouse · «Дурдом»</h4><p>Взятую фигуру соперника игрок получает в резерв уже своего цвета. Вместо обычного хода её можно выставить на любую свободную клетку. Пешку нельзя поставить на первую или восьмую горизонталь. Даже почти проигранная позиция может мгновенно измениться: новая фигура появляется прямо возле короля.</p><div class="rule-chips"><span>Резерв</span><span>Выставление фигур</span><span>Тактические ловушки</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="antichess">
-      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...!....../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Знак × напоминает: взятие обязательно, если доступно</span></div>
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...!..../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Знак × напоминает: взятие обязательно, если доступно</span></div>
       <div class="variant-copy"><div class="variant-meta">Цель перевёрнута</div><h4>Антишахматы · Losing Chess</h4><p>Задача — не поставить мат, а избавиться от собственных фигур. Если можно взять фигуру соперника, взятие обязательно: игрок не вправе выбрать тихий ход. Побеждает тот, кто первым теряет все фигуры или остаётся без доступных ходов. Шаха и мата в обычном смысле нет.</p><div class="rule-chips"><span>Обязательное взятие</span><span>Избавиться от фигур</span><span>Без шаха и мата</span></div></div>
     </article>
     <article class="variant-card-v2" data-variant="horde">
@@ -347,7 +347,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <script>
 (function(){
- const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"Ж",J:"Ж",c:"♘",C:"♘",f:"▣",F:"▣",h:"♕",e:"♗",E:"♗",t:"♜",T:"♜",D:"🦆","!":"×"};
+ const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"Ж",J:"Ж",c:"♘",C:"♘",f:"▣",F:"▣",h:"♕",H:"♕",e:"♗",E:"♗",t:"♜",T:"♜",D:"🦆","!":"×"};
  document.querySelectorAll(".variant-board").forEach(board=>{
    const rows=(board.dataset.board||"").split("/");
    const size=rows.length===7?7:8;
@@ -355,13 +355,13 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    rows.forEach((row,y)=>Array.from(row).forEach((ch,x)=>{
      const cell=document.createElement("span");
      cell.className="variant-square "+(((x+y)%2)?"dark":"light");
-     if(ch==="H")cell.classList.add("center-goal");
+     if(ch==="*")cell.classList.add("center-goal");
      if(ch==="x")cell.classList.add("blast");\n     if(ch==="!")cell.classList.add("mandatory-capture");
      if(ch==="D")cell.classList.add("duck-square");
-     if(ch!=="."&&ch!==" "&&ch!=="H"){
+     if(ch!=="."&&ch!==" "&&ch!=="*"){
        const mark=document.createElement("span");
        if(ch==="D"){mark.className="duck-mark";mark.textContent="🦆";}
-       else {mark.className=ch===ch.toUpperCase()?"piece-white":"piece-black";mark.textContent=glyph[ch]||ch;}
+       else {mark.className=ch===ch.toUpperCase()?"piece-white":"piece-black";mark.textContent=(variant==="author2"&&(ch==="f"||ch==="F")?(ch==="F"?"♙":"♟"):(glyph[ch]||ch));}
        cell.appendChild(mark);
      }
      board.appendChild(cell);
