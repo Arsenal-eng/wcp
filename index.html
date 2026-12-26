@@ -109,6 +109,20 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .variant-card-v2[data-variant="antichess"] .variant-visual{background:linear-gradient(135deg,#e7e2dc,#c9c0b5)}
 .variant-card-v2[data-variant="horde"] .variant-visual{background:linear-gradient(135deg,#e9d8c8,#d4b69c)}
 @media(max-width:680px){.variant-grid{grid-template-columns:1fr}.variant-board{width:min(100%,330px)}.variant-board.board-7{width:min(100%,300px)}.variant-copy p{font-size:.92rem}}
+
+/* Interactive variant boards */
+.variant-controls{width:min(100%,390px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:3px}
+.variant-controls button{border:1px solid #bda77f;background:#fffaf0;color:#51351f;border-radius:7px;padding:7px 10px;font:700 .76rem/1.1 inherit;cursor:pointer;transition:.15s}
+.variant-controls button:hover,.variant-controls button.active{background:#51351f;color:#fff8e9;border-color:#51351f}
+.variant-controls button:focus-visible{outline:3px solid #d5a83b;outline-offset:2px}
+.variant-help{width:min(100%,390px);font-size:.72rem;color:#514638;text-align:center;min-height:18px}
+.variant-square{cursor:pointer;touch-action:manipulation}
+.variant-square.selected{outline:3px solid #e7b936;outline-offset:-3px;z-index:2}
+.variant-square.legal-target{box-shadow:inset 0 0 0 4px #68a96a!important}
+.variant-square.legal-capture{box-shadow:inset 0 0 0 4px #d16c52!important}
+.variant-square.last-played{outline:3px solid #e7b936;outline-offset:-3px}
+@media(max-width:500px){.variant-controls button{padding:7px 8px;font-size:.7rem}.variant-visual{padding:14px 8px 11px}}
+
 </style>
 </head>
 <body>
@@ -396,4 +410,147 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  });
 })();
 </script>
+
+<script>
+(function(){
+ const names={p:"Пешка",r:"Ладья",n:"Конь",b:"Слон",q:"Ферзь",k:"Король",
+  j:"Шут",f:"Форт",c:"Кентавр",h:"Помощник",e:"Епископ",t:"Ладья (авторская)",
+  D:"Утка", "!":"Маркер взятия", x:"Зона взрыва", "*":"Центр"};
+ const dirs={n:[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],
+  b:[[-1,-1],[-1,1],[1,-1],[1,1]],r:[[-1,0],[1,0],[0,-1],[0,1]],
+  k:[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]};
+ const cards=[...document.querySelectorAll(".variant-card-v2")];
+ cards.forEach(card=>{
+  const board=card.querySelector(".variant-board"); if(!board)return;
+  const variant=card.dataset.variant, initial=(board.dataset.board||"").split("/").map(r=>[...r]);
+  const size=initial.length, files=initial[0].length;
+  let state=initial.map(r=>r.slice()), turn="white", selected=null, targets=[], last=null, inspect=null;
+  const controls=document.createElement("div");controls.className="variant-controls";
+  const help=document.createElement("div");help.className="variant-help";help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";
+  const all=document.createElement("button");all.textContent="Все";all.className="active";
+  controls.appendChild(all);
+  const pieces=[...new Set(initial.flat().filter(c=>c!=='.'&&c!==' '&&c!=='x'&&c!=='!'&&c!=='*'&&c!=='D'))];
+  const types=[...new Set(pieces.map(c=>c.toLowerCase()))];
+  types.forEach(type=>{
+   const btn=document.createElement("button");btn.textContent=names[type]||type.toUpperCase();
+   btn.addEventListener("click",()=>showPiece(type,btn));controls.appendChild(btn);
+  });
+  board.after(controls,help);
+  function side(ch){return !ch||ch==='.'||ch===' '||ch==='D'||ch==='x'||ch==='!'||ch==='*'?0:(ch===ch.toUpperCase()?1:-1);}
+  function inside(r,c){return r>=0&&r<size&&c>=0&&c<files;}
+  function pieceMoves(r,c,onlyGeometry=true){
+   const ch=state[r][c],p=ch.toLowerCase(),color=side(ch),out=[];
+   if(!color)return out;
+   const add=(rr,cc)=>{if(!inside(rr,cc))return false;const dest=state[rr][cc];if(dest==='D'||dest==='*'||dest==='x'||dest==='!')return false;if(side(dest)===color)return false;out.push([rr,cc]);return dest==='.';};
+   const slide=(vectors,max=99)=>vectors.forEach(([dr,dc])=>{for(let n=1;n<=max;n++){const rr=r+dr*n,cc=c+dc*n;if(!add(rr,cc))break;}});
+   if(p==='p'){
+    const forward=color===1?-1:1;
+    if(variant==="author2"){
+     if(inside(r+forward,c-1)&&side(state[r+forward][c-1])!==color&&state[r+forward][c-1]==='.')out.push([r+forward,c-1]);
+     if(inside(r+forward,c+1)&&side(state[r+forward][c+1])!==color&&state[r+forward][c+1]==='.')out.push([r+forward,c+1]);
+     if(inside(r,c)&&inside(r+forward,c)&&side(state[r+forward][c])===-color)out.push([r+forward,c]);
+    }else if(variant==="custom7"){
+     if(inside(r+forward,c)&&side(state[r+forward][c])!==color)out.push([r+forward,c]);
+    }else{
+     if(inside(r+forward,c)&&state[r+forward][c]==='.')out.push([r+forward,c]);
+     for(const dc of [-1,1])if(inside(r+forward,c+dc)&&side(state[r+forward][c+dc])===-color)out.push([r+forward,c+dc]);
+     if(variant!=="chaturanga"&&((color===1&&r===size-2)||(color===-1&&r===1))&&state[r+forward][c]==='.'&&state[r+2*forward][c]==='.')out.push([r+2*forward,c]);
+    }
+   }else if(variant==="custom7"&&p==='b'){
+    for(const [dr,dc] of [[-2,-1],[-2,1],[2,-1],[2,1],[-1,-2],[-1,2],[1,-2],[1,2]])add(r+dr,c+dc);
+   }else if(variant==="custom7"&&p==='f'){
+    slide(dirs.r,2);
+   }else if(variant==="custom7"&&p==='c'){
+    for(const [dr,dc] of [...dirs.n,...dirs.k])add(r+dr,c+dc);
+   }else if(variant==="custom7"&&p==='j'){
+    slide(dirs.b);add(r+(color===1?-1:1),c);
+   }else if(variant==="chaturanga"&&p==='b'){
+    for(const [dr,dc] of [[-2,-1],[-2,1],[2,-1],[2,1],[-1,-2],[-1,2],[1,-2],[1,2]])add(r+dr,c+dc);
+   }else if(variant==="chaturanga"&&p==='q'){
+    for(const [dr,dc] of dirs.b)add(r+dr,c+dc);
+   }else if(variant==="author2"){
+    if(p==='k'){for(const [dr,dc] of dirs.b)add(r+dr,c+dc);}
+    else if(p==='t'){for(const [dr,dc] of [...dirs.k]){const rr=r+dr*2,cc=c+dc*2;if(inside(rr,cc))add(rr,cc);}}
+    else if(p==='c'){for(const [dr,dc] of [[-3,-1],[-3,1],[-1,-3],[-1,3],[1,-3],[1,3],[3,-1],[3,1]])add(r+dr,c+dc);}
+    else if(p==='e'){const fwd=color===1?-1:1;if(inside(r+fwd,c)&&state[r+fwd][c]==='.')out.push([r+fwd,c]);for(const dc of [-1,1])if(inside(r+fwd,c+dc)&&side(state[r+fwd][c+dc])===-color)out.push([r+fwd,c+dc]);}
+    else if(p==='h'){for(const [dr,dc] of dirs.k)add(r+dr,c+dc);}
+    else slide(dirs.r);
+   }else if(p==='n'){for(const [dr,dc] of dirs.n)add(r+dr,c+dc);}
+   else if(p==='k'){for(const [dr,dc] of dirs.k)add(r+dr,c+dc);}
+   else if(p==='b'){slide(dirs.b);}
+   else if(p==='r'){slide(dirs.r);}
+   else if(p==='q'){slide(dirs.k);}
+   else if(p==='h'){for(const [dr,dc] of dirs.k)add(r+dr,c+dc);}
+   else if(p==='e'){const fwd=color===1?-1:1;if(inside(r+fwd,c)&&state[r+fwd][c]==='.')out.push([r+fwd,c]);for(const dc of [-1,1])if(inside(r+fwd,c+dc)&&side(state[r+fwd][c+dc])===-color)out.push([r+fwd,c+dc]);}
+   else if(p==='f'){slide(dirs.r,2);}
+   else if(p==='c'){for(const [dr,dc] of [...dirs.n,...dirs.k])add(r+dr,c+dc);}
+   else if(p==='j'){slide(dirs.b);add(r+(color===1?-1:1),c);}
+   else if(p==='t'){slide(dirs.k,2);}
+   return out;
+  }
+  function showPiece(type,btn){
+   inspect=type;selected=null;targets=[];
+   controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+   state=Array.from({length:size},()=>Array(files).fill('.'));
+   let found=false;
+   for(let r=0;r<size;r++)for(let c=0;c<files;c++)if(initial[r][c]!=='.'&&initial[r][c].toLowerCase()===type){
+    if(!found){state[r][c]=initial[r][c];found=true;}
+   }
+   if(!found){help.textContent="Эта фигура отсутствует в стартовой позиции.";render();return;}
+   const pos=findPiece();targets=pieceMoves(pos[0],pos[1]);
+   help.textContent=(names[type]||type.toUpperCase())+": подсвечены возможные направления хода.";
+   render();
+  }
+  function findPiece(){for(let r=0;r<size;r++)for(let c=0;c<files;c++)if(state[r][c]!=='.')return [r,c];return null;}
+  function reset(){
+   state=initial.map(r=>r.slice());turn="white";selected=null;targets=[];last=null;inspect=null;
+   controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===all));
+   help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";render();
+  }
+  all.addEventListener("click",reset);
+  function render(){
+   board.innerHTML="";
+   for(let r=0;r<size;r++)for(let c=0;c<files;c++){
+    const ch=state[r][c],cell=document.createElement("span");
+    cell.className="variant-square "+(((r+c)%2)?"dark":"light");
+    if(ch==='*')cell.classList.add("center-goal");
+    if(ch==='x')cell.classList.add("blast");
+    if(ch==='!')cell.classList.add("mandatory-capture");
+    if(ch==='D')cell.classList.add("duck-square");
+    if(selected&&selected[0]===r&&selected[1]===c)cell.classList.add("selected");
+    if(targets.some(([rr,cc])=>rr===r&&cc===c))cell.classList.add(ch==='.'?"legal-target":"legal-capture");
+    if(last&&((last[0]===r&&last[1]===c)||(last[2]===r&&last[3]===c)))cell.classList.add("last-played");
+    if(ch==='D'){const d=document.createElement("span");d.className="duck-mark";d.textContent="🦆";cell.appendChild(d);}
+    else if(ch==='x'||ch==='!'){const m=document.createElement("b");m.textContent=ch==='x'?"✹":"×";m.style.cssText="position:relative;z-index:1;font-size:clamp(17px,2.4vw,27px);color:#fff8e9";cell.appendChild(m);}
+    else if(ch!=='.'&&ch!=='*'&&ch!==' '){
+     const old=[...initial.flat()].includes(ch);
+     const source=[...board.querySelectorAll(".piece-icon")].find(x=>x.dataset.piece===ch);
+     const template=templates.get(ch);
+     if(template){const holder=document.createElement("span");holder.innerHTML=template;cell.appendChild(holder.firstElementChild);}
+     else cell.textContent=ch;
+    }
+    cell.addEventListener("click",()=>clickSquare(r,c));board.appendChild(cell);
+   }
+  }
+  const templates=new Map();
+  [...board.querySelectorAll(".variant-square")].forEach((el,i)=>{const ch=initial[Math.floor(i/files)][i%files];if(ch!=='.'&&ch!=='*'&&ch!=='x'&&ch!=='!'&&ch!=='D'&&!templates.has(ch)){const svg=el.querySelector("svg");if(svg)templates.set(ch,svg.outerHTML);}});
+  function clickSquare(r,c){
+   if(inspect)return;
+   const ch=state[r][c],color=side(ch);
+   if(!selected){
+    if(color===(turn==="white"?1:-1)){selected=[r,c];targets=pieceMoves(r,c);render();}
+    return;
+   }
+   if(targets.some(([rr,cc])=>rr===r&&cc===c)){
+    const [sr,sc]=selected;state[r][c]=state[sr][sc];state[sr][sc]='.';last=[sr,sc,r,c];turn=turn==="white"?"black":"white";
+    selected=null;targets=[];help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру, затем клетку для хода.";render();return;
+   }
+   if(color===(turn==="white"?1:-1)){selected=[r,c];targets=pieceMoves(r,c);}else{selected=null;targets=[];}
+   render();
+  }
+  render();
+ });
+})();
+</script>
+
 </body></html>
