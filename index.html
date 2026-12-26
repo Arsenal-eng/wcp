@@ -147,6 +147,20 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .tactic-board.mini{width:min(100%,190px);margin:7px auto}
 @media(max-width:850px){.tactic-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.tactic-grid{grid-template-columns:1fr}.tactic-board{width:min(100%,280px)}.brilliant-steps{grid-template-columns:1fr}.tactic-board.mini{width:min(100%,240px)}}
+
+/* Interactive tactical move-rating examples */
+.interactive-tactics .tactic-card{display:flex;flex-direction:column;align-items:stretch}
+.playable-tactic-board{cursor:pointer;touch-action:manipulation;user-select:none}
+.playable-tactic-board .tactic-square{aspect-ratio:1;cursor:pointer}
+.playable-tactic-board .tactic-square.selected{outline:3px solid #e6bd4c;outline-offset:-3px;z-index:2}
+.tactic-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:9px 0}
+.tactic-choices button,.tactic-reset{border:1px solid #bda77f;background:#fffaf0;color:#51351f;border-radius:7px;padding:8px 11px;font-weight:800;cursor:pointer}
+.tactic-choices button:hover,.tactic-choices button.active{background:#51351f;color:#fff8e9}
+.tactic-result{display:flex;flex-direction:column;gap:3px;background:#f4efe4;border:1px solid #e5dac4;border-radius:8px;padding:10px;margin-top:4px;min-height:64px;color:#433526}
+.tactic-result b{font-size:.9rem}.tactic-result span{font-size:.78rem;line-height:1.4}
+.tactic-result.bad{background:#fce1df;border-color:#e7aaa5;color:#8f2823}.tactic-result.good{background:#e5f3e8;border-color:#a9d2b2;color:#245b35}.tactic-result.best,.tactic-result.brilliant{background:#dff5e8;border-color:#9ed5b5;color:#146b43}
+.tactic-reset{align-self:center;margin-top:9px;min-width:110px}.tactic-reset:hover{background:#51351f;color:#fff8e9}
+@media(max-width:850px){.tactic-card.brilliant-card{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -324,34 +338,48 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   </div>
 
   <h3 style="margin-top:28px">Какие ходы WGE должен распознавать</h3>
-  <div class="tactic-grid">
-   <article class="tactic-card">
-    <span class="tactic-sticker bad">?? · Зевок ферзя</span>
-    <h4>Ферзь под прямым ударом</h4>
-    <p>Белые сыграли Qd4?? и оставили ферзя на открытой линии ладьи. Чёрные просто забирают его: Rxd4.</p>
-    <div class="tactic-board" data-tactic-position="3r3k/8/8/8/3Q4/8/8/4K3"></div>
-    <div class="tactic-line">Qd4?? → Rxd4</div>
-   </article>
-   <article class="tactic-card">
-    <span class="tactic-sticker bad">?? · Пропущенный мат</span>
-    <h4>Король заперт на первой линии</h4>
-    <p>Белые отвлеклись на a3??, не заметив угрозу. Чёрная ладья проходит на e1 и ставит мат: королю некуда уйти.</p>
-    <div class="tactic-board" data-tactic-position="k3r3/8/8/8/8/P7/5PPP/6K1"></div>
-    <div class="tactic-line">a3?? → Re1#</div>
-   </article>
-   <article class="tactic-card brilliant-card">
-    <span class="tactic-sticker brilliant">!! · Блестящая жертва</span>
-    <h4>Отдать ферзя, чтобы открыть мат ладьёй</h4>
-    <p>Ферзь идёт на f8 с шахом. Чёрная ладья забирает его, но тем самым освобождает восьмую горизонталь для белой ладьи. Слон защищает f8, конь контролирует f7, а ладья h1 перекрывает королю путь на h-файл.</p>
-    <div class="brilliant-steps">
-     <div class="brilliant-step"><b>1 · До жертвы</b><small>Белый ферзь на f6, чёрная ладья на e8.</small><div class="tactic-board mini" data-tactic-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R"></div></div>
-     <div class="brilliant-step"><b>2 · Qf8+ Rxf8</b><small>Чёрные забирают ферзя и освобождают линию.</small><div class="tactic-board mini" data-tactic-position="R4rk1/4B1p1/8/4N3/8/3B4/8/K6R"></div></div>
-     <div class="brilliant-step"><b>3 · Rxf8#</b><small>Ладья проходит по восьмой горизонтали. Мат.</small><div class="tactic-board mini" data-tactic-position="5Rk1/4B1p1/8/4N3/8/3B4/8/K6R"></div></div>
+  <div class="tactic-grid interactive-tactics">
+   <article class="tactic-card" data-demo="queen">
+    <span class="tactic-sticker bad">?? · Зевок</span>
+    <h4>Ферзь под ударом ладьи</h4>
+    <p>Выбери ход белых. WGE заранее показывает учебную оценку каждого варианта.</p>
+    <div class="tactic-board playable-tactic-board" data-position="3r3k/8/8/8/8/8/3Q4/4K3" aria-label="Играбельная шахматная доска"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="3r3k/8/8/8/3Q4/8/8/4K3" data-grade="?? · Зевок" data-score="−8.7" data-class="bad" data-note="Ферзь оказался прямо на линии чёрной ладьи. После Rxd4 белые теряют ферзя.">Qd4??</button>
+     <button type="button" data-position="3r3k/8/8/8/8/8/3Q4/4K3" data-grade="✓ Хороший ход" data-score="+0.3" data-class="good" data-note="Ферзь остаётся вне прямого удара. Материального проигрыша нет.">Qe2</button>
+     <button type="button" data-position="3Q3k/8/8/8/8/8/8/4K3" data-grade="! Сильный ход" data-score="+1.4" data-class="best" data-note="Белые меняют ферзей на выгодных условиях в этой учебной позиции.">Qxd8+</button>
     </div>
-    <div class="tactic-line">1. Qf8+!! Rxf8 2. Rxf8#</div>
+    <div class="tactic-result" aria-live="polite"><b>Оценка: выбери ход</b><span>Здесь появится вердикт Weytzeug.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+   </article>
+   <article class="tactic-card" data-demo="mate">
+    <span class="tactic-sticker bad">?? · Пропущенный мат</span>
+    <h4>Угроза на первой горизонтали</h4>
+    <p>Сравни спокойный ход с тем, который позволяет чёрным поставить мат.</p>
+    <div class="tactic-board playable-tactic-board" data-position="k3r3/8/8/8/8/8/5PPP/6K1" aria-label="Играбельная шахматная доска"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="k3r3/8/8/8/8/P7/5PPP/6K1" data-grade="?? · Зевок" data-score="−M1" data-class="bad" data-note="Ход a3 игнорирует угрозу. Чёрная ладья ставит мат на e1.">a3??</button>
+     <button type="button" data-position="k3r3/8/8/8/8/8/4PPPP/6K1" data-grade="✓ Защита" data-score="0.0" data-class="good" data-note="Белые сохраняют контроль над первой горизонталью и не допускают немедленного мата.">f3</button>
+     <button type="button" data-position="k3r3/8/8/8/8/8/5PPP/4K3" data-grade="! Спасение" data-score="+0.2" data-class="best" data-note="Король уходит с опасной линии. Угроза мата устранена.">Ke1</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Оценка: выбери ход</b><span>Здесь появится вердикт Weytzeug.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+   </article>
+   <article class="tactic-card brilliant-card" data-demo="brilliant">
+    <span class="tactic-sticker brilliant">!! · Бриллиант</span>
+    <h4>Жертва ферзя ради мата</h4>
+    <p>Нажимай ходы по порядку. После каждого выбора доска и оценка обновятся, а комбинация раскроется целиком.</p>
+    <div class="tactic-board playable-tactic-board" data-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R" aria-label="Играбельная шахматная доска"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="5Qk1/4B1p1/8/4N3/8/3B4/8/K6R" data-grade="!! · Бриллиант" data-score="+M2" data-class="brilliant" data-note="Qf8+!! Жертва ферзя вынуждает чёрных принять её. После Rxf8 белые проводят матовую комбинацию.">Qf8+!!</button>
+     <button type="button" data-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R" data-grade="?! · Неточность" data-score="+1.1" data-class="bad" data-note="Ферзь остаётся на f6. Выигрышная форсированная комбинация упущена.">Qe6?!</button>
+     <button type="button" data-position="R3r1k1/4B1p1/8/4N3/8/3B4/8/K6R" data-grade="✓ Продолжение" data-score="+M1" data-class="best" data-note="После Rxf8 белая ладья забирает фигуру на f8 с матом.">Rxf8#</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Оценка: выбери ход</b><span>Учебная комбинация с заранее заданными оценками.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
    </article>
   </div>
-  <p class="tactic-note">Это учебные схемы типовых ошибок и тактической идеи, а не результаты уже проведённого анализа движком. Конкретную оценку WGE должен подтверждать расчётом позиции и продолжения.</p>
+  <p class="tactic-note">Интерактивная демонстрация: оценки заранее заданы для показа интерфейса и не вычисляются движком в реальном времени. Это не результаты фактического анализа Weytzeug.</p>
 
   <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
@@ -698,21 +726,36 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 <script>
 (function(){
  const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
- document.querySelectorAll("[data-tactic-position]").forEach(board=>{
-  const rows=board.dataset.tacticPosition.split("/");
-  rows.forEach((row,y)=>{
-   let files=[];
-   for(const ch of row){
-    if(/[1-8]/.test(ch)){for(let n=0;n<Number(ch);n++)files.push(".");}
-    else files.push(ch);
-   }
-   files.forEach((ch,x)=>{
-    const cell=document.createElement("span");
-    cell.className="tactic-square "+(((x+y)%2)?"dark":"light");
-    if(ch!=="."){cell.classList.add(ch===ch.toUpperCase()?"white-piece":"black-piece");cell.textContent=glyph[ch]||ch;}
-    board.appendChild(cell);
-   });
+ function decode(fen){const rows=fen.split("/");return rows.map(row=>{const out=[];for(const ch of row){if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push(".");}else out.push(ch);}return out;});}
+ function encode(board){return board.map(row=>{let out="",empty=0;for(const ch of row){if(ch===".")empty++;else{if(empty){out+=empty;empty=0;}out+=ch;}}if(empty)out+=empty;return out;}).join("/");}
+ function render(el,fen){
+  const pos=decode(fen);el.innerHTML="";
+  pos.forEach((row,y)=>row.forEach((ch,x)=>{
+   const cell=document.createElement("span");cell.className="tactic-square "+(((x+y)%2)?"dark":"light");
+   cell.dataset.square=y+","+x;
+   if(ch!=="."){cell.classList.add(ch===ch.toUpperCase()?"white-piece":"black-piece");cell.textContent=glyph[ch]||ch;}
+   el.appendChild(cell);
+  }));
+ }
+ document.querySelectorAll(".interactive-tactics .tactic-card").forEach(card=>{
+  const board=card.querySelector(".playable-tactic-board"),buttons=[...card.querySelectorAll(".tactic-choices button")],result=card.querySelector(".tactic-result"),reset=card.querySelector(".tactic-reset"),initial=board.dataset.position;
+  let selected=null;
+  function show(button){
+   const fen=button.dataset.position,kind=button.dataset.class;
+   render(board,fen);buttons.forEach(b=>b.classList.toggle("active",b===button));
+   result.className="tactic-result "+kind;
+   result.innerHTML="<b>"+button.dataset.grade+" · Оценка "+button.dataset.score+"</b><span>"+button.dataset.note+"</span>";
+  }
+  buttons.forEach(button=>button.addEventListener("click",()=>show(button)));
+  board.addEventListener("click",event=>{
+   const cell=event.target.closest(".tactic-square");if(!cell)return;
+   if(selected)selected.classList.remove("selected");selected=cell;cell.classList.add("selected");
   });
+  reset.addEventListener("click",()=>{
+   selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));
+   result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";
+  });
+  reset.click();
  });
 })();
 </script>
