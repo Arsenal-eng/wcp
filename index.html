@@ -70,6 +70,18 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .material-values span{background:#fff9e9;border:1px solid #e8dbb5;border-radius:5px;text-align:center;padding:5px 2px;font-size:11px;color:var(--dark)}
 @media(max-width:620px){.analysis-demo{grid-template-columns:1fr}.variant-art{height:84px}}
 
+.scale-readout{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0 7px;font-size:12px;color:#f2f4f8}
+.scale-readout b{font-size:13px;color:#fff}
+.scale-readout span{color:#d9e0e8}
+.position-slider{display:block;width:100%;height:28px;margin:6px 0 2px;cursor:grab;accent-color:#e6bd4c;touch-action:pan-y}
+.position-slider:active{cursor:grabbing}
+.position-slider:focus-visible{outline:2px solid #e6bd4c;outline-offset:4px;border-radius:8px}
+.position-slider::-webkit-slider-runnable-track{height:9px;border-radius:8px;background:linear-gradient(to right,#f4f0e7 0%,#b8b2a7 50%,#343a42 100%);border:1px solid #66717e}
+.position-slider::-moz-range-track{height:9px;border-radius:8px;background:linear-gradient(to right,#f4f0e7 0%,#b8b2a7 50%,#343a42 100%);border:1px solid #66717e}
+.position-slider::-webkit-slider-thumb{appearance:none;width:19px;height:19px;margin-top:-6px;border-radius:50%;background:#e6bd4c;border:2px solid #fff;box-shadow:0 1px 5px #0008}
+.position-slider::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#e6bd4c;border:2px solid #fff;box-shadow:0 1px 5px #0008}
+
+
 
 /* Expanded chess-variant gallery: larger boards and sculpted piece set */
 .variant-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
@@ -328,7 +340,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   <div class="analysis-demo">
     <article class="analysis-screen">
       <div class="screen-top"><b>Материальное преимущество</b><span>Материал</span></div>
-      <div class="bar-demo"></div><div class="bar-labels"><span>Белые −</span><span>0</span><span>Чёрные +</span></div>
+      <div class="scale-readout"><b id="material-readout">Материальный баланс: 0.0</b><span id="material-description">Равный материал</span></div>
+      <input class="position-slider" id="material-slider" type="range" min="-20" max="20" step="0.1" value="0" aria-label="Материальное преимущество: от белых к чёрным">
+      <div class="bar-labels"><span>Белые +</span><span>0</span><span>Чёрные +</span></div>
       <div class="material-values">
         <span>♟ Пешка<br><b>1.0</b></span><span>♞ Конь<br><b>3.2</b></span><span>♝ Слон<br><b>3.35</b></span>
         <span>♜ Ладья<br><b>5.0</b></span><span>♛ Ферзь<br><b>9.0</b></span><span>♚ Король<br><b>∞</b></span>
@@ -337,7 +351,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <article class="analysis-screen">
       <div class="screen-top"><b>Общая оценка WGE</b><span>Позиция</span></div>
       <div class="screen-board" data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" aria-label="Начальная шахматная позиция"></div>
-      <div class="bar-demo"></div><div class="bar-labels"><span>Белые −</span><span>0</span><span>Чёрные +</span></div>
+      <div class="scale-readout"><b id="position-readout">Оценка позиции: 0.0</b><span id="position-description">Равная позиция</span></div>
+      <input class="position-slider" id="position-slider" type="range" min="-10" max="10" step="0.1" value="0" aria-label="Общая оценка позиции: от преимущества белых к преимуществу чёрных">
+      <div class="bar-labels"><span>Белые лучше</span><span>0</span><span>Чёрные лучше</span></div>
       <small style="display:block;margin-top:12px">Учитывает не только фигуры, но и безопасность короля, структуру пешек, активность фигур, тактику и позиционные планы.</small>
     </article>
   </div>
@@ -773,4 +789,24 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  });
 })();
 </script>
+
+<script>
+(function(){
+ function bindSlider(id,readoutId,descriptionId,label){
+  const slider=document.getElementById(id),readout=document.getElementById(readoutId),description=document.getElementById(descriptionId);
+  if(!slider||!readout||!description)return;
+  function update(){
+   const value=Number(slider.value),abs=Math.abs(value).toFixed(1);
+   const side=value<0?"Белые":value>0?"Чёрные":"никто";
+   readout.textContent=label+": "+(value>0?"+":"")+value.toFixed(1);
+   description.textContent=value===0?"Равный баланс":side+" имеют преимущество примерно "+abs+" "+(id==="material-slider"?"пеш. ед.":"пеш. ед.");
+  }
+  slider.addEventListener("input",update);
+  update();
+ }
+ bindSlider("material-slider","material-readout","material-description","Материальный баланс");
+ bindSlider("position-slider","position-readout","position-description","Оценка позиции");
+})();
+</script>
+
 </body></html>
