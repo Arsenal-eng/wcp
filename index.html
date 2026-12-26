@@ -84,7 +84,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .variant-square:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(115deg,transparent 0 7px,#fff 8px,transparent 9px 16px)}
 .variant-square.light{background:linear-gradient(145deg,#f6e8c9,#d9bd8c)}
 .variant-square.dark{background:linear-gradient(145deg,#9b7049,#68452d)}
-.variant-square .piece-icon{width:88%;height:88%;position:relative;z-index:1;filter:drop-shadow(0 2px 1px #20160f66)}
+.variant-square .piece-icon{width:88%;height:88%;position:relative;z-index:1;filter:drop-shadow(0 3px 2px #20160f70) drop-shadow(0 0 1px #fff5);overflow:visible}
+.variant-square .piece-icon g{paint-order:stroke fill}
+.variant-square .piece-icon path{vector-effect:non-scaling-stroke}
 .variant-square.blast{background:#d36d48!important;box-shadow:inset 0 0 0 3px #8f2f25}
 .variant-square.mandatory-capture{background:#e5c76d!important;box-shadow:inset 0 0 0 3px #92701b}
 .variant-square.center-goal{background:linear-gradient(145deg,#f4d875,#c79a2e)!important;box-shadow:inset 0 0 0 3px #8b6a16}
@@ -137,8 +139,14 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .tactic-square.light{background:#f0dfbd}.tactic-square.dark{background:#98704b}.tactic-square.white-piece{color:#fffdf1;text-shadow:0 1px 2px #49351f,1px 1px 2px #49351f,-1px -1px 1px #49351f}.tactic-square.black-piece{color:#20232a;text-shadow:0 1px 1px #fff5}
 .tactic-square.highlight{box-shadow:inset 0 0 0 3px #d5ad3d;background:#e6d18b}.tactic-line{font-weight:800;font-size:.82rem;text-align:center;padding:8px;background:#f4efe4;border-radius:8px;color:#433526;margin-top:8px}
 .tactic-note{font-size:.76rem;color:var(--gray);margin-top:12px}
+.tactic-card.brilliant-card{grid-column:1/-1}
+.brilliant-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.brilliant-step{min-width:0;text-align:center;background:#f7f2e8;border:1px solid #e5dac4;border-radius:10px;padding:10px}
+.brilliant-step b{display:block;color:#493725;font-size:.8rem;margin-bottom:3px}
+.brilliant-step small{display:block;font-size:.7rem;line-height:1.35;min-height:30px}
+.tactic-board.mini{width:min(100%,190px);margin:7px auto}
 @media(max-width:850px){.tactic-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.tactic-grid{grid-template-columns:1fr}.tactic-board{width:min(100%,280px)}}
+@media(max-width:560px){.tactic-grid{grid-template-columns:1fr}.tactic-board{width:min(100%,280px)}.brilliant-steps{grid-template-columns:1fr}.tactic-board.mini{width:min(100%,240px)}}
 </style>
 </head>
 <body>
@@ -331,11 +339,15 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="tactic-board" data-tactic-position="k3r3/8/8/8/8/P7/5PPP/6K1"></div>
     <div class="tactic-line">a3?? → Re1#</div>
    </article>
-   <article class="tactic-card">
+   <article class="tactic-card brilliant-card">
     <span class="tactic-sticker brilliant">!! · Блестящая жертва</span>
-    <h4>Отдать ферзя ради мата ладьёй</h4>
-    <p>Ферзь заманивает ладью на f8. После взятия белая ладья с a8 забирает её с шахом и матом. Слон защищает поле f8, конь контролирует f7.</p>
-    <div class="tactic-board" data-tactic-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R"></div>
+    <h4>Отдать ферзя, чтобы открыть мат ладьёй</h4>
+    <p>Ферзь идёт на f8 с шахом. Чёрная ладья забирает его, но тем самым освобождает восьмую горизонталь для белой ладьи. Слон защищает f8, конь контролирует f7, а ладья h1 перекрывает королю путь на h-файл.</p>
+    <div class="brilliant-steps">
+     <div class="brilliant-step"><b>1 · До жертвы</b><small>Белый ферзь на f6, чёрная ладья на e8.</small><div class="tactic-board mini" data-tactic-position="R3r1k1/4B1p1/5Q2/4N3/8/3B4/8/K6R"></div></div>
+     <div class="brilliant-step"><b>2 · Qf8+ Rxf8</b><small>Чёрные забирают ферзя и освобождают линию.</small><div class="tactic-board mini" data-tactic-position="R4rk1/4B1p1/8/4N3/8/3B4/8/K6R"></div></div>
+     <div class="brilliant-step"><b>3 · Rxf8#</b><small>Ладья проходит по восьмой горизонтали. Мат.</small><div class="tactic-board mini" data-tactic-position="5Rk1/4B1p1/8/4N3/8/3B4/8/K6R"></div></div>
+    </div>
     <div class="tactic-line">1. Qf8+!! Rxf8 2. Rxf8#</div>
    </article>
   </div>
@@ -436,7 +448,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    t:'<path d="M25 13h12v13h10V13h10v13h10V13h8v28H25z"/><path d="M31 43h38l-4 34H35z"/><path d="M22 80h56v9H22z"/>'
   };
   const shape=customShapes[key]||'<path d="M50 10 76 25 76 70 50 88 24 70 24 25z"/><path d="M31 78h38v8H31z"/>';
-  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="customMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+(white?"#fff8df":"#69717b")+'"/><stop offset=".5" stop-color="'+(white?"#d8c49c":"#242a33")+'"/><stop offset="1" stop-color="'+(white?"#92744c":"#080b10")+'"/></linearGradient></defs><g fill="url(#customMetal)" stroke="'+(white?"#80694a":"#090c12")+'" stroke-width="3" stroke-linejoin="round">'+shape+'</g><path d="M28 91h44" stroke="'+(white?"#fff8df":"#aab0b8")+'" stroke-width="2" opacity=".65"/></svg>';
+  const metal=white?["#fffdf0","#e8d8b8","#a98a5e"]:["#87919e","#343c48","#10151d"];
+  const edge=white?"#806344":"#080c12";
+  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="customMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+metal[0]+'"/><stop offset=".48" stop-color="'+metal[1]+'"/><stop offset="1" stop-color="'+metal[2]+'"/></linearGradient><linearGradient id="pieceBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+metal[0]+'"/><stop offset="1" stop-color="'+metal[2]+'"/></linearGradient></defs><ellipse cx="50" cy="91" rx="29" ry="4" fill="#17120d" opacity=".22"/><g fill="url(#customMetal)" stroke="'+edge+'" stroke-width="2.8" stroke-linejoin="round">'+shape+'</g><path d="M31 22Q50 7 68 23M27 72h46" fill="none" stroke="'+(white?"#fff9e6":"#c4ccd5")+'" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M35 76h30M39 81h22" fill="none" stroke="'+(white?"#765a37":"#0b1119")+'" stroke-width="2" stroke-linecap="round" opacity=".72"/><path d="M24 86h52l-4 6H28z" fill="url(#pieceBase)" stroke="'+edge+'" stroke-width="2"/><path d="M28 91h44" stroke="'+(white?"#fff8df":"#aab0b8")+'" stroke-width="1.7" opacity=".8"/></svg>';
  }
  document.querySelectorAll(".variant-board").forEach(board=>{
   const rows=(board.dataset.board||"").split("/");
