@@ -468,7 +468,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    }else if(variant==="custom7"&&p==='j'){
     slide(dirs.b);add(r+(color===1?-1:1),c);
    }else if(variant==="chaturanga"&&p==='b'){
-    for(const [dr,dc] of [[-2,-1],[-2,1],[2,-1],[2,1],[-1,-2],[-1,2],[1,-2],[1,2]])add(r+dr,c+dc);
+    for(const [dr,dc] of [[-2,-2],[-2,2],[2,-2],[2,2]])add(r+dr,c+dc);
    }else if(variant==="chaturanga"&&p==='q'){
     for(const [dr,dc] of dirs.b)add(r+dr,c+dc);
     }else if(variant==="author2"){
