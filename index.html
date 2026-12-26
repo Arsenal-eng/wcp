@@ -160,6 +160,31 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .tactic-result.bad{background:#fce1df;border-color:#e7aaa5;color:#8f2823}.tactic-result.good{background:#e5f3e8;border-color:#a9d2b2;color:#245b35}.tactic-result.best,.tactic-result.brilliant{background:#dff5e8;border-color:#9ed5b5;color:#146b43}
 .tactic-reset{align-self:center;margin-top:9px;min-width:110px}.tactic-reset:hover{background:#51351f;color:#fff8e9}
 @media(max-width:850px){.tactic-card.brilliant-card{grid-column:auto}}
+
+/* WannaChess rank ladder */
+.rank-feature{grid-column:1/-1;padding:17px;background:linear-gradient(145deg,#fffaf0,#f1e5c9);border-color:#d9c59e}
+.rank-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rank-heading strong{font-size:1.08rem;margin:0 0 3px}
+.rank-start{font-size:.76rem;font-weight:800;color:#fff8e9;background:#51351f;border-radius:20px;padding:7px 11px;white-space:nowrap}
+.rank-ladder{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:center;gap:4px;margin:17px 0 13px}
+.rank-step{min-width:0;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 3px;background:#fffdf7;border:1px solid #e1d2b4;border-radius:10px;box-shadow:0 3px 8px #392a1710}
+.rank-step b{font-size:.75rem;color:#493725;margin-top:6px;white-space:nowrap}
+.rank-step small{font-size:.62rem;line-height:1.2;margin-top:3px;white-space:nowrap}
+.rank-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f8f0dd,#e7d4ae);border:1px solid #cbb58b;color:#503b27;font: bold 29px/1 Georgia,serif;text-shadow:0 2px 2px #0002;box-shadow:inset 0 1px #fff}
+.rank-seed .rank-icon{font:25px/1 sans-serif;background:linear-gradient(145deg,#e5f1d8,#b8d29b);border-color:#9bb77d}
+.rank-wm .rank-icon,.rank-bm .rank-icon,.rank-am .rank-icon,.rank-cm .rank-icon{font:900 19px/1 Inter,Arial,sans-serif;border-radius:50%;color:#fff;text-shadow:none}
+.rank-wm .rank-icon{background:linear-gradient(145deg,#9aa6b5,#596574);border-color:#687789}
+.rank-bm .rank-icon{background:linear-gradient(145deg,#d9e0e8,#8b9aaa);border-color:#9ba9b8;color:#273443}
+.rank-am .rank-icon{background:linear-gradient(145deg,#ffe49a,#c58a27);border-color:#c49a4d;color:#54370a}
+.rank-cm .rank-icon{background:linear-gradient(145deg,#d9c5ff,#8061bb);border-color:#8c72bc}
+.rank-arrow{font-size:15px;text-align:center;color:#997444;font-weight:900}
+.rank-rules{display:flex;gap:8px;flex-wrap:wrap}
+.rank-rules span{display:inline-flex;gap:5px;align-items:center;padding:7px 10px;border-radius:7px;background:#fffdf7;border:1px solid #e5dac4;font-size:.76rem;color:#594733}
+.rank-rules b{color:#493725}
+.rank-footnote{display:block;margin-top:9px;font-size:.7rem}
+@media(max-width:850px){.rank-ladder{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.rank-arrow{display:none}.rank-step{min-height:104px}}
+@media(max-width:430px){.rank-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-step{min-height:94px}.rank-icon{width:39px;height:39px}}
+
 </style>
 </head>
 <body>
@@ -263,7 +288,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   <div class="feature-grid">
     <article class="feature-card"><div class="feature-icon">♟</div><strong>Анализ партии</strong><small>Загрузка PGN, оценка ходов, поиск ошибок и график изменения преимущества.</small><div class="mini-flow"><span>PGN</span><b>→</b><span>Weytzeug</span><b>→</b><span>Разбор</span></div></article>
     <article class="feature-card"><div class="feature-icon">🌐</div><strong>Онлайн</strong><small>Комнаты 1 на 1, приглашение по ссылке или случайный соперник.</small><div class="mini-flow"><span>Создать комнату</span><b>↔</b><span>Соперник</span></div></article>
-    <article class="feature-card"><div class="feature-icon">🏅</div><strong>Ранги</strong><small>Рейтинг начинается с 500 Elo. Победа: +10, поражение: −15, ничья: 0.</small><small style="margin-top:7px">Новичок 100–200 · Пешка 201–350 · Конь 351–500 · Слон 501–650 · Ладья 651–850 · Ферзь 851–1000 · WM 1001–1400 · BM 1401–1600 · AM 1601–1800 · CM 1801–2000.</small></article>
+    <article class="feature-card rank-feature"><div class="rank-heading"><div><strong>Лига WannaChess · система рангов</strong><small>Продвижение по мере роста рейтинга</small></div><span class="rank-start">Старт: 500 Elo</span></div><div class="rank-ladder"><div class="rank-step rank-seed"><div class="rank-icon" aria-hidden="true">🌱</div><b>Новичок</b><small>100–200 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-pawn"><div class="rank-icon" aria-hidden="true">♟</div><b>Пешка</b><small>201–350 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-knight"><div class="rank-icon" aria-hidden="true">♞</div><b>Конь</b><small>351–500 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-bishop"><div class="rank-icon" aria-hidden="true">♝</div><b>Слон</b><small>501–650 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-rook"><div class="rank-icon" aria-hidden="true">♜</div><b>Ладья</b><small>651–850 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-queen"><div class="rank-icon" aria-hidden="true">♛</div><b>Ферзь</b><small>851–1000 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-wm"><div class="rank-icon" aria-hidden="true">W</div><b>WM</b><small>1001–1400 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-bm"><div class="rank-icon" aria-hidden="true">B</div><b>BM</b><small>1401–1600 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-am"><div class="rank-icon" aria-hidden="true">A</div><b>AM</b><small>1601–1800 Elo</small></div><div class="rank-arrow" aria-hidden="true">➜</div><div class="rank-step rank-cm"><div class="rank-icon" aria-hidden="true">C</div><b>CM</b><small>1801–2000 Elo</small></div></div><div class="rank-rules"><span>🏆 Победа <b>+10</b></span><span>🤝 Ничья <b>0</b></span><span>📉 Поражение <b>−15</b></span></div><small class="rank-footnote">Начальный рейтинг — 500 Elo, то есть верхняя граница ранга «Конь».</small></article>
     <article class="feature-card"><div class="feature-icon">⏱</div><strong>Пуля · блиц · рапид</strong><small>Примеры контроля: 1+0 / 1+3 · 3+0 / 3+5 · 10+0 / 10+5 / 20+10.</small></article>
     <article class="feature-card"><div class="feature-icon">♞</div><strong>Игра против Weytzeug</strong><small>Партия против собственного шахматного движка. Можно выбрать цвет и глубину поиска.</small></article>
     <article class="feature-card"><div class="feature-icon">⚔</div><strong>WGE Arena</strong><small>Движок играет против другой копии WGE или Stockfish 19 Lite.</small><div class="mini-flow"><span>WGE</span><b>vs</b><span>WGE / Stockfish</span></div></article>
