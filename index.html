@@ -460,7 +460,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
      if(variant!=="chaturanga"&&((color===1&&r===size-2)||(color===-1&&r===1))&&state[r+forward][c]==='.'&&state[r+2*forward][c]==='.')out.push([r+2*forward,c]);
     }
    }else if(variant==="custom7"&&p==='b'){
-    for(const [dr,dc] of [[-2,-1],[-2,1],[2,-1],[2,1],[-1,-2],[-1,2],[1,-2],[1,2]])add(r+dr,c+dc);
+    for(const [dr,dc] of [[-2,-2],[-2,2],[2,-2],[2,2]])add(r+dr,c+dc);
    }else if(variant==="custom7"&&p==='f'){
     slide(dirs.r,2);
    }else if(variant==="custom7"&&p==='c'){
