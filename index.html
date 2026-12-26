@@ -33,6 +33,44 @@ p{margin:8px 0}small,.muted{color:var(--gray)}
 .stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.stat{min-height:180px}.number{font-size:3rem;line-height:1.05;font-weight:800;color:var(--brown);margin:14px 0 8px}.chart-note{margin-top:18px;padding:17px;border:1px dashed var(--line);border-radius:9px}.chart-empty{height:74px;display:flex;align-items:end;gap:10px;margin:12px 0}.chart-empty span{display:block;flex:1;background:var(--yellow);border:1px solid #e8dbb5;border-radius:5px 5px 0 0;height:18%}.chart-empty span:nth-child(2){height:36%}.chart-empty span:nth-child(3){height:26%}.chart-empty span:nth-child(4){height:50%}.chart-empty span:nth-child(5){height:42%}
 footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30px}
 @media(max-width:600px){header{padding:32px 18px 22px}main{width:calc(100% - 20px);margin-top:14px}section{padding:19px 16px}.arrow{transform:rotate(90deg);width:100%;text-align:center;line-height:1}}
+
+/* Product showcase */
+.showcase-intro{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.showcase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}
+.variant-card,.feature-card{background:var(--cream);border:1px solid #eadfbf;border-radius:10px;padding:12px;min-width:0}
+.variant-card strong,.feature-card strong{display:block;color:var(--dark);margin:8px 0 3px}
+.variant-card small,.feature-card small{display:block;line-height:1.35}
+.variant-art{height:92px;max-width:170px;margin:0 auto 8px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:5px solid #4f392a;border-radius:5px;background-color:#eee3cf;background-image:linear-gradient(45deg,#8c674b 25%,transparent 25%,transparent 75%,#8c674b 75%),linear-gradient(45deg,#8c674b 25%,transparent 25%,transparent 75%,#8c674b 75%);background-position:0 0,11px 11px;background-size:22px 22px}
+.variant-art:before,.variant-art:after{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;letter-spacing:1px;font-family:Georgia,serif;text-shadow:0 1px 2px #fff8,0 1px 2px #0005;color:#28221c}
+.variant-art:before{content:attr(data-top);top:3px;font-size:19px}
+.variant-art:after{content:attr(data-bottom);bottom:3px;font-size:19px}
+.variant-art .mark{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#faf4dfd9;border:1px solid #765238;color:#4f392a;font-size:23px;font-weight:800;box-shadow:0 2px 6px #0003}
+.variant-art.wide{max-width:190px;background-size:19px 19px;background-position:0 0,9.5px 9.5px}
+.variant-art.wide:before,.variant-art.wide:after{font-size:16px;letter-spacing:0}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}
+.feature-card{min-height:135px}
+.feature-icon{font-size:25px;line-height:1.1}
+.feature-card .mini-flow{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.mini-flow span{font-size:11px;padding:4px 7px;background:#fff9e9;border:1px solid #e8dbb5;border-radius:5px;color:var(--dark)}
+.mini-flow b{color:var(--brown);font-size:13px}
+.analysis-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.analysis-screen{background:#242b33;border-radius:9px;padding:13px;color:#f2f4f8;min-width:0}
+.screen-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#d9e0e8;margin-bottom:10px}
+.screen-board{width:min(100%,170px);aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);border:4px solid #4a515b}
+.screen-board span{display:grid;place-items:center;font:26px Georgia,serif;color:#26221e}
+.screen-board span:nth-child(odd){background:#eee3cf}.screen-board span:nth-child(even){background:#8c674b}
+.screen-board span:nth-child(4n+1),.screen-board span:nth-child(4n+4){background:#8c674b}
+.screen-board span:nth-child(4n+2),.screen-board span:nth-child(4n+3){background:#eee3cf}
+.move-list{margin-top:10px;display:grid;gap:5px;font:11px ui-monospace,monospace}
+.move-row{display:flex;justify-content:space-between;gap:8px;background:#151b22;border-radius:5px;padding:6px 8px}
+.grade-good{color:#8ee0aa}.grade-bad{color:#f3bd68}.grade-best{color:#8acbff}
+.bar-demo{margin:12px 0 8px;height:15px;border-radius:9px;border:1px solid #66717e;position:relative;background:linear-gradient(to right,#f4f0e7,#b8b2a7 50%,#343a42)}
+.bar-demo:after{content:"";position:absolute;left:31%;top:-5px;height:23px;width:4px;border-radius:3px;background:#e6bd4c;border:1px solid white}
+.bar-labels{display:flex;justify-content:space-between;font-size:10px;color:#d7dce2}
+.material-values{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.material-values span{background:#fff9e9;border:1px solid #e8dbb5;border-radius:5px;text-align:center;padding:5px 2px;font-size:11px;color:var(--dark)}
+@media(max-width:620px){.analysis-demo{grid-template-columns:1fr}.variant-art{height:84px}}
+
 </style>
 </head>
 <body>
@@ -76,7 +114,35 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="tile"><strong>⚙ Инструменты</strong><small>Тестирование и обучение</small></div>
     <div class="tile"><strong>♞ Weytzeug</strong><small>Собственный шахматный ИИ</small></div>
   </div>
-  <h3 style="margin-top:26px">Кто что делал</h3>
+
+  <h3 style="margin-top:26px">Варианты шахмат</h3>
+  <div class="showcase-grid">
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">♟</span></div><strong>Классика</strong><small>Стандартные шахматы 8×8.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♞ ♜ ♝ ♚ ♛ ♝ ♜ ♞" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">960</span></div><strong>Фишер · Chess960</strong><small>Случайная начальная расстановка фигур.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♚ ♛ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">☼</span></div><strong>Чатуранга</strong><small>Древняя индийская предшественница шахмат.</small></article>
+    <article class="variant-card"><div class="variant-art wide" data-top="♜ ♚ ♝ ♝ ♟ ♞ ♟" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">7×7</span></div><strong>Авторский №1</strong><small>Собственная доска и набор правил.</small></article>
+    <article class="variant-card"><div class="variant-art wide" data-top="♜ ♞ ♝ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">7×7</span></div><strong>Авторский №2</strong><small>Бойцы, башни, верблюды, эпископы и помощник.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">✹</span></div><strong>Ядерные</strong><small>Взятие фигуры вызывает взрыв вокруг клетки.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">🦆</span></div><strong>С уткой</strong><small>Нейтральная утка блокирует клетку и перемещается после хода.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">✓✓✓</span></div><strong>Три шаха</strong><small>Побеждает тот, кто первым объявит три шаха.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">▲</span></div><strong>Царь горы</strong><small>Нужно привести короля в одну из центральных клеток.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">＋♞</span></div><strong>Crazyhouse · дурдом</strong><small>Взятые фигуры можно возвращать на доску за свой ход.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">↗</span></div><strong>Антишахматы</strong><small>Цель — первым избавиться от всех своих фигур.</small></article>
+    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">♟×</span></div><strong>Орда</strong><small>Одна сторона начинает огромной армией пешек против обычной армии.</small></article>
+  </div>
+
+  <h3 style="margin-top:28px">Другие возможности</h3>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon">♟</div><strong>Анализ партии</strong><small>Загрузка PGN, оценка ходов, поиск ошибок и график изменения преимущества.</small><div class="mini-flow"><span>PGN</span><b>→</b><span>Weytzeug</span><b>→</b><span>Разбор</span></div></article>
+    <article class="feature-card"><div class="feature-icon">🌐</div><strong>Онлайн</strong><small>Комнаты 1 на 1, приглашение по ссылке или случайный соперник.</small><div class="mini-flow"><span>Создать комнату</span><b>↔</b><span>Соперник</span></div></article>
+    <article class="feature-card"><div class="feature-icon">🏅</div><strong>Ранги</strong><small>Рейтинг начинается с 500 Elo. Победа: +10, поражение: −15, ничья: 0.</small><small style="margin-top:7px">Пешка → Конь → Слон → Ладья → Ферзь → WM → BM → AM → CM.</small></article>
+    <article class="feature-card"><div class="feature-icon">⏱</div><strong>Пуля · блиц · рапид</strong><small>Примеры контроля: 1+0 / 1+3 · 3+0 / 3+5 · 10+0 / 10+5 / 20+10.</small></article>
+    <article class="feature-card"><div class="feature-icon">♞</div><strong>Игра против Weytzeug</strong><small>Партия против собственного шахматного движка. Можно выбрать цвет и глубину поиска.</small></article>
+    <article class="feature-card"><div class="feature-icon">⚔</div><strong>WGE Arena</strong><small>Движок играет против другой копии WGE или Stockfish 19 Lite.</small><div class="mini-flow"><span>WGE</span><b>vs</b><span>WGE / Stockfish</span></div></article>
+  </div>
+</section>
+
+<section id="chapter-2" class="chapter">
   <div class="flow">
     <div class="node"><b>Человек</b><small>Постановка задач · решения · проверка</small></div>
     <div class="arrow">+</div>
@@ -96,6 +162,52 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="node"><b>Оценка</b><small>Сравнение позиций</small></div><div class="arrow">→</div>
     <div class="node primary"><b>Лучший ход</b><small>Выбор решения</small></div>
   </div>
+
+  <h3 style="margin-top:26px">Инструменты анализа</h3>
+  <div class="feature-grid">
+    <article class="feature-card"><div class="feature-icon">🔎</div><strong>Глубина поиска</strong><small>Сколько полуходов вперёд движок просчитывает в вариантах. Глубина 4 = до четырёх последовательных ходов обеих сторон в дереве поиска.</small></article>
+    <article class="feature-card"><div class="feature-icon">📊</div><strong>Анализ по мнению WGE</strong><small>Движок оценивает сыгранные ходы: лучшие, хорошие, неточности, ошибки и зевки. Помогает увидеть, где партия изменилась.</small></article>
+    <article class="feature-card"><div class="feature-icon">➤</div><strong>bestmoveswge</strong><small>Показывает два лучших найденных продолжения Weytzeug и обновляет подсказки по мере углубления расчёта.</small></article>
+    <article class="feature-card"><div class="feature-icon">📖</div><strong>Теоретические ходы</strong><small>Отмечает ходы из дебютной книги отдельно от обычных оценок движка. Помогает распознать известную дебютную теорию.</small></article>
+  </div>
+
+  <h3 style="margin-top:28px">Шкалы оценки позиции</h3>
+  <div class="analysis-demo">
+    <article class="analysis-screen">
+      <div class="screen-top"><b>Материальное преимущество</b><span>Материал</span></div>
+      <div class="bar-demo"></div><div class="bar-labels"><span>Белые −</span><span>0</span><span>Чёрные +</span></div>
+      <div class="material-values">
+        <span>♟ Пешка<br><b>1.0</b></span><span>♞ Конь<br><b>3.2</b></span><span>♝ Слон<br><b>3.35</b></span>
+        <span>♜ Ладья<br><b>5.0</b></span><span>♛ Ферзь<br><b>9.0</b></span><span>♚ Король<br><b>∞</b></span>
+      </div>
+    </article>
+    <article class="analysis-screen">
+      <div class="screen-top"><b>Общая оценка WGE</b><span>Позиция</span></div>
+      <div class="screen-board"><span>♜</span><span>♞</span><span>♝</span><span>♚</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♕</span><span>♔</span><span>♖</span><span>♘</span><span>♗</span><span>♙</span></div>
+      <div class="bar-demo"></div><div class="bar-labels"><span>Белые −</span><span>0</span><span>Чёрные +</span></div>
+      <small style="display:block;margin-top:12px">Учитывает не только фигуры, но и безопасность короля, структуру пешек, активность фигур, тактику и позиционные планы.</small>
+    </article>
+  </div>
+  <p class="muted" style="margin-top:12px">Материальные веса Weytzeug: пешка 100 · конь 320 · слон 335 · ладья 500 · ферзь 900 cp. Король не имеет обычной материальной цены. Положение общей шкалы — оценка позиции в пешечных единицах; это не вероятность победы.</p>
+
+  <h3 style="margin-top:28px">Как выглядит анализ хода</h3>
+  <div class="analysis-demo">
+    <article class="analysis-screen">
+      <div class="screen-top"><b>Ходы партии</b><span>Weytzeug</span></div>
+      <div class="move-list">
+        <div class="move-row"><span>1. e4</span><b class="grade-good">Хороший</b></div>
+        <div class="move-row"><span>1... e5</span><b class="grade-good">Хороший</b></div>
+        <div class="move-row"><span>2. Nf3</span><b class="grade-best">Лучший</b></div>
+        <div class="move-row"><span>2... Qh4??</span><b class="grade-bad">Зевок</b></div>
+      </div>
+    </article>
+    <article class="analysis-screen">
+      <div class="screen-top"><b>Варианты</b><span>Подсказки</span></div>
+      <div class="screen-board"><span>♜</span><span>♞</span><span>♝</span><span>♚</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♕</span><span>♔</span><span>♖</span><span>♘</span><span>♗</span><span>♙</span></div>
+      <div class="move-list"><div class="move-row"><span>Лучший ход</span><b class="grade-best">Зелёный</b></div><div class="move-row"><span>Второй вариант</span><b class="grade-bad">Жёлтый</b></div></div>
+    </article>
+  </div>
+
   <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
     <div class="tile"><strong>01 · Правила</strong><small>Легальность ходов и специальные случаи</small></div>
