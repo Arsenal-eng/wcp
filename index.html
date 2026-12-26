@@ -350,6 +350,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"Ж",J:"Ж",c:"♘",C:"♘",f:"▣",F:"▣",h:"♕",H:"♕",e:"♗",E:"♗",t:"♜",T:"♜",D:"🦆","!":"×"};
  document.querySelectorAll(".variant-board").forEach(board=>{
    const rows=(board.dataset.board||"").split("/");
+   const variant=board.closest(".variant-card-v2")?.dataset.variant;
    const size=rows.length===7?7:8;
    board.classList.toggle("board-7",size===7);
    rows.forEach((row,y)=>Array.from(row).forEach((ch,x)=>{
