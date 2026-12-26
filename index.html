@@ -56,11 +56,10 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .analysis-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
 .analysis-screen{background:#242b33;border-radius:9px;padding:13px;color:#f2f4f8;min-width:0}
 .screen-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#d9e0e8;margin-bottom:10px}
-.screen-board{width:min(100%,170px);aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);border:4px solid #4a515b}
-.screen-board span{display:grid;place-items:center;font:26px Georgia,serif;color:#26221e}
-.screen-board span:nth-child(odd){background:#eee3cf}.screen-board span:nth-child(even){background:#8c674b}
-.screen-board span:nth-child(4n+1),.screen-board span:nth-child(4n+4){background:#8c674b}
-.screen-board span:nth-child(4n+2),.screen-board span:nth-child(4n+3){background:#eee3cf}
+.screen-board{width:min(100%,310px);aspect-ratio:1;margin:8px auto;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:8px solid #49301f;border-radius:5px;overflow:hidden;background:#49301f;box-shadow:0 7px 18px #0007,inset 0 0 0 2px #c59b61;}
+.screen-board span{display:grid;place-items:center;position:relative;min-width:0;min-height:0;background:#ead8b5;}
+.screen-board span.light{background:linear-gradient(145deg,#f3e5c7,#d6bd91)}.screen-board span.dark{background:linear-gradient(145deg,#a77b51,#704a30)}
+.screen-board .piece-icon{width:91%;height:91%;filter:drop-shadow(0 2px 2px #0008)}
 .move-list{margin-top:10px;display:grid;gap:5px;font:11px ui-monospace,monospace}
 .move-row{display:flex;justify-content:space-between;gap:8px;background:#151b22;border-radius:5px;padding:6px 8px}
 .grade-good{color:#8ee0aa}.grade-bad{color:#f3bd68}.grade-best{color:#8acbff}
@@ -134,9 +133,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .tactic-card h4{margin:8px 0 5px;font-size:1rem}.tactic-card p{font-size:.84rem;line-height:1.45;color:var(--gray);margin:0 0 10px}
 .tactic-sticker{display:inline-flex;align-items:center;gap:5px;border-radius:7px;padding:5px 9px;font-weight:900;font-size:.78rem;letter-spacing:.02em}
 .tactic-sticker.bad{background:#fce1df;color:#a52b26;border:1px solid #e7aaa5}.tactic-sticker.brilliant{background:#dff5e8;color:#146b43;border:1px solid #9ed5b5}
-.tactic-board{width:min(100%,260px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:5px solid #51351f;border-radius:5px;overflow:hidden;margin:10px auto;background:#51351f;box-shadow:0 5px 13px #0002}
-.tactic-square{display:grid;place-items:center;position:relative;font-size:clamp(15px,2.4vw,25px);line-height:1;user-select:none}
-.tactic-square.light{background:#f0dfbd}.tactic-square.dark{background:#98704b}.tactic-square.white-piece{color:#fffdf1;text-shadow:0 1px 2px #49351f,1px 1px 2px #49351f,-1px -1px 1px #49351f}.tactic-square.black-piece{color:#20232a;text-shadow:0 1px 1px #fff5}
+.tactic-board{width:min(100%,340px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:7px solid #49301f;border-radius:5px;overflow:hidden;margin:10px auto;background:#49301f;box-shadow:0 7px 18px #0004,inset 0 0 0 2px #c59b61}
+.tactic-square{display:grid;place-items:center;position:relative;min-width:0;min-height:0;line-height:1;user-select:none}.tactic-square .piece-icon{width:94%;height:94%;filter:drop-shadow(0 2px 2px #0008)}
+.tactic-square.light{background:linear-gradient(145deg,#f3e5c7,#d6bd91)}.tactic-square.dark{background:linear-gradient(145deg,#a77b51,#704a30)}.tactic-square.white-piece{color:#fffdf1;text-shadow:0 1px 2px #49351f,1px 1px 2px #49351f,-1px -1px 1px #49351f}.tactic-square.black-piece{color:#20232a;text-shadow:0 1px 1px #fff5}
 .tactic-square.highlight{box-shadow:inset 0 0 0 3px #d5ad3d;background:#e6d18b}.tactic-line{font-weight:800;font-size:.82rem;text-align:center;padding:8px;background:#f4efe4;border-radius:8px;color:#433526;margin-top:8px}
 .tactic-note{font-size:.76rem;color:var(--gray);margin-top:12px}
 .tactic-card.brilliant-card{grid-column:1/-1}
@@ -146,7 +145,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .brilliant-step small{display:block;font-size:.7rem;line-height:1.35;min-height:30px}
 .tactic-board.mini{width:min(100%,190px);margin:7px auto}
 @media(max-width:850px){.tactic-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.tactic-grid{grid-template-columns:1fr}.tactic-board{width:min(100%,280px)}.brilliant-steps{grid-template-columns:1fr}.tactic-board.mini{width:min(100%,240px)}}
+@media(max-width:560px){.tactic-grid{grid-template-columns:1fr}.tactic-board{width:min(100%,340px)}.brilliant-steps{grid-template-columns:1fr}.tactic-board.mini{width:min(100%,240px)}}
 
 /* Interactive tactical move-rating examples */
 .interactive-tactics .tactic-card{display:flex;flex-direction:column;align-items:stretch}
@@ -312,7 +311,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     </article>
     <article class="analysis-screen">
       <div class="screen-top"><b>Общая оценка WGE</b><span>Позиция</span></div>
-      <div class="screen-board"><span>♜</span><span>♞</span><span>♝</span><span>♚</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♕</span><span>♔</span><span>♖</span><span>♘</span><span>♗</span><span>♙</span></div>
+      <div class="screen-board" data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" aria-label="Начальная шахматная позиция"></div>
       <div class="bar-demo"></div><div class="bar-labels"><span>Белые −</span><span>0</span><span>Чёрные +</span></div>
       <small style="display:block;margin-top:12px">Учитывает не только фигуры, но и безопасность короля, структуру пешек, активность фигур, тактику и позиционные планы.</small>
     </article>
@@ -332,7 +331,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     </article>
     <article class="analysis-screen">
       <div class="screen-top"><b>Варианты</b><span>Подсказки</span></div>
-      <div class="screen-board"><span>♜</span><span>♞</span><span>♝</span><span>♚</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♕</span><span>♔</span><span>♖</span><span>♘</span><span>♗</span><span>♙</span></div>
+      <div class="screen-board" data-fen="rnb1k1nr/pppp1ppp/8/4p3/4P2q/5N2/PPPP1PPP/RNBQKB1R" aria-label="Позиция после 2...Qh4"></div>
       <div class="move-list"><div class="move-row"><span>Лучший ход</span><b class="grade-best">Зелёный</b></div><div class="move-row"><span>Второй вариант</span><b class="grade-bad">Жёлтый</b></div></div>
     </article>
   </div>
@@ -712,36 +711,39 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <script>
 (function(){
- const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
- function decode(fen){const rows=fen.split("/");return rows.map(row=>{const out=[];for(const ch of row){if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push(".");}else out.push(ch);}return out;});}
- function encode(board){return board.map(row=>{let out="",empty=0;for(const ch of row){if(ch===".")empty++;else{if(empty){out+=empty;empty=0;}out+=ch;}}if(empty)out+=empty;return out;}).join("/");}
- function render(el,fen){
+ const shapes={
+  p:'<circle cx="50" cy="27" r="13"/><path d="M37 43Q50 49 63 43L59 57Q72 67 73 79H27Q28 67 41 57z"/><path d="M22 82h56v8H22z"/>',
+  r:'<path d="M23 13h13v13h9V13h10v13h9V13h13v29H23z"/><path d="M31 43h38l-5 35H36z"/><path d="M22 81h56v9H22z"/>',
+  n:'<path d="M25 81h52v9H25zM30 77q-1-20 18-34-12-14 1-30 5 13 22 13-4 17 7 28 8 9 5 23z"/><path d="M49 32q8-8 17-2l-5 8-12-1z"/><circle cx="62" cy="29" r="2.5" fill="#6c4528"/>',
+  b:'<path d="M50 10Q25 27 43 48Q28 62 29 79h42q-1-17-16-31Q73 28 50 10z"/><path d="M42 25l16 16" stroke="#8c704e" stroke-width="4"/><path d="M22 82h56v8H22z"/>',
+  q:'<path d="M20 24l13 13 17-25 17 25 13-13-5 34H25z"/><circle cx="20" cy="19" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="80" cy="19" r="5"/><path d="M29 61h42l7 18H22zM20 82h60v8H20z"/>',
+  k:'<path d="M45 8h10v12h12v9H55v11H45V29H33v-9h12z"/><path d="M50 42q-23 0-22 25l-6 12h56l-6-12q1-25-22-25z"/><path d="M20 82h60v8H20z"/>'
+ };
+ function pieceSvg(ch){
+  const white=ch===ch.toUpperCase(),key=ch.toLowerCase(),fill=white?'url(#ivoryT)':'url(#darkT)',edge=white?'#806344':'#080c12';
+  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ivoryT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef2"/><stop offset=".48" stop-color="#e8d8b8"/><stop offset="1" stop-color="#a98a5e"/></linearGradient><linearGradient id="darkT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c8794"/><stop offset=".45" stop-color="#343c48"/><stop offset="1" stop-color="#10151d"/></linearGradient></defs><ellipse cx="50" cy="91" rx="29" ry="4" fill="#17120d" opacity=".25"/><g fill="'+fill+'" stroke="'+edge+'" stroke-width="2.8" stroke-linejoin="round">'+(shapes[key]||'')+'</g><path d="M29 78h42M24 86h52" stroke="'+(white?'#fff8df':'#aab0b8')+'" stroke-width="2" opacity=".7"/></svg>';
+ }
+ function decode(fen){return fen.split("/").map(row=>{const out=[];for(const ch of row){if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push(".");}else out.push(ch);}return out;});}
+ function render(el,fen,cls="tactic-square"){
   const pos=decode(fen);el.innerHTML="";
   pos.forEach((row,y)=>row.forEach((ch,x)=>{
-   const cell=document.createElement("span");cell.className="tactic-square "+(((x+y)%2)?"dark":"light");
-   cell.dataset.square=y+","+x;
-   if(ch!=="."){cell.classList.add(ch===ch.toUpperCase()?"white-piece":"black-piece");cell.textContent=glyph[ch]||ch;}
+   const cell=document.createElement("span");cell.className=cls+" "+(((x+y)%2)?"dark":"light");cell.dataset.square=y+","+x;
+   if(ch!=="."){cell.classList.add(ch===ch.toUpperCase()?"white-piece":"black-piece");cell.innerHTML=pieceSvg(ch);}
    el.appendChild(cell);
   }));
  }
+ document.querySelectorAll(".screen-board[data-fen]").forEach(el=>render(el,el.dataset.fen,"screen-square"));
  document.querySelectorAll(".interactive-tactics .tactic-card").forEach(card=>{
   const board=card.querySelector(".playable-tactic-board"),buttons=[...card.querySelectorAll(".tactic-choices button")],result=card.querySelector(".tactic-result"),reset=card.querySelector(".tactic-reset"),initial=board.dataset.position;
   let selected=null;
   function show(button){
-   const fen=button.dataset.position,kind=button.dataset.class;
-   render(board,fen);buttons.forEach(b=>b.classList.toggle("active",b===button));
-   result.className="tactic-result "+kind;
+   render(board,button.dataset.position);buttons.forEach(b=>b.classList.toggle("active",b===button));
+   result.className="tactic-result "+button.dataset.class;
    result.innerHTML="<b>"+button.dataset.grade+" · Оценка "+button.dataset.score+"</b><span>"+button.dataset.note+"</span>";
   }
   buttons.forEach(button=>button.addEventListener("click",()=>show(button)));
-  board.addEventListener("click",event=>{
-   const cell=event.target.closest(".tactic-square");if(!cell)return;
-   if(selected)selected.classList.remove("selected");selected=cell;cell.classList.add("selected");
-  });
-  reset.addEventListener("click",()=>{
-   selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));
-   result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";
-  });
+  board.addEventListener("click",event=>{const cell=event.target.closest(".tactic-square");if(!cell)return;if(selected)selected.classList.remove("selected");selected=cell;cell.classList.add("selected");});
+  reset.addEventListener("click",()=>{selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";});
   reset.click();
  });
 })();
