@@ -553,6 +553,8 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    const ch=state[r][c],color=side(ch);
    if(pendingDuck){
     if(ch!=='.')return;
+    // Утка одна: сначала убираем её с предыдущей клетки.
+    for(let rr=0;rr<size;rr++)for(let cc=0;cc<files;cc++)if(state[rr][cc]==='D')state[rr][cc]='.';
     state[r][c]='D';pendingDuck=false;turn=turn==="white"?"black":"white";
     help.textContent="Ход "+(turn==="white"?"белых":"чёрных")+" · выберите фигуру.";
     render();return;
