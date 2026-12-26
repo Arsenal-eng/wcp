@@ -1,251 +1,139 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WannaChess — исследовательский проект</title>
-
-  <style>
-    :root {
-      color-scheme: light;
-      --brown: #765238;
-      --brown-dark: #4f392a;
-      --yellow: #f1e2a8;
-      --yellow-soft: #faf4df;
-      --white: #ffffff;
-      --gray: #77736d;
-      --light-gray: #f1f0ed;
-      --line: #dedbd4;
-      --ink: #292722;
-      --max: 1080px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
-    body {
-      margin: 0;
-      background: var(--light-gray);
-      color: var(--ink);
-      font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    header {
-      background: var(--brown-dark);
-      color: var(--white);
-      padding: 48px max(24px, calc((100% - var(--max))/2)) 28px;
-      border-bottom: 7px solid var(--yellow);
-    }
-    header h1 { margin: 0 0 8px; font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -.045em; }
-    header > p { max-width: 760px; margin: 14px 0 28px; color: #eee8df; font-size: 1.08rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    nav a {
-      color: var(--white); text-decoration: none; font-size: .9rem;
-      padding: 8px 13px; border: 1px solid #ffffff45; border-radius: 6px;
-    }
-    nav a:hover, nav a:focus { background: var(--yellow); color: var(--brown-dark); }
-    main { width: min(var(--max), calc(100% - 36px)); margin: 34px auto 70px; }
-    section {
-      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
-      padding: clamp(22px, 4vw, 42px); margin: 0 0 24px;
-      box-shadow: 0 4px 18px #3b2a1b0a;
-    }
-    section h2 {
-      margin: 0 0 24px; padding: 0 0 13px; color: var(--brown-dark);
-      border-bottom: 3px solid var(--yellow); font-size: clamp(1.55rem, 3vw, 2.15rem);
-      letter-spacing: -.025em;
-    }
-    section h3 { margin: 28px 0 8px; color: var(--brown); font-size: 1.12rem; }
-    section p { margin: 8px 0 14px; }
-    section li { margin: 6px 0; padding-left: 3px; }
-    section ul, section ol { padding-left: 24px; }
-    section ul li::marker { color: var(--brown); }
-    section ol li::marker { color: var(--brown); font-weight: 700; }
-    a { color: var(--brown); text-underline-offset: 3px; }
-    a:hover { color: var(--brown-dark); }
-    hr { display: none; }
-    #intro h3 { display: inline-block; background: var(--yellow-soft); padding: 5px 10px; border-radius: 4px; }
-    #chapter-1, #chapter-2 { border-top: 6px solid var(--brown); }
-    #conclusion { background: var(--yellow-soft); }
-    #sources { background: #fafafa; }
-    #demo { background: var(--brown-dark); color: var(--white); }
-    #demo h2 { color: var(--white); border-color: var(--yellow); }
-    #demo a { color: var(--yellow); }
-    footer { padding: 24px; text-align: center; color: var(--gray); font-size: .88rem; }
-    @media (max-width: 640px) {
-      header { padding: 34px 20px 22px; }
-      nav { gap: 6px; }
-      nav a { font-size: .82rem; padding: 7px 9px; }
-      main { width: min(100% - 22px, var(--max)); margin-top: 16px; }
-      section { border-radius: 9px; padding: 20px 17px; margin-bottom: 14px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WannaChess — исследовательский проект</title>
+<style>
+:root{--brown:#765238;--dark:#4f392a;--yellow:#f1e2a8;--cream:#faf4df;--white:#fff;--gray:#77736d;--pale:#f1f0ed;--line:#dedbd4;--ink:#292722}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--dark);color:white;padding:42px max(22px,calc((100% - 1040px)/2)) 25px;border-bottom:7px solid var(--yellow)}
+header h1{font-size:clamp(2.5rem,7vw,4.4rem);line-height:1;margin:0;letter-spacing:-.05em}
+header p{font-size:1.05rem;color:#eee8df;max-width:680px;margin:14px 0 25px}
+nav{display:flex;flex-wrap:wrap;gap:7px}nav a{color:white;text-decoration:none;border:1px solid #ffffff50;border-radius:6px;padding:7px 11px;font-size:.88rem}nav a:hover{background:var(--yellow);color:var(--dark)}
+main{width:min(1040px,calc(100% - 32px));margin:28px auto 60px}
+section{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,36px);margin-bottom:18px;box-shadow:0 4px 18px #3b2a1b0a}
+h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--dark);margin:0 0 22px;padding-bottom:11px;border-bottom:3px solid var(--yellow)}
+h3{font-size:1rem;color:var(--brown);margin:0 0 8px}
+p{margin:8px 0}small,.muted{color:var(--gray)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--cream);border:1px solid #eadfbf;border-radius:9px;padding:16px;min-height:92px}
+.tile strong{display:block;color:var(--dark);font-size:1.05rem;margin-bottom:4px}
+.kicker{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:700;margin-bottom:9px}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.node{flex:1 1 140px;background:var(--cream);border:1px solid #e8dbb5;border-radius:9px;padding:16px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:86px}
+.node b{color:var(--dark)}.arrow{align-self:center;color:var(--brown);font-size:1.35rem;font-weight:700}
+.node.primary{background:var(--dark);border-color:var(--dark);color:white}.node.primary b{color:var(--yellow)}
+.tag{display:inline-block;background:var(--yellow);color:var(--dark);font-weight:700;padding:5px 10px;border-radius:5px;font-size:.85rem}
+.chapter{border-top:6px solid var(--brown)}
+#conclusion{background:var(--cream)}
+#sources{background:#fafafa}
+#demo{background:var(--dark);color:white}#demo h2{color:white;border-color:var(--yellow)}#demo a{color:var(--yellow)}
+footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30px}
+@media(max-width:600px){header{padding:32px 18px 22px}main{width:calc(100% - 20px);margin-top:14px}section{padding:19px 16px}.arrow{transform:rotate(90deg);width:100%;text-align:center;line-height:1}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>WannaChess</h1>
-    <p>Создание шахматной онлайн-платформы с собственным интеллектуальным движком при совместной работе человека и искусственного интеллекта</p>
-    <nav>
-      <a href="#intro">Введение</a> |
-      <a href="#chapter-1">Глава I. WannaChess</a> |
-      <a href="#chapter-2">Глава II. Weytzeug</a> |
-      <a href="#conclusion">Заключение</a> |
-      <a href="#sources">Источники</a>
-    </nav>
-  </header>
+<header>
+  <h1>WannaChess</h1>
+  <p>Шахматная онлайн-платформа и собственный движок Weytzeug</p>
+  <nav>
+    <a href="#intro">Исследование</a><a href="#chapter-1">Платформа</a><a href="#chapter-2">Движок</a><a href="#conclusion">Итоги</a><a href="#sources">Источники</a>
+  </nav>
+</header>
+<main>
+<section id="intro">
+  <div class="kicker">Исследовательский проект</div>
+  <h2>Человек + ИИ = программный продукт?</h2>
+  <div class="grid">
+    <div class="tile"><h3>Проблема</h3><strong>Эффективность совместной разработки</strong></div>
+    <div class="tile"><h3>Объект</h3><strong>Разработка ПО человеком и ИИ</strong></div>
+    <div class="tile"><h3>Предмет</h3><strong>WannaChess и Weytzeug</strong></div>
+    <div class="tile"><h3>Гипотеза</h3><strong>ИИ эффективен при контроле человека</strong></div>
+    <div class="tile"><h3>Цель</h3><strong>Создать и исследовать шахматную платформу</strong></div>
+    <div class="tile"><h3>Срок разработки</h3><strong>Около 2 недель</strong></div>
+  </div>
+  <div style="margin-top:18px"><span class="tag">Методы</span> Анализ · проектирование · программирование · тестирование · сравнение</div>
+</section>
 
-  <main>
-    <section id="intro">
-      <h2>Введение</h2>
-      <h3>Актуальность</h3>
-      <p>Развитие искусственного интеллекта расширяет возможности создания программного обеспечения. Однако сложные программы требуют проектирования, проверки алгоритмов, тестирования и исправления ошибок. Создание шахматной платформы с собственным движком позволяет рассмотреть, как человек и ИИ могут совместно решать такую задачу.</p>
+<section id="chapter-1" class="chapter">
+  <div class="kicker">Глава I</div><h2>WannaChess — платформа</h2>
+  <h3>Эволюция проекта</h3>
+  <div class="flow" aria-label="Этапы создания">
+    <div class="node"><b>Офлайн-шахматы</b><small>Стартовая идея</small></div><div class="arrow">→</div>
+    <div class="node"><b>Варианты</b><small>Новые режимы</small></div><div class="arrow">→</div>
+    <div class="node"><b>Мультиплеер</b><small>Игра онлайн</small></div><div class="arrow">→</div>
+    <div class="node primary"><b>Weytzeug</b><small>Собственный движок</small></div>
+  </div>
+  <h3 style="margin-top:26px">Основные модули</h3>
+  <div class="grid">
+    <div class="tile"><strong>♟ Игровая система</strong><small>Классические шахматы</small></div>
+    <div class="tile"><strong>♜ Варианты</strong><small>Авторские правила и режимы</small></div>
+    <div class="tile"><strong>⌕ Анализ</strong><small>Партии и варианты ходов</small></div>
+    <div class="tile"><strong>⇄ Мультиплеер</strong><small>Сетевая игра</small></div>
+    <div class="tile"><strong>⚙ Инструменты</strong><small>Тестирование и обучение</small></div>
+    <div class="tile"><strong>♞ Weytzeug</strong><small>Собственный шахматный ИИ</small></div>
+  </div>
+  <h3 style="margin-top:26px">Распределение работы</h3>
+  <div class="flow">
+    <div class="node"><b>Человек</b><small>Идеи · задачи · решения · проверка</small></div>
+    <div class="arrow">+</div>
+    <div class="node"><b>ИИ</b><small>Код · анализ · поиск ошибок</small></div>
+    <div class="arrow">→</div>
+    <div class="node primary"><b>WannaChess</b><small>Совместный результат</small></div>
+  </div>
+</section>
 
-      <h3>Проблема исследования</h3>
-      <p>Насколько эффективно человек и искусственный интеллект могут совместно разработать сложную шахматную программную систему?</p>
+<section id="chapter-2" class="chapter">
+  <div class="kicker">Глава II</div><h2>Weytzeug — шахматный движок</h2>
+  <h3>Принцип работы</h3>
+  <div class="flow">
+    <div class="node"><b>Позиция</b><small>Текущее состояние доски</small></div><div class="arrow">→</div>
+    <div class="node"><b>Генерация</b><small>Легальные ходы</small></div><div class="arrow">→</div>
+    <div class="node"><b>Поиск</b><small>Расчёт продолжений</small></div><div class="arrow">→</div>
+    <div class="node"><b>Оценка</b><small>Сравнение позиций</small></div><div class="arrow">→</div>
+    <div class="node primary"><b>Лучший ход</b><small>Выбор решения</small></div>
+  </div>
+  <h3 style="margin-top:26px">Что исследуется</h3>
+  <div class="grid">
+    <div class="tile"><strong>01 · Правила</strong><small>Легальность ходов и специальные случаи</small></div>
+    <div class="tile"><strong>02 · Поиск</strong><small>Алгоритмы расчёта вариантов</small></div>
+    <div class="tile"><strong>03 · Оценка</strong><small>Материал, активность, безопасность</small></div>
+    <div class="tile"><strong>04 · Стиль</strong><small>Агрессивная и гамбитная игра</small></div>
+    <div class="tile"><strong>05 · Скорость</strong><small>Глубина, узлы, время расчёта</small></div>
+    <div class="tile"><strong>06 · Проверка</strong><small>Тесты корректности и качества</small></div>
+  </div>
+  <p class="muted" style="margin-top:18px">Численные результаты и графики добавляются только после проведения и фиксации измерений.</p>
+</section>
 
-      <h3>Противоречие</h3>
-      <p>ИИ способен ускорять программирование, но сгенерированный им код может содержать ошибки и нуждается в проверке человеком.</p>
+<section id="conclusion">
+  <div class="kicker">Результат исследования</div><h2>Итоги</h2>
+  <div class="flow">
+    <div class="node"><b>Платформа</b><small>WannaChess</small></div><div class="arrow">+</div>
+    <div class="node"><b>Движок</b><small>Weytzeug</small></div><div class="arrow">+</div>
+    <div class="node"><b>Совместная разработка</b><small>Человек и ИИ</small></div>
+  </div>
+  <p style="margin-top:18px"><b>Главный вопрос:</b> насколько эффективна совместная разработка сложного ПО?</p>
+  <p class="muted">Окончательный вывод — по результатам тестирования.</p>
+</section>
 
-      <h3>Объект исследования</h3>
-      <p>Процесс совместной разработки программного обеспечения человеком и искусственным интеллектом.</p>
+<section id="sources">
+  <div class="kicker">Материалы</div><h2>Источники</h2>
+  <div class="grid">
+    <div class="tile"><strong>Levy Rozman</strong><small>How to Win at Chess · 2023</small><p><a href="https://www.penguinrandomhouse.com/books/719889/how-to-win-at-chess-by-levy-rozman/9781984862075/">Издатель</a></p></div>
+    <div class="tile"><strong>ИИ-инструменты</strong><small>ChatGPT · DeepSeek · Grok · Claude · Qwen</small></div>
+    <div class="tile"><strong>Исходный код</strong><small><a href="https://github.com/Arsenal-eng/WannaChess">GitHub · WannaChess</a></small></div>
+  </div>
+  <p class="muted" style="margin-top:14px">Полный библиографический список и техническая документация будут оформлены в итоговой версии.</p>
+</section>
 
-      <h3>Предмет исследования</h3>
-      <p>Методы и результаты совместной разработки шахматной платформы WannaChess и её собственного движка Weytzeug.</p>
-
-      <h3>Гипотеза</h3>
-      <p>При правильном распределении задач и постоянном контроле человека ИИ может стать эффективным инструментом создания сложного программного продукта, включающего собственные алгоритмические компоненты.</p>
-
-      <h3>Цель</h3>
-      <p>Разработать и исследовать шахматную онлайн-платформу WannaChess с собственным движком Weytzeug, созданную при совместной работе человека и ИИ.</p>
-
-      <h3>Задачи</h3>
-      <ol>
-        <li>Изучить принципы работы шахматных движков и алгоритмов игрового поиска.</li>
-        <li>Разработать архитектуру и основные алгоритмы Weytzeug.</li>
-        <li>Создать и развивать веб-платформу WannaChess.</li>
-        <li>Реализовать игровые, аналитические и дополнительные функции.</li>
-        <li>Использовать ИИ на этапах проектирования, программирования и анализа.</li>
-        <li>Провести тестирование платформы и движка.</li>
-        <li>Проанализировать результаты и ограничения.</li>
-      </ol>
-
-      <h3>Методы исследования</h3>
-      <p>Изучение источников, анализ, проектирование, программирование, экспериментальное тестирование, сравнение и систематизация результатов.</p>
-    </section>
-
-    <hr>
-
-    <section id="chapter-1">
-      <h2>Глава I. WannaChess — шахматная онлайн-платформа</h2>
-      <p>В этой главе рассматривается платформа как готовый программный продукт: её назначение, устройство, возможности и результаты проверки.</p>
-
-      <h3>1.1. История создания проекта</h3>
-      <p>Здесь будет описано, с какой идеи началась WannaChess, как менялись задачи и какие этапы прошёл проект.</p>
-
-      <h3>1.2. Структура платформы</h3>
-      <p>Здесь будет схема основных частей сайта и описание того, как они взаимодействуют.</p>
-
-      <h3>1.3. Игровые возможности</h3>
-      <ul>
-        <li>Игра в классические шахматы.</li>
-        <li>Авторские шахматные варианты.</li>
-        <li>Онлайн-игра и взаимодействие игроков — после проверки актуального состояния.</li>
-      </ul>
-
-      <h3>1.4. Анализ партий</h3>
-      <ul>
-        <li>Просмотр ходов партии.</li>
-        <li>Анализ позиций и вариантов.</li>
-        <li>Оценка качества ходов — в пределах реально реализованных возможностей.</li>
-      </ul>
-
-      <h3>1.5. Дополнительные инструменты</h3>
-      <p>Здесь будут описаны тренировки, игровые режимы и другие функции, которые доступны в проверяемой версии платформы.</p>
-
-      <h3>1.6. Совместная работа человека и ИИ</h3>
-      <p>Какие решения принимал автор, в каких задачах помогал ИИ, как проверялись предложенные изменения и исправлялись ошибки.</p>
-
-      <h3>1.7. Проверка платформы</h3>
-      <p>Таблица испытаний: проверяемая функция, метод проверки, число испытаний, успешные результаты, обнаруженные ошибки и вывод.</p>
-    </section>
-
-    <hr>
-
-    <section id="chapter-2">
-      <h2>Глава II. Weytzeug — собственный шахматный движок</h2>
-      <p>В этой главе подробно рассматривается техническая основа шахматного ИИ, используемого в WannaChess.</p>
-
-      <h3>2.1. Что такое шахматный движок</h3>
-      <p>Краткое объяснение задач движка: получение позиции, генерация допустимых ходов, поиск продолжений и выбор хода.</p>
-
-      <h3>2.2. Архитектура Weytzeug</h3>
-      <p>Схема основных модулей движка и обмена данными между ними.</p>
-
-      <h3>2.3. Генерация легальных ходов</h3>
-      <p>Как движок учитывает шах, рокировку, взятие на проходе, превращение пешки и другие правила.</p>
-
-      <h3>2.4. Алгоритмы игрового поиска</h3>
-      <p>Описание фактически используемых алгоритмов поиска, порядка рассмотрения ходов и углубления анализа.</p>
-
-      <h3>2.5. Оценка шахматных позиций</h3>
-      <p>Какие факторы учитывает оценка: материал, безопасность короля, активность фигур, пешечная структура и другие реализованные параметры.</p>
-
-      <h3>2.6. Особенности игрового стиля</h3>
-      <p>Как реализуется агрессивный стиль Weytzeug и каким образом проверяется, что рискованные ходы имеют расчётное основание.</p>
-
-      <h3>2.7. Оптимизация производительности</h3>
-      <p>Какие узкие места были найдены, какие оптимизации проведены и как измерялось их влияние.</p>
-
-      <h3>2.8. Тестирование движка</h3>
-      <p>Результаты проверки корректности ходов, скорости поиска, глубины, числа обработанных узлов и качества игры. Все показатели будут сопровождаться условиями измерения.</p>
-
-      <h3>2.9. Ограничения и дальнейшее развитие</h3>
-      <p>Какие задачи движок пока решает недостаточно хорошо и какие улучшения планируются.</p>
-    </section>
-
-    <hr>
-
-    <section id="conclusion">
-      <h2>Заключение</h2>
-      <p>Здесь будут подведены итоги: достигнута ли цель, какие задачи выполнены, подтверждена ли гипотеза, какие результаты показали испытания и в чём практическая значимость проекта.</p>
-    </section>
-
-    <section id="sources">
-      <h2>Список литературы и источников</h2>
-
-      <h3>1. Литература</h3>
-      <ol>
-        <li>Rozman, L. <i>How to Win at Chess: The Ultimate Guide for Beginners and Beyond</i> / Levy Rozman. — Ten Speed Press, 2023. — 272 p. — ISBN 978-1-984862-07-5.</li>
-      </ol>
-      <p>Книга использовалась как дополнительный источник по шахматным принципам, тактике и стратегии. Отдельные идеи и принципы повлияли на подход к игровому стилю и развитию шахматных функций WannaChess. Она не является источником программного кода Weytzeug.</p>
-      <p>Издательская страница книги: <a href="https://www.penguinrandomhouse.com/books/719889/how-to-win-at-chess-by-levy-rozman/9781984862075/">Penguin Random House</a>.</p>
-
-      <h3>2. Инструменты искусственного интеллекта, использованные при разработке</h3>
-      <p>При создании WannaChess и Weytzeug использовались инструменты генеративного искусственного интеллекта. По оценке автора, около 90% работы по подготовке и написанию программного кода выполнялось при основной помощи ChatGPT. Дополнительно DeepSeek, Grok, Claude и Qwen применялись для поиска ошибок, проверки отдельных решений, получения альтернативных объяснений и анализа проблем.</p>
-      <p>ИИ использовался как инструмент разработки, а не как самостоятельный автор проекта. Постановка задач, выбор направлений развития, принятие решений, проверка предложенного кода, запуск испытаний и оценка результатов осуществлялись при участии автора. Сгенерированные решения не считались правильными без проверки.</p>
-      <ul>
-        <li>OpenAI ChatGPT — основной инструмент помощи при разработке и подготовке кода.</li>
-        <li>DeepSeek — дополнительный анализ и поиск возможных ошибок.</li>
-        <li>Grok — дополнительная проверка решений и поиск ошибок.</li>
-        <li>Anthropic Claude — анализ кода и поиск возможных ошибок.</li>
-        <li>Qwen — дополнительная проверка и анализ отдельных решений.</li>
-      </ul>
-
-      <h3>3. Программные и технические материалы</h3>
-      <ol>
-        <li>Исходный код проекта WannaChess и движка Weytzeug. Репозиторий проекта: <a href="https://github.com/Arsenal-eng/WannaChess">GitHub — Arsenal-eng/WannaChess</a>.</li>
-        <li>Документация и технические материалы использованных языков программирования, библиотек и платформ — будут перечислены с указанием конкретных названий и версий после окончательной проверки состава проекта.</li>
-      </ol>
-
-      <p><b>Примечание:</b> список будет дополнен всеми источниками, которые фактически использовались при подготовке теоретической части и реализации проекта. Даты обращения к электронным ресурсам и библиографическое оформление будут приведены к требованиям школы в окончательной версии.</p>
-    </section>
-
-    <section id="demo">
-      <h2>Попробовать WannaChess</h2>
-      <p>Таким образом, была создана шахматная онлайн-платформа, объединяющая игру, варианты, анализ партий и собственный шахматный движок Weytzeug.</p>
-      <p><a href="#" aria-disabled="true">Ссылка на действующую платформу будет добавлена после проверки адреса.</a></p>
-    </section>
-  </main>
-
-  <footer>
-    <p>Исследовательский проект WannaChess. Черновой макет структуры, без окончательного оформления.</p>
-  </footer>
-</body>
-</html>
+<section id="demo">
+  <div class="kicker" style="color:var(--yellow)">Демонстрация продукта</div><h2>Попробовать WannaChess</h2>
+  <p>Сканируй QR-код или открой платформу по ссылке.</p>
+  <p><a href="https://github.com/Arsenal-eng/WannaChess">Репозиторий проекта</a></p>
+  <small style="color:#ddd">Адрес работающего сайта будет добавлен после проверки.</small>
+</section>
+</main>
+<footer>WannaChess · Исследовательский проект</footer>
+</body></html>
