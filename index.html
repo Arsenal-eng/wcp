@@ -413,8 +413,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <script>
 (function(){
- const names={p:"Пешка",r:"Ладья",n:"Конь",b:"Слон",q:"Ферзь",k:"Король",
-  j:"Шут",f:"Форт",c:"Кентавр",h:"Помощник",e:"Епископ",t:"Ладья (авторская)",
+ const names=variant==="author2"?{f:"Пешка",t:"Ладья",c:"Верблюд",e:"Епископ",h:"Помощник",k:"Король"}:
+  variant==="custom7"?{p:"Воин",j:"Шут",b:"Слон",f:"Форт",c:"Кентавр",k:"Король"}:
+  {p:"Пешка",r:"Ладья",n:"Конь",b:"Слон",q:"Ферзь",k:"Король",j:"Шут",f:"Форт",c:"Кентавр",h:"Помощник",e:"Епископ",t:"Ладья (авторская)",
   D:"Утка", "!":"Маркер взятия", x:"Зона взрыва", "*":"Центр"};
  const dirs={n:[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],
   b:[[-1,-1],[-1,1],[1,-1],[1,1]],r:[[-1,0],[1,0],[0,-1],[0,1]],
@@ -468,13 +469,23 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     for(const [dr,dc] of [[-2,-1],[-2,1],[2,-1],[2,1],[-1,-2],[-1,2],[1,-2],[1,2]])add(r+dr,c+dc);
    }else if(variant==="chaturanga"&&p==='q'){
     for(const [dr,dc] of dirs.b)add(r+dr,c+dc);
-   }else if(variant==="author2"){
-    if(p==='k'){for(const [dr,dc] of dirs.b)add(r+dr,c+dc);}
-    else if(p==='t'){for(const [dr,dc] of [...dirs.k]){const rr=r+dr*2,cc=c+dc*2;if(inside(rr,cc))add(rr,cc);}}
+    }else if(variant==="author2"){
+    if(p==='f'){
+     const fwd=color===1?-1:1;
+     for(const dc of [-1,1])if(inside(r+fwd,c+dc)&&state[r+fwd][c+dc]==='.')out.push([r+fwd,c+dc]);
+     if(inside(r+fwd,c)&&side(state[r+fwd][c])===-color)out.push([r+fwd,c]);
+    }else if(p==='t'){slide(dirs.k,2);}
     else if(p==='c'){for(const [dr,dc] of [[-3,-1],[-3,1],[-1,-3],[-1,3],[1,-3],[1,3],[3,-1],[3,1]])add(r+dr,c+dc);}
-    else if(p==='e'){const fwd=color===1?-1:1;if(inside(r+fwd,c)&&state[r+fwd][c]==='.')out.push([r+fwd,c]);for(const dc of [-1,1])if(inside(r+fwd,c+dc)&&side(state[r+fwd][c+dc])===-color)out.push([r+fwd,c+dc]);}
-    else if(p==='h'){for(const [dr,dc] of dirs.k)add(r+dr,c+dc);}
-    else slide(dirs.r);
+    else if(p==='e'){
+     const fwd=color===1?-1:1;if(inside(r+fwd,c)&&state[r+fwd][c]==='.')out.push([r+fwd,c]);
+     for(const [dr,dc] of dirs.b){for(let n=1;n<size;n++){const rr=r+dr*n,cc=c+dc*n;if(!inside(rr,cc))break;const dest=state[rr][cc];if(side(dest)===color)break;if(side(dest)===-color){out.push([rr,cc]);break;}}}
+    }else if(p==='h'){
+     for(const [dr,dc] of dirs.r)if(inside(r+dr,c+dc)&&state[r+dr][c+dc]==='.')out.push([r+dr,c+dc]);
+     for(const [dr,dc] of dirs.b)if(inside(r+dr,c+dc)&&side(state[r+dr][c+dc])===-color)out.push([r+dr,c+dc]);
+    }else if(p==='k'){
+     for(const [dr,dc] of dirs.b)if(inside(r+dr,c+dc)&&state[r+dr][c+dc]==='.')out.push([r+dr,c+dc]);
+     for(const [dr,dc] of dirs.r)if(inside(r+dr,c+dc)&&side(state[r+dr][c+dc])===-color)out.push([r+dr,c+dc]);
+    }
    }else if(p==='n'){for(const [dr,dc] of dirs.n)add(r+dr,c+dc);}
    else if(p==='k'){for(const [dr,dc] of dirs.k)add(r+dr,c+dc);}
    else if(p==='b'){slide(dirs.b);}
