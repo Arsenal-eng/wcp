@@ -357,7 +357,8 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
      const cell=document.createElement("span");
      cell.className="variant-square "+(((x+y)%2)?"dark":"light");
      if(ch==="*")cell.classList.add("center-goal");
-     if(ch==="x")cell.classList.add("blast");\n     if(ch==="!")cell.classList.add("mandatory-capture");
+     if(ch==="x")cell.classList.add("blast");
+     if(ch==="!")cell.classList.add("mandatory-capture");
      if(ch==="D")cell.classList.add("duck-square");
      if(ch!=="."&&ch!==" "&&ch!=="*"){
        const mark=document.createElement("span");
