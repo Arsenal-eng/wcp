@@ -71,6 +71,35 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .material-values span{background:#fff9e9;border:1px solid #e8dbb5;border-radius:5px;text-align:center;padding:5px 2px;font-size:11px;color:var(--dark)}
 @media(max-width:620px){.analysis-demo{grid-template-columns:1fr}.variant-art{height:84px}}
 
+
+/* Expanded chess-variant gallery */
+.variant-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
+.variant-heading h3{margin:0 0 5px}.variant-heading p{max-width:680px;color:var(--gray);margin:0;font-size:.92rem}
+.variant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.variant-card-v2{overflow:hidden;border:1px solid #e4d8bd;border-radius:12px;background:#fffdf7;min-width:0}
+.variant-visual{padding:14px 14px 10px;background:linear-gradient(135deg,#f3ead7,#e9dfca);border-bottom:1px solid #e4d8bd;display:flex;flex-direction:column;align-items:center;gap:8px}
+.variant-board{width:min(100%,224px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:4px solid #4f392a;border-radius:4px;box-shadow:0 4px 10px #38281926;overflow:hidden}
+.variant-board.board-7{width:min(100%,196px);grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
+.variant-square{display:grid;place-items:center;position:relative;font:clamp(15px,2.4vw,25px)/1 Georgia,serif;color:#211d19}
+.variant-square.light{background:#f1e4c9}.variant-square.dark{background:#8c674b;color:#17130f}
+.variant-square .piece-white{color:#fffaf0;text-shadow:0 1px 2px #30271f,0 0 2px #30271f}
+.variant-square .piece-black{color:#252a31;text-shadow:0 1px 1px #fff5}
+.variant-square.blast{background:#d36d48!important;box-shadow:inset 0 0 0 2px #8f2f25}
+.variant-square.center-goal{background:#d9bd59!important;box-shadow:inset 0 0 0 2px #8b6a16}
+.variant-square.duck-square{background:#b4c5a4!important}
+.variant-square .duck-mark{font-size:clamp(14px,2.2vw,22px)}
+.diagram-label{font-size:.76rem;color:#62584b;text-align:center;min-height:18px}
+.diagram-counter,.diagram-reserve{width:min(100%,224px);display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:#514638}
+.diagram-counter span,.diagram-reserve span{background:#fffaf0;border:1px solid #dfcfad;border-radius:5px;padding:5px 7px}
+.diagram-reserve{flex-direction:column;text-align:center}
+.variant-copy{padding:14px 16px 16px}
+.variant-meta{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#8a6746;margin-bottom:5px}
+.variant-copy h4{font-size:1.08rem;line-height:1.2;color:var(--dark);margin:0 0 8px}
+.variant-copy p{font-size:.88rem;line-height:1.48;margin:0;color:#49453e}
+.rule-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.rule-chips span{font-size:.69rem;font-weight:700;color:#5a432f;background:#f2e7ca;border:1px solid #e6d6ad;border-radius:5px;padding:4px 7px}
+.variant-footnote{font-size:.78rem;color:var(--gray);margin:13px 0 0}
+@media(max-width:680px){.variant-grid{grid-template-columns:1fr}.variant-board{width:min(100%,245px)}.variant-copy p{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -115,22 +144,61 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="tile"><strong>♞ Weytzeug</strong><small>Собственный шахматный ИИ</small></div>
   </div>
 
-  <h3 style="margin-top:26px">Варианты шахмат</h3>
-  <div class="showcase-grid">
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">♟</span></div><strong>Классика</strong><small>Стандартные шахматы 8×8.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♞ ♜ ♝ ♚ ♛ ♝ ♜ ♞" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">960</span></div><strong>Фишер · Chess960</strong><small>Случайная начальная расстановка фигур.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♚ ♛ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">☼</span></div><strong>Чатуранга</strong><small>Древняя индийская предшественница шахмат.</small></article>
-    <article class="variant-card"><div class="variant-art wide" data-top="♜ ♚ ♝ ♝ ♟ ♞ ♟" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">7×7</span></div><strong>Авторский №1</strong><small>Собственная доска и набор правил.</small></article>
-    <article class="variant-card"><div class="variant-art wide" data-top="♜ ♞ ♝ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">7×7</span></div><strong>Авторский №2</strong><small>Бойцы, башни, верблюды, эпископы и помощник.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">✹</span></div><strong>Ядерные</strong><small>Взятие фигуры вызывает взрыв вокруг клетки.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">🦆</span></div><strong>С уткой</strong><small>Нейтральная утка блокирует клетку и перемещается после хода.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">✓✓✓</span></div><strong>Три шаха</strong><small>Побеждает тот, кто первым объявит три шаха.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">▲</span></div><strong>Царь горы</strong><small>Нужно привести короля в одну из центральных клеток.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">＋♞</span></div><strong>Crazyhouse · дурдом</strong><small>Взятые фигуры можно возвращать на доску за свой ход.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">↗</span></div><strong>Антишахматы</strong><small>Цель — первым избавиться от всех своих фигур.</small></article>
-    <article class="variant-card"><div class="variant-art" data-top="♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜" data-bottom="♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟"><span class="mark">♟×</span></div><strong>Орда</strong><small>Одна сторона начинает огромной армией пешек против обычной армии.</small></article>
+  <div class="variant-heading">
+    <div><h3>Варианты шахмат</h3><p>Одна доска, но совершенно разные задачи: меняются стартовая позиция, движения фигур, правила взятия или сама цель партии.</p></div>
+    <span class="tag">12 режимов</span>
   </div>
-
+  <div class="variant-grid" id="variantGallery">
+    <article class="variant-card-v2" data-variant="classic">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Стандартная расстановка · 8×8</span></div>
+      <div class="variant-copy"><div class="variant-meta">Базовый режим</div><h4>Классические шахматы</h4><p>Две армии по 16 фигур. Цель — поставить мат королю соперника. Пешки, рокировка, взятие на проходе и превращение работают по обычным шахматным правилам.</p><div class="rule-chips"><span>8×8</span><span>Мат</span><span>Рокировка</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="960">
+      <div class="variant-visual"><div class="variant-board" data-board="bbqnnrkr/pppppppp/......../......../......../......../PPPPPPPP/BBQNNRKR"></div><span class="diagram-label">Пример допустимой позиции Chess960</span></div>
+      <div class="variant-copy"><div class="variant-meta">Случайная стартовая позиция</div><h4>Фишер · Chess960</h4><p>Пешки остаются на привычных местах, а восемь фигур на первой горизонтали перемешиваются. Всего возможно 960 стартовых расстановок. Слоны обязаны стоять на клетках разного цвета, а король — между ладьями. Цель и обычные ходы остаются классическими; рокировка адаптирована к новой расстановке.</p><div class="rule-chips"><span>960 позиций</span><span>Без заученного дебюта</span><span>Мат</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="chaturanga">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Схема начальной армии; правила фигур иные</span></div>
+      <div class="variant-copy"><div class="variant-meta">Исторический предшественник шахмат</div><h4>Чатуранга</h4><p>Название древнеиндийской игры связано с четырьмя родами войск. В реализации WannaChess используется двухсторонняя доска с привычной стартовой схемой, но особыми ходами: слон прыгает на две клетки по диагонали, советник ходит на одну клетку по диагонали, пешка продвигается только на одну клетку. Рокировки, шаха и мата нет: победа достигается взятием царя.</p><div class="rule-chips"><span>Исторический вариант</span><span>Прыжок слона</span><span>Взятие царя</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="custom7">
+      <div class="variant-visual"><div class="variant-board board-7" data-board="jkb bfcf/ppppppp/......./......./......./......./PPPPPPP/JKB BFCF"></div><span class="diagram-label">Собственная расстановка · 7×7</span></div>
+      <div class="variant-copy"><div class="variant-meta">Авторская разработка WannaChess</div><h4>Авторский №1</h4><p>Отдельная семиклеточная доска и нестандартный набор фигур. Воины двигаются на одну клетку вперёд и берут по диагонали; шут скользит по диагонали и может шагнуть вперёд; слоны прыгают через одну клетку по диагонали; форты движутся по прямой на одну или две клетки; кентавры сочетают ход коня и короля. Шах и мат не используются, короля можно взять.</p><div class="rule-chips"><span>7×7</span><span>Шут</span><span>Форт</span><span>Кентавр</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="author2">
+      <div class="variant-visual"><div class="variant-board board-7" data-board="hcekect/fffffff/......./......./......./......./FFFFFFF/HCEKECT"></div><span class="diagram-label">Собственная расстановка · 7×7</span></div>
+      <div class="variant-copy"><div class="variant-meta">Авторская разработка WannaChess</div><h4>Авторский №2</h4><p>Семь бойцов впереди и шесть типов фигур с разными правилами. Боец ходит по диагонали вперёд, но берёт прямо; башня проходит до двух клеток в любом направлении; верблюд прыгает ходом 3+1; эпископ идёт вперёд на одну клетку и берёт по диагонали на любое расстояние; король ходит по диагонали, а берёт по прямой; помощник действует наоборот. Победа — взятие короля.</p><div class="rule-chips"><span>7×7</span><span>Верблюд 3+1</span><span>Эпископ</span><span>Помощник</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="atomic">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...x..../..xxx.../...x..../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Красная зона — пример радиуса взрыва 3×3</span></div>
+      <div class="variant-copy"><div class="variant-meta">Изменено правило взятия</div><h4>Ядерные шахматы</h4><p>Каждое взятие вызывает взрыв на поле 3×3 вокруг клетки, где произошло взятие. Взявшая и взятая фигуры уничтожаются, соседние фигуры тоже исчезают, но пешки рядом с эпицентром обычно выживают. Можно выиграть, уничтожив короля соперника взрывом. Поэтому обычные защитные построения и жертвы работают совершенно иначе.</p><div class="rule-chips"><span>Взрыв 3×3</span><span>Пешки выживают рядом</span><span>Уничтожить короля</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="duck">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...D..../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Утка показана в условном примере после хода</span></div>
+      <div class="variant-copy"><div class="variant-meta">Нейтральная фигура-препятствие</div><h4>Шахматы с уткой</h4><p>После каждого хода фигурой игрок обязан поставить нейтральную утку на свободную клетку. Она блокирует клетку и проход через неё, но конь может перепрыгнуть препятствие. Шаха и мата нет: короля можно взять. Утка превращает доску в постоянно меняющийся лабиринт и может перекрывать линии атаки или спасать короля.</p><div class="rule-chips"><span>Утка 🦆</span><span>Блокирует поле</span><span>Взятие короля</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="threecheck">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><div class="diagram-counter"><span>Белые <b>0 / 3</b></span><span>Чёрные <b>0 / 3</b></span></div></div>
+      <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Три шаха · 3-Check</h4><p>Почти все классические правила сохраняются, но каждый объявленный шах записывается в счётчик. Кто первым даст три шаха, тот выигрывает, даже если мат ещё не поставлен. Двойной шах за один ход считается как один. Мат также остаётся обычным способом победы.</p><div class="rule-chips"><span>Счётчик шахов</span><span>3 шаха = победа</span><span>Мат тоже работает</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="koth">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...HH.../...HH.../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Центральная зона: d4, e4, d5, e5</span></div>
+      <div class="variant-copy"><div class="variant-meta">Изменено условие победы</div><h4>Царь горы · King of the Hill</h4><p>Действуют обычные шахматные правила, но появляется второй путь к победе. Достаточно безопасно привести своего короля на одну из четырёх центральных клеток: d4, e4, d5 или e5. Поэтому центр становится не просто важной зоной, а прямой целью партии.</p><div class="rule-chips"><span>4 клетки центра</span><span>Мгновенная победа</span><span>Обычный мат тоже работает</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="crazyhouse">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../......../......../......../PPPPPPPP/RNBQKBNR"></div><div class="diagram-reserve"><span>Резерв белых: <b>♞ ♟</b></span><span>Взятые фигуры можно вернуть на доску</span></div></div>
+      <div class="variant-copy"><div class="variant-meta">Фигуры возвращаются в игру</div><h4>Crazyhouse · «Дурдом»</h4><p>Взятую фигуру соперника игрок получает в резерв уже своего цвета. Вместо обычного хода её можно выставить на любую свободную клетку. Пешку нельзя поставить на первую или восьмую горизонталь. Даже почти проигранная позиция может мгновенно измениться: новая фигура появляется прямо возле короля.</p><div class="rule-chips"><span>Резерв</span><span>Выставление фигур</span><span>Тактические ловушки</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="antichess">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../...x..../......../......../PPPPPPPP/RNBQKBNR"></div><span class="diagram-label">Знак × напоминает: взятие обязательно, если доступно</span></div>
+      <div class="variant-copy"><div class="variant-meta">Цель перевёрнута</div><h4>Антишахматы · Losing Chess</h4><p>Задача — не поставить мат, а избавиться от собственных фигур. Если можно взять фигуру соперника, взятие обязательно: игрок не вправе выбрать тихий ход. Побеждает тот, кто первым теряет все фигуры или остаётся без доступных ходов. Шаха и мата в обычном смысле нет.</p><div class="rule-chips"><span>Обязательное взятие</span><span>Избавиться от фигур</span><span>Без шаха и мата</span></div></div>
+    </article>
+    <article class="variant-card-v2" data-variant="horde">
+      <div class="variant-visual"><div class="variant-board" data-board="rnbqkbnr/pppppppp/......../pp....pp/pppppppp/pppppppp/pppppppp/pppppppp"></div><span class="diagram-label">36 пешек против стандартной чёрной армии</span></div>
+      <div class="variant-copy"><div class="variant-meta">Неравные стартовые армии</div><h4>Орда · Horde</h4><p>Чёрные начинают обычной армией, а белые — 36 пешками без короля. Задачи сторон разные: белым нужно поставить мат чёрному королю, чёрным — уничтожить все пешки орды. Это проверка того, как численное преимущество и отсутствие короля меняют стратегию.</p><div class="rule-chips"><span>36 пешек</span><span>Без белого короля</span><span>Разные цели</span></div></div>
+    </article>
+  </div>
+  <p class="variant-footnote">Схемы показывают стартовые позиции или условные игровые ситуации, а не реальные скриншоты партий. Для авторских вариантов правила взяты из реализации WannaChess; для общеизвестных вариантов описания сверены с опубликованными правилами.</p>
   <h3 style="margin-top:28px">Другие возможности</h3>
   <div class="feature-grid">
     <article class="feature-card"><div class="feature-icon">♟</div><strong>Анализ партии</strong><small>Загрузка PGN, оценка ходов, поиск ошибок и график изменения преимущества.</small><div class="mini-flow"><span>PGN</span><b>→</b><span>Weytzeug</span><b>→</b><span>Разбор</span></div></article>
@@ -276,4 +344,29 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 </section>
 </main>
 <footer>WannaChess · Исследовательский проект</footer>
+
+<script>
+(function(){
+ const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"♟",J:"♟",c:"♘",C:"♘",f:"▣",F:"▣",h:"♕",H:"♕",e:"♗",E:"♗",t:"♜",T:"♜",D:"🦆"};
+ document.querySelectorAll(".variant-board").forEach(board=>{
+   const rows=(board.dataset.board||"").split("/");
+   const size=rows.length===7?7:8;
+   board.classList.toggle("board-7",size===7);
+   rows.forEach((row,y)=>Array.from(row).forEach((ch,x)=>{
+     const cell=document.createElement("span");
+     cell.className="variant-square "+(((x+y)%2)?"dark":"light");
+     if(ch==="H")cell.classList.add("center-goal");
+     if(ch==="x")cell.classList.add("blast");
+     if(ch==="D")cell.classList.add("duck-square");
+     if(ch!=="."&&ch!==" "){
+       const mark=document.createElement("span");
+       if(ch==="D"){mark.className="duck-mark";mark.textContent="🦆";}
+       else {mark.className=ch===ch.toUpperCase()?"piece-white":"piece-black";mark.textContent=glyph[ch]||ch;}
+       cell.appendChild(mark);
+     }
+     board.appendChild(cell);
+   }));
+ });
+})();
+</script>
 </body></html>
