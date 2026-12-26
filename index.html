@@ -31,6 +31,7 @@ p{margin:8px 0}small,.muted{color:var(--gray)}
 #sources{background:#fafafa}
 #demo{background:var(--dark);color:white}#demo h2{color:white;border-color:var(--yellow)}#demo a{color:var(--yellow)}
 .stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.stat{min-height:180px}.number{font-size:3rem;line-height:1.05;font-weight:800;color:var(--brown);margin:14px 0 8px}.chart-note{margin-top:18px;padding:17px;border:1px dashed var(--line);border-radius:9px}.chart-empty{height:74px;display:flex;align-items:end;gap:10px;margin:12px 0}.chart-empty span{display:block;flex:1;background:var(--yellow);border:1px solid #e8dbb5;border-radius:5px 5px 0 0;height:18%}.chart-empty span:nth-child(2){height:36%}.chart-empty span:nth-child(3){height:26%}.chart-empty span:nth-child(4){height:50%}.chart-empty span:nth-child(5){height:42%}
+.benchmark-bars{display:grid;gap:11px;margin:18px 0 12px}.benchmark-row{display:grid;grid-template-columns:88px minmax(0,1fr) 68px;gap:9px;align-items:center;font-size:.84rem}.benchmark-row b{text-align:right;color:var(--dark);font-variant-numeric:tabular-nums}.benchmark-track{height:17px;background:#eeeae1;border:1px solid var(--line);border-radius:6px;overflow:hidden}.benchmark-track i{display:block;height:100%;background:var(--brown);border-radius:5px}@media(max-width:420px){.benchmark-row{grid-template-columns:72px minmax(0,1fr) 58px;gap:6px;font-size:.76rem}}
 footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30px}
 @media(max-width:600px){header{padding:32px 18px 22px}main{width:calc(100% - 20px);margin-top:14px}section{padding:19px 16px}.arrow{transform:rotate(90deg);width:100%;text-align:center;line-height:1}}
 
@@ -423,30 +424,34 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   <div class="kicker">Экспериментальная часть</div><h2>Результаты испытаний</h2>
   <div class="grid stats">
     <div class="tile stat">
-      <div class="kicker">Weytzeug vs Stockfish</div>
-      <div class="number">—</div>
-      <strong>Среднее число ходов</strong>
-      <small>Партий: — · Дата: —</small>
+      <div class="kicker">Бенчмарк поиска Weytzeug 0.82.1</div>
+      <div class="number">16 387</div>
+      <strong>Средний NPS · быстрый режим</strong>
+      <small>8 позиций · глубина 4 достигнута в 3 из 8 · 26.12.2026</small>
     </div>
     <div class="tile stat">
-      <div class="kicker">Weytzeug vs Weytzeug</div>
-      <div class="number">—</div>
-      <strong>Среднее число ходов</strong>
-      <small>Партий: — · Дата: —</small>
+      <div class="kicker">Тактическая безопасность</div>
+      <div class="number">20</div>
+      <strong>Проверок известных зевков</strong>
+      <small>5 позиций · 4 конфигурации поиска · 0 сбоев · все известные зевки отвергнуты</small>
     </div>
     <div class="tile stat">
-      <div class="kicker">Задачи Stockfish</div>
-      <div class="number">—</div>
-      <strong>Решено задач</strong>
-      <small>Всего проверено: — · Дата: —</small>
+      <div class="kicker">Сравнение с исторической версией</div>
+      <div class="number">0</div>
+      <strong>Регрессий в 4 сравнениях</strong>
+      <small>Текущая и базовая версии отвергли по 4 известных зевка · 26.12.2026</small>
     </div>
   </div>
   <div class="chart-note">
-    <b>Сравнение результатов</b>
-    <div class="chart-empty"><span></span><span></span><span></span><span></span><span></span></div>
-    <small>Графики появятся после фиксации партий и результатов задач.</small>
+    <b>Скорость поиска: обычный и быстрый режимы</b>
+    <div class="benchmark-bars" role="img" aria-label="Средний NPS: обычный режим 11975, быстрый режим 16387">
+      <div class="benchmark-row"><span>Обычный</span><div class="benchmark-track"><i style="width:73.1%"></i></div><b>11 975</b></div>
+      <div class="benchmark-row"><span>Быстрый</span><div class="benchmark-track"><i style="width:100%"></i></div><b>16 387</b></div>
+    </div>
+    <small>Быстрый режим показал примерно на 36,8% больше узлов в секунду. Оба прогона: 8 одинаковых позиций, глубина 4, лимит 2,5 с и 400 000 узлов на позицию; глубины 4 достигли 3 из 8 позиций в каждом режиме.</small>
   </div>
-  <p class="muted">Важно: среднее число ходов показывает длину партий, а не силу движка. Для оценки силы отдельно учитываются победы, ничьи и поражения.</p>
+  <p class="muted">Важно: это измерения скорости поиска и тактические регрессионные тесты, а не результаты матчей. В репозитории пока не обнаружены сохранённые партии Weytzeug против Stockfish или в режиме самоигры, а также протокол решения шахматных задач Stockfish. Поэтому средняя длина партий и число решённых задач не подменяются выдуманными значениями.</p>
+  <p class="muted">Источник: <a href="https://github.com/Arsenal-eng/WannaChess/actions/runs/51999862882" target="_blank" rel="noopener">GitHub Actions · WGE regression tests · 26.12.2026</a> · отчёты benchmark, pruning A/B, tactical regression и historical search A/B.</p>
 </section>
 
 <section id="conclusion">
