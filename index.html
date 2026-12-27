@@ -116,6 +116,15 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .rule-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
 .rule-chips span{font-size:.7rem;font-weight:700;color:#5a432f;background:#f2e7ca;border:1px solid #e6d6ad;border-radius:5px;padding:4px 7px}
 .variant-footnote{font-size:.78rem;color:var(--gray);margin:13px 0 0}
+
+.special-moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 10px}
+.special-move-card{display:grid;grid-template-columns:minmax(125px,.8fr) minmax(0,1.2fr);gap:13px;align-items:center;padding:14px;background:#fffaf0;border:1px solid #e6d6ad;border-radius:11px}
+.special-move-card h4{margin:0 0 5px;color:var(--dark);font-size:1rem}
+.special-move-card p{margin:0;color:#49453e;font-size:.83rem;line-height:1.45}
+.special-move-card svg{display:block;width:100%;height:auto;max-height:132px}
+.special-move-note{grid-column:1/-1;margin:0!important;padding:10px 12px;border-left:4px solid var(--brown);background:#f4efe4;border-radius:5px;color:#5a5044;font-size:.78rem}
+@media(max-width:620px){.special-moves{grid-template-columns:1fr}.special-move-card{grid-template-columns:118px minmax(0,1fr);gap:10px;padding:11px}.special-move-card p{font-size:.79rem}}
+
 .variant-card-v2[data-variant="atomic"] .variant-visual{background:radial-gradient(ellipse at center,#f4d2b7,#e6c6a5 70%)}
 .variant-card-v2[data-variant="duck"] .variant-visual{background:linear-gradient(135deg,#dce8d1,#c3d2b5)}
 .variant-card-v2[data-variant="threecheck"] .variant-visual{background:linear-gradient(135deg,#e4e6f0,#c9cede)}
@@ -306,6 +315,43 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     </article>
   </div>
   <p class="variant-footnote">Схемы показывают стартовые позиции или условные игровые ситуации, а не реальные скриншоты партий. Для авторских вариантов правила сверены с исходным кодом WannaChess; для общеизвестных вариантов использованы опубликованные описания: <a href="https://support.chess.com/en/articles/8583983-how-do-i-play-chess-variants" target="_blank" rel="noopener">справочник Chess.com</a>, <a href="https://www.chess.com/terms/chess-variants" target="_blank" rel="noopener">правила и обзор вариантов</a> и <a href="https://arbiters.fide.com/wp-content/uploads/Publications/Manual/ARBManual2021.pdf" target="_blank" rel="noopener">рекомендации FIDE по Chess960</a>. Чатуранга в WannaChess — упрощённая игровая реализация, а не заявление о единственной исторически точной реконструкции.</p>
+  <div class="variant-heading" style="margin-top:24px">
+    <div><h3>Два специальных хода</h3><p>Они встречаются почти во всех режимах галереи и меняют привычные правила движения короля и пешек.</p></div>
+    <span class="tag">Спецходы</span>
+  </div>
+  <div class="special-moves" aria-label="Схемы рокировки и взятия на проходе">
+    <article class="special-move-card">
+      <svg viewBox="0 0 220 132" role="img" aria-label="Схема короткой рокировки: король e1 переходит на g1, ладья h1 на f1">
+        <defs><marker id="castleArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#a52b26" stroke-width="1.4"/></marker></defs>
+        <rect x="5" y="12" width="210" height="108" rx="7" fill="#ead8b5" stroke="#765238" stroke-width="2"/>
+        <path d="M47 12V120M89 12V120M131 12V120M173 12V120M5 66H215" stroke="#b18b5d" stroke-width="1"/>
+        <g fill="#4f392a" font-family="Georgia,serif" font-size="28" text-anchor="middle">
+          <text x="110" y="101">♔</text><text x="194" y="101">♖</text>
+        </g>
+        <path d="M111 73Q145 43 171 73" fill="none" stroke="#a52b26" stroke-width="3" marker-end="url(#castleArrow)"/>
+        <path d="M194 108Q153 127 132 108" fill="none" stroke="#286d38" stroke-width="3" marker-end="url(#castleArrow)"/>
+        <g fill="#5a432f" font-size="10" text-anchor="middle"><text x="110" y="10">e1</text><text x="152" y="10">f1</text><text x="194" y="10">h1</text></g>
+        <text x="151" y="48" fill="#a52b26" font-size="10" font-weight="700">король → g1</text>
+        <text x="151" y="126" fill="#286d38" font-size="10" font-weight="700">ладья → f1</text>
+      </svg>
+      <div><h4>♔ Рокировка</h4><p>Король сдвигается на две клетки к ладье, а ладья становится рядом с ним с другой стороны. На схеме показана короткая рокировка: Ke1–g1 и Rh1–f1.</p></div>
+    </article>
+    <article class="special-move-card">
+      <svg viewBox="0 0 220 132" role="img" aria-label="Схема взятия на проходе: белая пешка с e5 берет черную пешку на d5, переходя на d6">
+        <defs><marker id="passantArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#a52b26" stroke-width="1.4"/></marker></defs>
+        <rect x="5" y="8" width="210" height="116" rx="7" fill="#ead8b5" stroke="#765238" stroke-width="2"/>
+        <path d="M47 8V124M89 8V124M131 8V124M173 8V124M5 47H215M5 86H215" stroke="#b18b5d" stroke-width="1"/>
+        <g fill="#4f392a" font-family="Georgia,serif" font-size="27" text-anchor="middle"><text x="110" y="77">♙</text><text x="68" y="77">♟</text></g>
+        <path d="M110 57Q91 24 68 27" fill="none" stroke="#a52b26" stroke-width="3" marker-end="url(#passantArrow)"/>
+        <path d="M68 57L68 88" stroke="#286d38" stroke-width="2" stroke-dasharray="3 3"/>
+        <g fill="#5a432f" font-size="10" text-anchor="middle"><text x="110" y="7">e5</text><text x="68" y="7">d5</text><text x="68" y="119">d6</text></g>
+        <text x="148" y="23" fill="#a52b26" font-size="10" font-weight="700">взятие</text>
+        <text x="148" y="36" fill="#a52b26" font-size="10" font-weight="700">на проходе</text>
+      </svg>
+      <div><h4>♟ Взятие на проходе</h4><p>Если пешка соперника проходит две клетки и оказывается рядом, её можно немедленно взять так, будто она прошла только одну. В примере белая пешка с e5 идёт на d6, а чёрная пешка с d5 снимается с доски.</p></div>
+    </article>
+    <p class="special-move-note">В режимах WannaChess эти специальные ходы предусмотрены во всех вариантах, кроме двух авторских режимов и Чатуранги. Взятие на проходе возможно только сразу после двойного хода пешки.</p>
+  </div>
   <h3 style="margin-top:28px">Другие возможности</h3>
   <div class="feature-grid">
     <article class="feature-card"><div class="feature-icon">♟</div><strong>Анализ партии</strong><small>Загрузка PGN, оценка ходов, поиск ошибок и график изменения преимущества.</small><div class="mini-flow"><span>PGN</span><b>→</b><span>Weytzeug</span><b>→</b><span>Разбор</span></div></article>
