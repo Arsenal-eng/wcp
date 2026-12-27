@@ -956,7 +956,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   function clickPassant(sq){
    if(phase==='done')return;
    if(phase==='start'&&(sq==='d7'||sq==='f7')){selected=sq;render([sq[0]+'5']);return;}
-   if(phase==='start'&&selected&&(sq===selected[0]+'5')){const from=selected;pieces[sq]='p';delete pieces[from];epTarget=sq[0]+'6';epVictim=sq;selected=null;phase='ep';status.textContent='Чёрная пешка прошла две клетки. Теперь белая пешка может взять её на проходе.';render(['e6']);return;}
+   if(phase==='start'&&selected&&(sq===selected[0]+'5')){const from=selected;pieces[sq]='p';delete pieces[from];epTarget=sq[0]+'6';epVictim=sq;selected=null;phase='ep';status.textContent='Чёрная пешка прошла две клетки. Теперь белая пешка может взять её на проходе.';render([epTarget]);return;}
    if(phase==='ep'&&sq==='e5'){selected='e5';render([epTarget]);return;}
    if(phase==='ep'&&selected==='e5'&&sq===epTarget){pieces[epTarget]='P';delete pieces.e5;delete pieces[epVictim];selected=null;phase='done';status.textContent='Взятие на проходе выполнено: белая пешка на '+epTarget+', чёрная пешка снята с '+epVictim+'.';render();return;}
    if(phase==='ep'&&sq==='e5'){selected='e5';render([epTarget]);}
