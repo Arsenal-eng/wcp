@@ -1036,7 +1036,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    if(p&&color(p)===turn){selected=s;targets=legal(s);render();return;}
    selected=null;targets=[];render();
   }
-  function restart(){pieces={...initial};turn='w';selected=null;targets=[];ep=null;castleRights={K:true,Q:true};last=null;render();message(index===0?'Полноценная мини-позиция: двигай короля, ладьи и чёрного короля. ':'Мини-позиция: все фигуры ходят по обычным правилам. ');}
+  function restart(){pieces={...initial};turn=index===1?'b':'w';selected=null;targets=[];ep=null;castleRights={K:true,Q:true};last=null;render();message(index===0?'Полноценная мини-позиция: двигай короля, ладьи и чёрного короля. ':'Мини-позиция: все фигуры ходят по обычным правилам. ');}
   cells.forEach((cell,i)=>cell.addEventListener('click',()=>click(sq(Math.floor(i/8),i%8))));
   reset.addEventListener('click',restart);restart();
  }
