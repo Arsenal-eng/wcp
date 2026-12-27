@@ -336,6 +336,19 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 
 /* Weytzeug engine deep dive */
+
+.engine-example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.engine-example{background:#fffaf0;border:1px solid #e6d9bd;border-radius:9px;padding:13px;min-width:0}
+.engine-example h5{margin:0 0 7px;color:var(--dark);font-size:.9rem}
+.engine-example p,.engine-example li{font-size:.8rem;line-height:1.48;color:#554d43;margin:5px 0}
+.engine-example ol,.engine-example ul{padding-left:18px;margin:7px 0}
+.engine-example .sequence{display:block;padding:8px 9px;margin:8px 0;background:#f0e7d4;border-radius:6px;color:#493728;font:700 .77rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.engine-example .calculation{font-size:1.35rem;font-weight:900;color:var(--brown);font-variant-numeric:tabular-nums;margin:7px 0}
+.engine-example .example-tag{display:inline-block;margin-bottom:6px;padding:3px 7px;border-radius:5px;background:#efe3c4;color:#513b27;font-size:.68rem;font-weight:800}
+.engine-example .branch{padding:8px 9px;margin:7px 0;border-left:3px solid #a77b51;background:#f5efe3;border-radius:4px;font-size:.78rem;color:#514638}
+.engine-example .branch.good{border-color:#4d9870}.engine-example .branch.bad{border-color:#c46b57}
+@media(max-width:600px){.engine-example-grid{grid-template-columns:1fr}.engine-example{padding:11px}}
+
 .engine-deep{margin-top:22px;display:grid;gap:15px}
 .engine-section{padding:16px;background:#fffdf7;border:1px solid #e6dcc8;border-radius:12px}
 .engine-section h4{margin:0 0 7px;color:var(--dark);font-size:1.04rem}
@@ -610,6 +623,70 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     </article>
   </div>
 
+
+    <article class="engine-section">
+      <h4>7. Семь примеров: как Weytzeug «думает» на практике</h4>
+      <p>Теория становится понятнее, когда видно, что именно меняется на доске. Ниже — короткие учебные ситуации. Там, где приведены условные оценки или ветви поиска, это иллюстрация принципа, а не заявление о конкретном результате запуска движка.</p>
+      <div class="engine-example-grid">
+        <div class="engine-example">
+          <span class="example-tag">Материал</span>
+          <h5>1. Почему ферзь дороже ладьи</h5>
+          <p>В оценочной функции Weytzeug фигуры имеют такие значения:</p>
+          <div class="calculation">900 − 500 = +400</div>
+          <p>Если сторона выигрывает ферзя за ладью, материальный баланс меняется примерно на 400 сантипешек, то есть на четыре пешки. Но движок ещё проверит, не получает ли соперник матовую атаку или решающую компенсацию.</p>
+          <div class="branch good">Вывод: выиграть ферзя за ладью обычно очень выгодно, но одной арифметики недостаточно.</div>
+        </div>
+        <div class="engine-example">
+          <span class="example-tag">Центр и развитие</span>
+          <h5>2. Почему 3.Bc4 — не просто красивый ход</h5>
+          <span class="sequence">1.e4 e5 2.Nf3 Nc6 3.Bc4</span>
+          <p>Белые развили коня и слона, борются за центр и направили слона на слабое поле f7. Ход одновременно помогает развитию и создаёт конкретную угрозу.</p>
+          <ul><li>пешка e4 занимает центр;</li><li>конь f3 давит на e5;</li><li>слон c4 смотрит на f7;</li><li>белые готовятся к рокировке.</li></ul>
+          <p>Поэтому оценка учитывает не только число фигур, но и то, насколько слаженно они работают.</p>
+        </div>
+        <div class="engine-example">
+          <span class="example-tag">Форпост и мобильность</span>
+          <h5>3. Когда конь на d5 становится сильным</h5>
+          <span class="sequence">Белый конь: d5 · белая пешка: e4</span>
+          <p>Пешка e4 поддерживает коня d5. Если у соперника больше нет пешек, способных прогнать его с этого поля, конь получает устойчивый форпост.</p>
+          <p>С d5 конь контролирует важные поля, атакует фигуры и не может быть легко вытеснен пешками. Это позиционная ценность, даже если материал у сторон одинаковый.</p>
+          <div class="branch good">Материал не изменился, но одна фигура стала заметно активнее.</div>
+        </div>
+        <div class="engine-example">
+          <span class="example-tag">Тактика · вилка</span>
+          <h5>4. Как один ход нападает сразу на две цели</h5>
+          <span class="sequence">Итальянская партия: 4.Ng5 h6?? 5.Nxf7!</span>
+          <p>В этой позиции белый конь с g5 прыгает на f7. Оттуда он одновременно нападает на ферзя d8 и ладью h8. Слон c4 защищает коня на f7, поэтому чёрный король не может просто взять его.</p>
+          <p>Если чёрные спасают ферзя, белые могут забрать ладью. Это пример двойного нападения, а не случайного «прыжка конём».</p>
+          <div class="branch bad">Ошибка: 4...h6?? прогоняет коня, но позволяет тактическую вилку.</div>
+          <p><small>Позиция после 4...h6: FEN <code>r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R</code>.</small></p>
+        </div>
+        <div class="engine-example">
+          <span class="example-tag">Альфа-бета-поиск</span>
+          <h5>5. Зачем считать не все ветви до конца</h5>
+          <p>Представим, что белые уже нашли ход A с результатом <b>+0,8</b>. Затем проверяется ход B. Чёрные находят ответ, после которого белым остаётся только <b>+0,2</b>.</p>
+          <div class="branch good"><b>Ход A:</b> лучший найденный результат для белых — +0,8.</div>
+          <div class="branch bad"><b>Ход B:</b> чёрные уже нашли ответ, ограничивающий результат белых уровнем +0,2 или хуже.</div>
+          <p>Белые не выберут B вместо A. Поэтому оставшиеся ответы внутри этой ветви можно отсечь. Так альфа-бета экономит время, не меняя итог выбора при корректных границах поиска.</p>
+        </div>
+        <div class="engine-example">
+          <span class="example-tag">Quiescence search</span>
+          <h5>6. Почему нельзя остановиться посреди размена</h5>
+          <p>Допустим, поиск дошёл до своей обычной глубины сразу после того, как белые взяли фигуру. На этом мгновении белые выглядят выигравшими материал.</p>
+          <div class="branch">Но позиция ещё не закончилась: чёрные могут немедленно ответить взятием, а белые — продолжить размен.</div>
+          <p>Quiescence search проверяет такие тактические продолжения, прежде чем окончательно оценивать позицию. Иначе движок мог бы принять временный выигрыш за настоящий.</p>
+          <div class="branch good">Идея: сначала закончить очевидный размен, потом подводить материальный итог.</div>
+        </div>
+        <div class="engine-example">
+          <span class="example-tag">Learning Core</span>
+          <h5>7. Как ошибка превращается в учебный материал</h5>
+          <p><b>Условный пример:</b> в нескольких партиях движок пропускает коневую вилку.</p>
+          <ol><li>Позиции с вилкой сохраняются.</li><li>Stockfish 19 помогает оценить лучший ответ.</li><li>Система отмечает повторяющийся мотив.</li><li>Кандидат с изменённым коэффициентом проходит тесты и матч против чемпиона.</li></ol>
+          <p>Если кандидат не показывает статистически подтверждённого улучшения, он не заменяет действующую версию. Именно поэтому последняя проверка кандидата закончилась решением «продолжить», а не автоматическим обновлением.</p>
+        </div>
+      </div>
+      <div class="engine-note"><b>Главная мысль:</b> Weytzeug не ищет «самый красивый ход». Он сравнивает продолжения, проверяет ответы соперника и старается выбрать позицию, которая останется выгодной после тактических возражений.</div>
+    </article>
   <div class="concept-heading">
     <div><div class="kicker">Шахматная база</div><h3>Шахматные понятия и игровые стили</h3></div>
     <p>Каждый пример можно переключить между исходной позицией и ключевым моментом. Нажми на клетку, чтобы увидеть её координату и фигуру.</p>
