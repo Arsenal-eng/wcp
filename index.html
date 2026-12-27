@@ -956,44 +956,89 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  const boards=[...document.querySelectorAll('.special-board[data-special-board]')];
  const shapes={
   K:'<path d="M45 8h10v13h13v9H55v12H45V30H32v-9h13z"/><path d="M50 43c-17 0-25 12-24 29l-5 9h58l-5-9c1-17-7-29-24-29z"/><path d="M19 82h62v8H19z"/>',
+  Q:'<path d="M20 24l13 13 17-25 17 25 13-13-5 34H25z"/><circle cx="20" cy="19" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="80" cy="19" r="5"/><path d="M29 61h42l7 18H22zM20 82h60v8H20z"/>',
   R:'<path d="M20 12h14v14h10V12h12v14h10V12h14v31H20z"/><path d="M29 43h42l-5 36H35z"/><path d="M19 81h62v9H19z"/>',
+  B:'<path d="M50 10Q25 27 43 48Q28 62 29 79h42q-1-17-16-31Q73 28 50 10z"/><path d="M42 25l16 16" stroke="#8c704e" stroke-width="4"/><path d="M22 82h56v8H22z"/>',
+  N:'<path d="M25 81h52v9H25zM30 77q-1-20 18-34-12-14 1-30 5 13 22 13-4 17 7 28 8 9 5 23z"/><circle cx="62" cy="29" r="2.5" fill="#6c4528"/>',
   P:'<circle cx="50" cy="27" r="15"/><path d="M37 43q13 7 26 0l-3 13q13 10 14 23H26q1-13 14-23z"/><path d="M19 81h62v9H19z"/>'
  };
- function pieceSvg(piece,square){
-  const white=piece===piece.toUpperCase(),id='sp'+square,fill=white?'url(#'+id+'w)':'url(#'+id+'b)',edge=white?'#806344':'#080c12';
-  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef2"/><stop offset=".48" stop-color="#e8d8b8"/><stop offset="1" stop-color="#a98a5e"/></linearGradient><linearGradient id="'+id+'b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87919e"/><stop offset=".48" stop-color="#343c48"/><stop offset="1" stop-color="#10151d"/></linearGradient></defs><ellipse cx="50" cy="92" rx="30" ry="4" fill="#17120d" opacity=".28"/><g fill="'+fill+'" stroke="'+edge+'" stroke-width="2.8" stroke-linejoin="round">'+shapes[piece.toUpperCase()]+'</g><path d="M29 77h42M23 86h54" stroke="'+(white?'#fff8df':'#aab0b8')+'" stroke-width="2.2" opacity=".75"/></svg>';
+ const glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+ function svg(piece,sq){
+  const white=piece===piece.toUpperCase(),id='sp-'+sq,fill=white?'url(#'+id+'w)':'url(#'+id+'b)';
+  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef2"/><stop offset=".48" stop-color="#e8d8b8"/><stop offset="1" stop-color="#a98a5e"/></linearGradient><linearGradient id="'+id+'b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87919e"/><stop offset=".48" stop-color="#343c48"/><stop offset="1" stop-color="#10151d"/></linearGradient></defs><ellipse cx="50" cy="92" rx="30" ry="4" fill="#17120d" opacity=".28"/><g fill="'+fill+'" stroke="'+(white?'#806344':'#080c12')+'" stroke-width="2.8" stroke-linejoin="round">'+shapes[piece.toUpperCase()]+'</g><path d="M29 77h42M23 86h54" stroke="'+(white?'#fff8df':'#aab0b8')+'" stroke-width="2.2" opacity=".75"/></svg>';
  }
  function setup(board,index){
   const cells=[...board.querySelectorAll('button')],card=board.closest('.special-move-card'),status=card.querySelector('.special-status'),reset=card.querySelector('.special-reset');
-  const initial=index===0?{a1:'R',e1:'K',h1:'R'}:{a1:'R',e5:'P',d7:'p',f7:'p'};
-  let pieces={...initial},selected=null,epTarget=null,epVictim=null,phase='start';
-  const files='abcdefgh';
-  const square=(i)=>files[i%8]+(8-Math.floor(i/8));
-  function render(targets=[]){
-   cells.forEach((cell,i)=>{
-    const sq=square(i),piece=pieces[sq]||'';
-    cell.innerHTML=piece?pieceSvg(piece,sq):'';
-    cell.classList.toggle('occupied',!!piece);
-    cell.classList.toggle('white-piece',!!piece&&piece===piece.toUpperCase());
-    cell.classList.toggle('black-piece',!!piece&&piece===piece.toLowerCase());
-    cell.classList.toggle('selected',sq===selected);
-    cell.classList.toggle('target',targets.includes(sq));
-    cell.setAttribute('aria-label',(piece?(piece===piece.toUpperCase()?'Белая ':'Чёрная ')+(piece==='K'?'король':piece==='R'?'ладья':'пешка'):'Пустая клетка')+' '+sq);
-   });
+  const files='abcdefgh',sq=(r,c)=>files[c]+(8-r),coord=s=>[8-Number(s[1]),files.indexOf(s[0])],inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+  const initial=index===0?{a1:'R',e1:'K',h1:'R',e8:'k'}:{a1:'R',e1:'K',e8:'k',e5:'P',d7:'p',f7:'p'};
+  let pieces={},turn='w',selected=null,targets=[],ep=null,castleRights={K:true,Q:true},last=null;
+  function color(p){return !p?null:(p===p.toUpperCase()?'w':'b');}
+  function at(r,c){return pieces[sq(r,c)]||'';}
+  function attacked(r,c,by){
+   for(const [s,p] of Object.entries(pieces)){if(color(p)!==by)continue;const [pr,pc]=coord(s),dr=r-pr,dc=c-pc,t=p.toLowerCase();
+    if(t==='p'&&dr===(by==='w'?-1:1)&&Math.abs(dc)===1)return true;
+    if(t==='n'&&((Math.abs(dr)===2&&Math.abs(dc)===1)||(Math.abs(dr)===1&&Math.abs(dc)===2)))return true;
+    if(t==='k'&&Math.max(Math.abs(dr),Math.abs(dc))===1)return true;
+    if((t==='b'||t==='q')&&Math.abs(dr)===Math.abs(dc)&&dr!==0 || (t==='r'||t==='q')&&((dr===0) !== (dc===0))){
+     const sr=Math.sign(dr),sc=Math.sign(dc);let rr=pr+sr,cc=pc+sc,clear=true;while(rr!==r||cc!==c){if(at(rr,cc)){clear=false;break;}rr+=sr;cc+=sc;}if(clear)return true;
+    }
+   }return false;
   }
-  function castle(to){const rookFrom=to==='g1'?'h1':'a1',rookTo=to==='g1'?'f1':'d1';pieces[to]='K';delete pieces.e1;pieces[rookTo]='R';delete pieces[rookFrom];selected=null;phase='done';status.textContent=to==='g1'?'Короткая рокировка выполнена: Ke1–g1, Rh1–f1.':'Длинная рокировка выполнена: Ke1–c1, Ra1–d1.';render();}
-  function clickCastle(sq){if(phase==='done')return;if(selected){if(sq==='g1'||sq==='c1'){castle(sq);return;}selected=null;render();return;}if(sq==='e1'){selected='e1';render(['g1','c1']);}}
-  function clickPassant(sq){
-   if(phase==='done')return;
-   if(phase==='start'&&(sq==='d7'||sq==='f7')){selected=sq;render([sq[0]+'5']);return;}
-   if(phase==='start'&&selected&&(sq===selected[0]+'5')){const from=selected;pieces[sq]='p';delete pieces[from];epTarget=sq[0]+'6';epVictim=sq;selected=null;phase='ep';status.textContent='Чёрная пешка прошла две клетки. Теперь белая пешка может взять её на проходе.';render([epTarget]);return;}
-   if(phase==='ep'&&sq==='e5'){selected='e5';render([epTarget]);return;}
-   if(phase==='ep'&&selected==='e5'&&sq===epTarget){pieces[epTarget]='P';delete pieces.e5;delete pieces[epVictim];selected=null;phase='done';status.textContent='Взятие на проходе выполнено: белая пешка на '+epTarget+', чёрная пешка снята с '+epVictim+'.';render();return;}
-   if(phase==='ep'&&sq==='e5'){selected='e5';render([epTarget]);}
+  function kingSquare(pos,side){return Object.keys(pos).find(s=>pos[s]===(side==='w'?'K':'k'));}
+  function inCheck(pos,side){const k=kingSquare(pos,side);if(!k)return false;const [r,c]=coord(k);return attacked(r,c,side==='w'?'b':'w');}
+  function pseudo(from){
+   const p=pieces[from],side=color(p),t=p.toLowerCase(),[r,c]=coord(from),out=[];
+   const add=(rr,cc)=>{if(inside(rr,cc)&&color(at(rr,cc))!==side)out.push(sq(rr,cc));};
+   if(t==='p'){
+    const d=side==='w'?-1:1,start=side==='w'?6:1;
+    if(inside(r+d,c)&&!at(r+d,c)){out.push(sq(r+d,c));if(r===start&&!at(r+2*d,c))out.push(sq(r+2*d,c));}
+    for(const dc of [-1,1])if(inside(r+d,c+dc)){const to=sq(r+d,c+dc);if(color(at(r+d,c+dc))=== (side==='w'?'b':'w')||to===ep)out.push(to);}
+   }else if(t==='n'){for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(r+dr,c+dc);}
+   else if(t==='k'){
+    for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);
+    if(side==='w'&&from==='e1'&&!inCheck(pieces,'w')){
+     if(castleRights.K&&pieces.h1==='R'&&!at(7,5)&&!at(7,6)&&!attacked(7,5,'b')&&!attacked(7,6,'b'))out.push('g1');
+     if(castleRights.Q&&pieces.a1==='R'&&!at(7,1)&&!at(7,2)&&!at(7,3)&&!attacked(7,3,'b')&&!attacked(7,2,'b'))out.push('c1');
+    }
+   }else{
+    const dirs=t==='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:t==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
+    for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(inside(rr,cc)){if(color(at(rr,cc))===side)break;out.push(sq(rr,cc));if(at(rr,cc))break;rr+=dr;cc+=dc;}}
+   }return out;
   }
-  cells.forEach((cell,i)=>cell.addEventListener('click',()=>index===0?clickCastle(square(i)):clickPassant(square(i))));
-  reset.addEventListener('click',()=>{pieces={...initial};selected=null;epTarget=null;epVictim=null;phase='start';status.textContent=index===0?'Выбери короля, затем g1 или c1 для рокировки.':'Выбери чёрную пешку на d7 или f7 и передвинь её на пятую горизонталь.';render();});
-  render();
+  function apply(pos,from,to,side,epSquare,rights){
+   const next={...pos},p=next[from],captured=next[to];delete next[from];delete next[to];
+   if(p.toLowerCase()==='p'&&to===epSquare){const [tr,tc]=coord(to);delete next[sq(tr+(side==='w'?1:-1),tc)];}
+   if(p.toLowerCase()==='k'&&Math.abs(coord(to)[1]-coord(from)[1])===2){if(to==='g1'){next.f1='R';delete next.h1;}if(to==='c1'){next.d1='R';delete next.a1;}}
+   next[to]=(p.toLowerCase()==='p'&&(to[1]==='8'||to[1]==='1'))?(side==='w'?'Q':'q'):p;
+   return next;
+  }
+  function legal(from){const side=color(pieces[from]);return pseudo(from).filter(to=>!inCheck(apply(pieces,from,to,side,ep,castleRights),side));}
+  function render(){
+   cells.forEach((cell,i)=>{const s=sq(Math.floor(i/8),i%8),p=pieces[s]||'';cell.innerHTML=p?svg(p,s):'';cell.classList.toggle('occupied',!!p);cell.classList.toggle('white-piece',!!p&&color(p)==='w');cell.classList.toggle('black-piece',!!p&&color(p)==='b');cell.classList.toggle('selected',s===selected);cell.classList.toggle('target',targets.includes(s));cell.classList.toggle('last-played',!!last&&(last[0]===s||last[1]===s));cell.setAttribute('aria-label',(p?(color(p)==='w'?'Белая ':'Чёрная ')+({k:'король',q:'ферзь',r:'ладья',b:'слон',n:'конь',p:'пешка'}[p.toLowerCase()]):'Пустая клетка')+' '+s);});
+  }
+  function message(prefix=''){
+   const check=inCheck(pieces,turn),has=Object.keys(pieces).some(s=>color(pieces[s])===turn&&legal(s).length);
+   status.textContent=prefix+(check?'ШАХ! ':'')+(!has?(check?'Мат.':'Пат.'):'Ход '+(turn==='w'?'белых':'чёрных')+'. Выбери фигуру и клетку.');
+  }
+  function move(from,to){
+   const p=pieces[from],side=color(p),oldEp=ep;
+   if(p.toLowerCase()==='k'&&from==='e1'){castleRights.K=false;castleRights.Q=false;}
+   if(from==='h1'||to==='h1')castleRights.K=false;if(from==='a1'||to==='a1')castleRights.Q=false;
+   const [tr,tc]=coord(to);ep=null;
+   if(p.toLowerCase()==='p'&&Math.abs(tr-coord(from)[0])===2)ep=sq((tr+coord(from)[0])/2,tc);
+   pieces=apply(pieces,from,to,side,oldEp,castleRights);last=[from,to];selected=null;targets=[];turn=side==='w'?'b':'w';render();
+   const special= p.toLowerCase()==='k'&&Math.abs(tc-coord(from)[1])===2?'Рокировка выполнена. ':p.toLowerCase()==='p'&&to===oldEp?'Взятие на проходе! ':'';
+   message(special);
+  }
+  function click(s){
+   const p=pieces[s];
+   if(selected&&targets.includes(s)){move(selected,s);return;}
+   if(p&&color(p)===turn){selected=s;targets=legal(s);render();return;}
+   selected=null;targets=[];render();
+  }
+  function restart(){pieces={...initial};turn='w';selected=null;targets=[];ep=null;castleRights={K:true,Q:true};last=null;render();message(index===0?'Полноценная мини-позиция: двигай короля, ладьи и чёрного короля. ':'Мини-позиция: все фигуры ходят по обычным правилам. ');}
+  cells.forEach((cell,i)=>cell.addEventListener('click',()=>click(sq(Math.floor(i/8),i%8))));
+  reset.addEventListener('click',restart);restart();
  }
  boards.forEach(setup);
 })();
