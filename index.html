@@ -1893,7 +1893,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
    if(!files)continue;
    var existing=board.querySelectorAll(".variant-square");
    if(existing.length===size*files)continue;
-   trimBoard(board);board.classList.add("variant-es5-fallback");board.classList.toggle("board-7",size===7);
+   trimBoard(board);board.classList.add("variant-es5-fallback");if(size===7){board.classList.add("board-7");}else{board.classList.remove("board-7");}
    var width=board.getBoundingClientRect().width;
    if(!width||width<80)width=size===7?280:320;
    board.style.width=Math.round(width)+"px";board.style.height=Math.round(width)+"px";
