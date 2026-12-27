@@ -946,7 +946,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  const glyph={K:'♔',R:'♖',P:'♙',p:'♟'};
  function setup(board,index){
   const cells=[...board.querySelectorAll('button')],card=board.closest('.special-move-card'),status=card.querySelector('.special-status'),reset=card.querySelector('.special-reset');
-  const initial=index===0?{a1:'R',e1:'K',h1:'R'}:{e5:'P',d7:'p',f7:'p'};
+  const initial=index===0?{a1:'R',e1:'K',h1:'R'}:{a1:'R',e5:'P',d7:'p',f7:'p'};
   let pieces={...initial},selected=null,epTarget=null,epVictim=null,phase='start';
   const files='abcdefgh';
   const square=(i)=>files[i%8]+(8-Math.floor(i/8));
