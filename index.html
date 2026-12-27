@@ -33,6 +33,16 @@ p{margin:8px 0}small,.muted{color:var(--gray)}
 .stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.stat{min-height:180px}.number{font-size:3rem;line-height:1.05;font-weight:800;color:var(--brown);margin:14px 0 8px}.chart-note{margin-top:18px;padding:17px;border:1px dashed var(--line);border-radius:9px}.chart-empty{height:74px;display:flex;align-items:end;gap:10px;margin:12px 0}.chart-empty span{display:block;flex:1;background:var(--yellow);border:1px solid #e8dbb5;border-radius:5px 5px 0 0;height:18%}.chart-empty span:nth-child(2){height:36%}.chart-empty span:nth-child(3){height:26%}.chart-empty span:nth-child(4){height:50%}.chart-empty span:nth-child(5){height:42%}
 .benchmark-bars{display:grid;gap:11px;margin:18px 0 12px}.benchmark-row{display:grid;grid-template-columns:88px minmax(0,1fr) 68px;gap:9px;align-items:center;font-size:.84rem}.benchmark-row b{text-align:right;color:var(--dark);font-variant-numeric:tabular-nums}.benchmark-track{height:17px;background:#eeeae1;border:1px solid var(--line);border-radius:6px;overflow:hidden}.benchmark-track i{display:block;height:100%;background:var(--brown);border-radius:5px}@media(max-width:420px){.benchmark-row{grid-template-columns:72px minmax(0,1fr) 58px;gap:6px;font-size:.76rem}}
 footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30px}
+.human-engine h3,.glossary-note h3{margin:0 0 10px;color:var(--dark)}
+.table-scroll{overflow-x:auto;margin:12px 0}
+.comparison-table{width:100%;border-collapse:collapse;min-width:650px;font-size:.88rem}
+.comparison-table th,.comparison-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.comparison-table thead th{background:var(--dark);color:white}
+.comparison-table tbody th{width:18%;background:var(--cream);color:var(--dark)}
+.comparison-table td{background:#fff}
+.comparison-foot{font-size:.84rem;color:var(--gray);margin-top:10px}
+.glossary-note p{font-size:.9rem}
+
 @media(max-width:600px){header{padding:32px 18px 22px}main{width:calc(100% - 20px);margin-top:14px}section{padding:19px 16px}.arrow{transform:rotate(90deg);width:100%;text-align:center;line-height:1}}
 
 /* Product showcase */
@@ -741,7 +751,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
           <div class="engine-board-demo" data-demo="3"><h6>3. Конь на форпосте</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
           <div class="engine-board-demo" data-demo="4"><h6>4. Тактическая вилка</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
           <div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence (поиск до спокойной позиции)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
           <div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
         </div>
       </div>
@@ -1000,7 +1010,30 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="benchmark-row"><span>Обычный</span><div class="benchmark-track"><i style="width:73.1%"></i></div><b>11 975</b></div>
       <div class="benchmark-row"><span>Быстрый</span><div class="benchmark-track"><i style="width:100%"></i></div><b>16 387</b></div>
     </div>
-    <small>Быстрый режим показал примерно на 36,8% больше узлов в секунду. Оба прогона: 8 одинаковых позиций, глубина 4  <div class="chart-gallery">
+    <small>Быстрый режим показал примерно на 36,8% больше узлов в секунду. Оба прогона: 8 одинаковых позиций, глубина 4  <div class="chart-note human-engine">
+    <h3>Человек и шахматный движок: два разных способа думать</h3>
+    <p>Человек обычно распознаёт знакомые схемы, выбирает несколько перспективных ходов и глубже просчитывает самые важные варианты. Движок перебирает гораздо больше продолжений, оценивает позиции по численным признакам и отсекает ветви, которые уже не могут повлиять на лучший результат.</p>
+    <div class="table-scroll"><table class="comparison-table">
+      <thead><tr><th>Критерий</th><th>Человек</th><th>Weytzeug / шахматный движок</th></tr></thead>
+      <tbody>
+        <tr><th>NPS · узлы в секунду</th><td>Не применяется напрямую: человек не перебирает машинные узлы. Он рассматривает несколько кандидатов и отдельные варианты.</td><td><strong>16 387 узлов/с</strong> в быстром бенчмарке Weytzeug 0.82.1 от 26.12.2026. Показатель зависит от позиции и режима.</td></tr>
+        <tr><th>Глубина расчёта</th><td>Часто 2–5 полуходов в обычной позиции; в форсированной тактике сильный игрок может просчитать заметно дальше. Это не жёсткий предел.</td><td>Измеряется в полуходах (ply). В указанном тесте глубина 4 достигнута в 3 из 8 позиций. Вынужденные линии и тихие позиции дают разную глубину.</td></tr>
+        <tr><th>Время на ход</th><td>От секунд в блице до минут в классической партии. Время ограничивают часы, усталость и сложность позиции.</td><td>Работает в заданном временном или узловом лимите: от долей секунды до нескольких секунд и дольше в анализе.</td></tr>
+        <tr><th>Количество кандидатов</th><td>Обычно сознательно сравнивает несколько ходов, часто 2–5 наиболее понятных.</td><td>Генерирует легальные ходы и исследует множество ответвлений; число узлов может достигать десятков тысяч за секунды.</td></tr>
+        <tr><th>Оценка позиции</th><td>Использует планы, опыт, интуицию, типовые позиции, безопасность короля и практические шансы.</td><td>Считает численную оценку: материал, активность фигур, короля, пешечную структуру, центр и другие заложенные факторы.</td></tr>
+        <tr><th>Память и обучение</th><td>Может помнить партии, идеи дебютов и собственные ошибки, но память не всегда точна.</td><td>Использует таблицы поиска, дебютные знания и заложенные правила. Сам по себе обычный поиск не означает, что движок обучается как нейросеть.</td></tr>
+        <tr><th>Ошибки</th><td>Может зевнуть из-за невнимательности, эмоций, усталости или нехватки времени.</td><td>Может ошибаться из-за ограниченной глубины, неточной оценки, багов или слишком малого лимита поиска.</td></tr>
+        <tr><th>Последовательность</th><td>Качество игры меняется в зависимости от концентрации и состояния игрока.</td><td>При одинаковой версии, настройках и лимитах обычно воспроизводит близкий результат; случайность возможна, если она заложена.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="comparison-foot"><strong>Важно:</strong> NPS человека нельзя честно записать как «0» и сравнить с движком. Это разные способы решения задачи. NPS показывает скорость машинного перебора, а не силу игры сам по себе.</p>
+  </div>
+  <div class="chart-note glossary-note">
+    <h3>Два важных термина</h3>
+    <p><strong>NPS (Nodes Per Second)</strong> — количество узлов дерева поиска, которые движок обработал за одну секунду. Узел — рассмотренная позиция в дереве вариантов. Более высокий NPS означает более быстрый перебор на данном оборудовании, но не гарантирует более сильную игру.</p>
+    <p><strong>Регрессия</strong> — ухудшение уже работавшей функции или результата после изменения программы. Например, если после оптимизации Weytzeug стал быстрее, но начал пропускать тактические удары, это регрессия качества игры. Поэтому скорость нужно проверять вместе с тестами силы и корректности.</p>
+  </div>
+  <div class="chart-gallery">
     <h3>Матчи и обучение: статистика за всю историю</h3>
     <p class="chart-foot">Каждая точка — отдельная календарная дата с 11 по 27 декабря 2026 года. На оси подписаны все 17 дней. Значение — накопительный итог на конец соответствующего дня; до начала сбора данных — 0.</p>
     <div class="chart-grid">
@@ -1684,16 +1717,16 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
  const data={
  "1":[
- ["3rk3/8/8/8/8/8/8/3QK2R","Белый ферзь и чёрная ладья стоят на одной линии. Сравним их материальные значения: ферзь — 900 cp, ладья — 500 cp."],
- ["3k4/8/8/8/8/8/8/4K2R","После условного размена Qxd8+ Kxd8 ферзь отдал себя за ладью. Разница стоимости — 400 cp, то есть примерно четыре пешки."]
+ ["3qk3/8/8/8/8/8/8/3RK2R","Белая ладья d1 атакует чёрного ферзя d8 по открытой вертикали. Белая ладья сама под боем, но может взять ферзя первой."],
+ ["3k4/8/8/8/8/8/8/4K2R","После Rxd8+ Kxd8 белые отдали ладью за ферзя. Это выигрыш примерно 400 cp: ферзь стоит около 900, ладья — около 500."]
  ],
  "2":[
- ["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N5/PPPP1PPP/R1BQKBNR","После 1.e4 e5 2.Nc3 Bc5: развивается слон, но белые ещё не сыграли Nf3."],
- ["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R","После 3.Nf3: конь атакует e5, белые готовят развитие и рокировку."],
- ["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQK2R","Позиция после 3.Bc4 в Итальянской партии: слон нацелен на f7, а белые развили обе лёгкие фигуры."]
+ ["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/8/PPPP1PPP/RNBQKBNR","После 1.e4 e5 2...Nc6: центр занят пешками, чёрный конь развит на c6."],
+ ["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","После 3.Nf3: белый конь атакует e5, развивается и готовит рокировку."],
+ ["r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","После 3.Bc4: слон действительно переместился с f1 на c4 и нацелен на f7. Это классическая Итальянская партия."]
  ],
  "3":[
- ["4k3/pp3ppp/8/8/4P3/8/PP3PPP/4K1N1","Пешка e4 занимает центр. Конь пока на g1 и не контролирует сильное центральное поле."],
+ ["4k3/pp3ppp/8/8/4P3/8/PP3PPP/2N1K3","Исходная позиция: белый конь уже стоит на c3, а пешка e4 контролирует поле d5."],
  ["4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3","Конь занял d5. Пешка e4 поддерживает его, а отсутствие пешек соперника, способных прогнать коня, делает поле устойчивым форпостом."]
  ],
  "4":[
@@ -1701,16 +1734,16 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  ["r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R","5.Nxf7! Конь с f7 нападает на ферзя d8 и ладью h8. Слон c4 защищает коня, поэтому король не может его забрать."]
  ],
  "5":[
- ["4k3/8/8/8/8/8/8/4K2R","Ход A условно оценивается как +0,8. Поиск сохраняет этот результат как текущую границу альфа."],
- ["4k3/8/8/8/8/8/8/4K2R","В ветви B ответ соперника ограничивает результат до +0,2. Это хуже уже найденного +0,8, поэтому дальнейший перебор ветви можно отсечь."]
+ ["4k3/8/8/8/8/8/8/4K2R","Схематичная позиция для объяснения алгоритма: после хода A движок получил оценку +0,8. Это текущая граница alpha — лучший гарантированный результат для выбирающей стороны."],
+ ["4k3/8/8/8/8/8/8/4K2R","В ветви B ответ соперника ограничивает результат сверху значением +0,2. Так как beta ≤ alpha (0,2 ≤ 0,8), alpha-beta может отсечь остаток ветви: он уже не улучшит выбор. Доска здесь условная, главное — дерево поиска."]
  ],
  "6":[
- ["4k3/8/8/3p4/4P3/8/8/4K2R","Белая пешка e4 может взять чёрную пешку d5. Если остановиться сразу после взятия, оценка будет преждевременной."],
- ["4k3/8/8/3P4/8/8/8/4K2R","После exd5 белые временно выиграли пешку. Но поиск должен проверить, нет ли немедленного ответа чёрных и продолжения размена."]
+ ["4k3/8/2b5/3p4/4P3/8/8/4K3","Чёрная пешка d5 защищена слоном c6. Белые могут сыграть exd5, но это не бесплатная пешка: слон способен немедленно вернуть её."],
+ ["4k3/8/2b5/3P4/8/8/8/4K3","После exd5 чёрные отвечают Bxd5. Quiescence Search продолжает тактический расчёт взятий, чтобы движок не остановился на промежуточной выгоде белых."]
  ],
  "7":[
- ["4k3/8/8/8/8/2n5/8/4K2R","Учебная позиция с конём на c3: система сохраняет такие позиции, если в партии повторяется мотив пропущенной вилки."],
- ["4k3/8/8/8/8/3n4/8/4K2R","Пример контрольной позиции после изменения учебного задания. Кандидат должен показать улучшение не на одной диаграмме, а в тестах и матчах."]
+ ["8/2r1k3/8/8/8/2N5/8/4K3","Учебная тактическая позиция: белые ходят. Конь c3 может прыгнуть на d5 с шахом королю e7 и одновременно напасть на ладью c7."],
+ ["8/2r1k3/8/3N4/8/8/8/4K3","После Nd5+ возникла вилка: король под шахом, а ладья c7 атакована. Учебная задача — проверить, замечает ли поиск обе угрозы и правильно ли оценивает ответ чёрных."]
  ]
  };
  function decode(fen){return fen.split("/").flatMap(row=>{const out=[];for(const c of row){if(/[1-8]/.test(c))for(let i=0;i<+c;i++)out.push(".");else out.push(c);}return out;});}
@@ -1744,13 +1777,13 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
  const names={k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"};
  const demo={
- "1":["3rk3/8/8/8/8/8/8/3QK2R","3k4/8/8/8/8/8/8/4K2R"],
- "2":["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N5/PPPP1PPP/R1BQKBNR","r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R","r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQK2R"],
- "3":["4k3/pp3ppp/8/8/4P3/8/PP3PPP/4K1N1","4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3"],
+ "1":["3qk3/8/8/8/8/8/8/3RK2R","3k4/8/8/8/8/8/8/4K2R"],
+ "2":["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/8/PPPP1PPP/RNBQKBNR","r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","r1bqk1nr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"],
+ "3":["4k3/pp3ppp/8/8/4P3/8/PP3PPP/2N1K3","4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3"],
  "4":["r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R"],
  "5":["4k3/8/8/8/8/8/8/4K2R","4k3/8/8/8/8/8/8/4K2R"],
- "6":["4k3/8/8/3p4/4P3/8/8/4K2R","4k3/8/8/3P4/8/8/8/4K2R"],
- "7":["4k3/8/8/8/8/2n5/8/4K2R","4k3/8/8/8/8/3n4/8/4K2R"]
+ "6":["4k3/8/2b5/3p4/4P3/8/8/4K3","4k3/8/2b5/3P4/8/8/8/4K3"],
+ "7":["8/2r1k3/8/8/8/2N5/8/4K3","8/2r1k3/8/3N4/8/8/8/4K3"]
  };
  const files="abcdefgh";
  function parse(fen){const rows=fen.split("/");if(rows.length!==8)throw Error("FEN должен содержать 8 рядов");const b={};rows.forEach((row,r)=>{let c=0;for(const x of row){if(/[1-8]/.test(x))c+=+x;else if("prnbqkPRNBQK".includes(x)){if(c>7)throw Error("Некорректный FEN");b[files[c]+(8-r)]=x;c++;}else throw Error("Символ FEN: "+x);}if(c!==8)throw Error("В ряду FEN должно быть 8 клеток");});return b;}
