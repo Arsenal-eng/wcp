@@ -406,8 +406,30 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <button class="tactic-reset" type="button">↺ Reset</button>
     <small>Источники: <a href="https://en.wikipedia.org/wiki/Vienna_Game" target="_blank" rel="noopener">Vienna Game · Tsikhelashvili–Karpov, 1968</a> · <a href="https://pdfcoffee.com/unorthodox-chess-openings-pdf-free.html" target="_blank" rel="noopener">Eric Schiller, Unorthodox Chess Openings</a></small>
    </article>
+   <article class="tactic-card" data-demo="mate-blunder">
+    <span class="tactic-sticker bad">?? · Зевок мата</span>
+    <h4>Детский мат · 2...Qh4#</h4>
+    <p><b>Белые ослабили короля двумя пешечными ходами.</b> После 1.f3 e5 2.g4?? чёрные ставят мат одним ходом. Простая ловушка, которую легко заметить, если проверять угрозы соперника.</p>
+    <div class="tactic-board playable-tactic-board" data-position="rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR" aria-label="Позиция перед матом в один ход"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR" data-grade="?? · Мат в один ход" data-score="Чёрные выигрывают партию" data-class="bad" data-note="2...Qh4# — мат. Ферзь атакует короля по диагонали h4–e1. Белые сами открыли диагональ ходами f3 и g4, а пешки и фигуры не могут закрыть шах или взять ферзя.">2...Qh4#</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Найди мат за чёрных</b><span>После 1.f3 e5 2.g4?? чёрные ставят мат одним ходом.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+   </article>
+   <article class="tactic-card" data-demo="queen-blunder">
+    <span class="tactic-sticker bad">?? · Зевок ферзя</span>
+    <h4>Ферзь под слоном · Qd3??</h4>
+    <p><b>Ферзь встал на диагональ слона.</b> Белые сыграли Qd3??, не заметив, что чёрный слон g6 уже контролирует поле d3.</p>
+    <div class="tactic-board playable-tactic-board" data-position="6k1/8/6b1/8/8/3Q4/8/6K1" aria-label="Ферзь белых под ударом слона на g6"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="6k1/8/8/8/8/3b4/8/6K1" data-grade="?? · Ферзь теряется" data-score="Чёрные выигрывают ферзя" data-class="bad" data-note="Bxd3! Слон проходит по диагонали g6–f5–e4–d3 и забирает ферзя. Белые не могут ответить взятием: король g1 слишком далеко, а на доске нет фигуры, которая могла бы немедленно отбить слона.">Bxd3!</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Найди нападение на ферзя</b><span>Чёрные забирают ферзя слоном с g6.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+   </article>
   </div>
-  <p class="tactic-note">Доски показывают позиции после выбранных продолжений. В Тракслере 6.Kf1! считается наиболее надёжной защитой, а 6.Kxf2?! требует точной игры. В атаке Жирафа после 5...Bxf2+! лучший ответ — 6.Kd1!, а 6.Kxf2?? Ng4+! позволяет выиграть ферзя. Иллюстрации объясняют тактические идеи, а не являются фактическими оценками Weytzeug.</p>
+  <p class="tactic-note">Доски показывают позиции после выбранных продолжений. В Тракслере 6.Kf1! считается наиболее надёжной защитой, а 6.Kxf2?! требует точной игры. В атаке Жирафа после 5...Bxf2+! лучший ответ — 6.Kd1!, а 6.Kxf2?? Ng4+! позволяет выиграть ферзя. Два новых примера показывают простые мотивы: мат в один ход после ослабления короля и потерю ферзя из-за зевка диагонали. Иллюстрации объясняют тактические идеи, а не являются фактическими оценками Weytzeug.</p>
 
   <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
