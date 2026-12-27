@@ -483,9 +483,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="concept-card-top"><span class="concept-number">01</span><span class="concept-kind">Тактика</span></div>
       <h4>Вилка</h4>
       <p>Одна фигура одновременно атакует две или более цели. Сопернику часто приходится спасать только одну из них. Особенно часто вилки ставят кони.</p>
-      <div class="concept-board" data-before="6k1/2q1r3/8/8/5N2/8/8/4K3" data-after="6k1/2q1r3/8/3N4/8/8/8/4K3" data-before-label="До: конь на f4" data-after-label="После: Nd5 — двойная атака"></div>
+      <div class="concept-board" data-before="8/2r1k3/8/8/8/2N5/8/4K3" data-after="8/2r1k3/8/3N4/8/8/8/4K3" data-before-label="До: конь на c3" data-after-label="После Nd5+ — шах и нападение на ладью"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Nd5</button></div>
-      <div class="concept-explain">Конь с d5 одновременно нападает на ферзя c7 и ладью e7. Чёрным трудно сохранить обе фигуры.</div>
+      <div class="concept-explain">Конь переходит с c3 на d5 с шахом королю e7 и одновременно нападает на ладью c7. Чёрным приходится спасать короля, после чего белые могут забрать ладью.</div>
       <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
     </article>
 
@@ -523,9 +523,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="concept-card-top"><span class="concept-number">05</span><span class="concept-kind">Тип позиции</span></div>
       <h4>Закрытая позиция</h4>
       <p>Центр заблокирован пешками, открытых линий мало. Фигурам сложнее быстро проникнуть к королю соперника, поэтому важны манёвры, перегруппировка и пешечные прорывы.</p>
-      <div class="concept-board" data-before="4k3/8/2n1pn2/3pP3/3P4/2N2N2/8/4K3" data-after="4k3/8/2n2n2/8/8/2N2N2/8/4K3" data-before-label="Пешечный центр заблокирован" data-after-label="После размена центральных пешек"></div>
-      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Закрытый центр</button><button type="button" class="concept-state" data-state="after">После размена</button></div>
-      <div class="concept-explain">Пешки d4–d5 и e5–e6 блокируют друг друга. После размена центральных пешек пространство открывается, и дальнобойные фигуры получают больше линий.</div>
+      <div class="concept-board" data-before="r1b1k1nr/1pq2ppp/p1n1p3/2ppP3/3P4/2PB4/P1P2PPP/R1BQK1NR" data-after="r2qkbnr/pp1b1ppp/2n1p3/3pP3/2pP4/P1P2N2/1P3PPP/RNBQKB1R" data-before-label="Французская защита: закрытый центр" data-after-label="Французская структура после ...c4"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Французская структура</button><button type="button" class="concept-state" data-state="after">После ...c4</button></div>
+      <div class="concept-explain">Это реальные пешечные структуры Французской защиты: белая цепь d4–e5 упирается в чёрную цепь c5–d5–e6. В варианте с ...c4 центр закрывается ещё сильнее, поэтому стороны обычно готовят фланговые пешечные прорывы и маневрируют фигурами.</div>
       <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
     </article>
 
@@ -533,12 +533,69 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="concept-card-top"><span class="concept-number">06</span><span class="concept-kind">Тип позиции</span></div>
       <h4>Открытая позиция</h4>
       <p>На доске много свободных линий и диагоналей, часто после размена центральных пешек. Ладьи, слоны и ферзи получают простор для дальних атак.</p>
-      <div class="concept-board" data-before="4r1k1/8/8/4p3/4P3/8/8/4R1K1" data-after="4r1k1/8/8/8/8/8/8/4R1K1" data-before-label="Пешки закрывают вертикаль e" data-after-label="Пешки разменяны — линия открыта"></div>
+      <div class="concept-board" data-before="rnbqkb1r/ppp2ppp/3p1n2/8/3QP3/5N2/PPP2PPP/RNB1KB1R" data-after="rnbk1b1r/ppp2ppp/5n2/4N3/8/8/PPP2PPP/RNB1KB1R" data-before-label="До размена центральных пешек" data-after-label="После размена: открытый центр"></div>
       <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Закрытая линия</button><button type="button" class="concept-state" data-state="after">Открытая линия</button></div>
-      <div class="concept-explain">После исчезновения пешек e4 и e5 ладьи получают открытую вертикаль e и могут атаковать друг друга через всю доску.</div>
+      <div class="concept-explain">В примере из учебного материала белые начинают с e5, чёрные отвечают ...dxe5, затем следует размен ферзей и Nxe5. Центральные пешки исчезают: линии d и e открыты, а фигуры получают свободные маршруты к центру.</div>
       <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
     </article>
 
+  </div>
+
+  <h3 style="margin-top:28px">Какие ходы WGE должен распознавать</h3>
+  <div class="tactic-grid interactive-tactics">
+   <article class="tactic-card" data-demo="traxler">
+    <span class="tactic-sticker brilliant">!! · Жертва слона</span>
+    <h4>Контратака Тракслера · 5...Bxf2+!</h4>
+    <p><b>Два способа ответить на жертву.</b> Чёрные отдают слона с шахом, чтобы вытащить короля и начать атаку. Белым лучше не брать слона.</p>
+    <div class="tactic-board playable-tactic-board" data-position="r1bqk2r/pppp1Npp/2n2n2/8/2B1P3/8/PPPP1bPP/RNBQK2R" aria-label="Позиция после 5...Bxf2+ в контратаке Тракслера"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="r1b1k2r/ppppqNpp/2n2n2/8/2B1P3/8/PPPP1bPP/RNBQ1K1R" data-grade="! Лучший практический ответ" data-score="Белые сохраняют преимущество" data-class="best" data-note="6.Kf1! Белые не берут слона, уводят короля из-под дальнейших шахов. После 6...Qe7 7.Nxh8 Bb6 чёрные получают активность, но белые сохраняют материальный перевес. Это наиболее надёжная защита.">6.Kf1! Qe7</button>
+     <button type="button" data-position="r1bqk2r/pppp1Npp/2n5/4p3/2B1n3/8/PPPP1KPP/RNBQ3R" data-grade="? · Рискованное принятие" data-score="Чёрные получают сильную атаку" data-class="bad" data-note="6.Kxf2?! Nxe4+! Белые забирают слона, но чёрные немедленно вскрывают центр шахом. Король оказывается под атакой; например, 7.Ke1? Qh4+! ведёт к дальнейшим тактическим потерям. Само взятие не проигрывает автоматически, но требует очень точной защиты.">6.Kxf2?! Nxe4+</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>Сравни осторожное уклонение с принятием жертвы.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+    <small>Разбор: <a href="https://en.wikipedia.org/wiki/Traxler_Counterattack" target="_blank" rel="noopener">Traxler Counterattack</a> · <a href="https://www.chessreps.com/openings/traxler-counterattack" target="_blank" rel="noopener">вариант 6.Kf1</a></small>
+   </article>
+   <article class="tactic-card" data-demo="vienna">
+    <span class="tactic-sticker brilliant">!! · Жертва слона и выигрыш ферзя</span>
+    <h4>Венская партия · Giraffe Attack</h4>
+    <p><b>Позиция после 5...Bxf2+!</b> Чёрные жертвуют слона с шахом. Белым нельзя автоматически забирать его: король должен уйти от шаха, не подставляя ферзя.</p>
+    <div class="tactic-board playable-tactic-board" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1bPP/R1B1KBNR" aria-label="Позиция после 5...Bxf2+ в атаке Жирафа"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1bPP/R1BK1BNR" data-grade="! Лучший ответ" data-score="Белые сохраняют лучшие шансы" data-class="best" data-note="6.Kd1! Белые не принимают слона. Король уходит с e1, а ферзь остаётся на h6. В классическом разборе Эрика Шиллера приводится продолжение 6...Rg6 7.Qh3 d5: чёрные сохраняют активную игру, но не выигрывают ферзя тактически.">6.Kd1!</button>
+     <button type="button" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1KPP/R1B2BNR" data-grade="?? · Очень плохо" data-score="Чёрные выигрывают ферзя" data-class="bad" data-note="6.Kxf2?? Ng4+! Белый король берёт слона, но конь с f6 прыгает на g4 с шахом и одновременно атакует ферзя h6. После 7.Ke1 Nxh6 чёрные забирают ферзя. Именно это и произошло в приведённой тобой партии.">6.Kxf2??</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>6.Kd1! уклоняется от жертвы; 6.Kxf2?? позволяет выиграть ферзя.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+    <small>Источники: <a href="https://en.wikipedia.org/wiki/Vienna_Game" target="_blank" rel="noopener">Vienna Game · Tsikhelashvili–Karpov, 1968</a> · <a href="https://pdfcoffee.com/unorthodox-chess-openings-pdf-free.html" target="_blank" rel="noopener">Eric Schiller, Unorthodox Chess Openings</a></small>
+   </article>
+   <article class="tactic-card" data-demo="scholars-mate">
+    <span class="tactic-sticker bad">?? · Зевок мата</span>
+    <h4>Детский мат · 4.Qxf7#</h4>
+    <p><b>Ферзь и слон атакуют слабое поле f7.</b> После 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? чёрные не заметили угрозу: ферзь берёт пешку f7 под защитой слона и ставит мат.</p>
+    <div class="tactic-board playable-tactic-board" data-position="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1KBNR" aria-label="Позиция перед детским матом"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1KBNR" data-grade="?? · Мат в один ход" data-score="Белые выигрывают партию" data-class="bad" data-note="4.Qxf7# — детский мат. Белый ферзь берёт пешку f7, а слон c4 защищает ферзя. Король e8 не может взять ферзя, поскольку поле f7 защищено слоном; пути отхода перекрыты собственными фигурами. Чёрные могли предотвратить мат раньше, например 3...g6 или 3...Qe7.">4.Qxf7#</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Найди мат за белых</b><span>После 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? белые ставят мат одним ходом.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+    <small>Источники: <a href="https://www.chess.com/terms/scholars-mate-chess" target="_blank" rel="noopener">Chess.com · Scholar’s Mate</a> · <a href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Chess.pdf#page=36" target="_blank" rel="noopener">Chess Merit Badge · Figure 16</a></small>
+   </article>
+   <article class="tactic-card" data-demo="queen-blunder">
+    <span class="tactic-sticker bad">?? · Зевок ферзя</span>
+    <h4>Ферзь под слоном · Qd3??</h4>
+    <p><b>Ферзь встал на диагональ слона.</b> Белые сыграли Qd3??, не заметив, что чёрный слон g6 уже контролирует поле d3.</p>
+    <div class="tactic-board playable-tactic-board" data-position="6k1/8/6b1/8/8/3Q4/8/6K1" aria-label="Ферзь белых под ударом слона на g6"></div>
+    <div class="tactic-choices">
+     <button type="button" data-position="6k1/8/8/8/8/3b4/8/6K1" data-grade="?? · Ферзь теряется" data-score="Чёрные выигрывают ферзя" data-class="bad" data-note="Bxd3! Слон проходит по диагонали g6–f5–e4–d3 и забирает ферзя. Белые не могут ответить взятием: король g1 слишком далеко, а на доске нет фигуры, которая могла бы немедленно отбить слона.">Bxd3!</button>
+    </div>
+    <div class="tactic-result" aria-live="polite"><b>Найди нападение на ферзя</b><span>Чёрные забирают ферзя слоном с g6.</span></div>
+    <button class="tactic-reset" type="button">↺ Reset</button>
+   </article>
+  </div>
+  <p class="tactic-note">Доски показывают позиции после выбранных продолжений. В Тракслере 6.Kf1! считается наиболее надёжной защитой, а 6.Kxf2?! требует точной игры. В атаке Жирафа после 5...Bxf2+! лучший ответ — 6.Kd1!, а 6.Kxf2?? Ng4+! позволяет выиграть ферзя. Два новых примера показывают простые мотивы: мат в один ход после ослабления короля и потерю ферзя из-за зевка диагонали. Иллюстрации объясняют тактические идеи, а не являются фактическими оценками Weytzeug.</p>
+
+  <div class="concept-grid">
     <article class="concept-card" data-concept="attack">
       <div class="concept-card-top"><span class="concept-number">07</span><span class="concept-kind">Игровой стиль</span></div>
       <h4>Атакующая игра</h4>
@@ -624,60 +681,6 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="move-list"><div class="move-row"><span>Лучший ход</span><b class="grade-best">Зелёный</b></div><div class="move-row"><span>Второй вариант</span><b class="grade-bad">Жёлтый</b></div></div>
     </article>
   </div>
-
-  <h3 style="margin-top:28px">Какие ходы WGE должен распознавать</h3>
-  <div class="tactic-grid interactive-tactics">
-   <article class="tactic-card" data-demo="traxler">
-    <span class="tactic-sticker brilliant">!! · Жертва слона</span>
-    <h4>Контратака Тракслера · 5...Bxf2+!</h4>
-    <p><b>Два способа ответить на жертву.</b> Чёрные отдают слона с шахом, чтобы вытащить короля и начать атаку. Белым лучше не брать слона.</p>
-    <div class="tactic-board playable-tactic-board" data-position="r1bqk2r/pppp1Npp/2n2n2/8/2B1P3/8/PPPP1bPP/RNBQK2R" aria-label="Позиция после 5...Bxf2+ в контратаке Тракслера"></div>
-    <div class="tactic-choices">
-     <button type="button" data-position="r1b1k2r/ppppqNpp/2n2n2/8/2B1P3/8/PPPP1bPP/RNBQ1K1R" data-grade="! Лучший практический ответ" data-score="Белые сохраняют преимущество" data-class="best" data-note="6.Kf1! Белые не берут слона, уводят короля из-под дальнейших шахов. После 6...Qe7 7.Nxh8 Bb6 чёрные получают активность, но белые сохраняют материальный перевес. Это наиболее надёжная защита.">6.Kf1! Qe7</button>
-     <button type="button" data-position="r1bqk2r/pppp1Npp/2n5/4p3/2B1n3/8/PPPP1KPP/RNBQ3R" data-grade="? · Рискованное принятие" data-score="Чёрные получают сильную атаку" data-class="bad" data-note="6.Kxf2?! Nxe4+! Белые забирают слона, но чёрные немедленно вскрывают центр шахом. Король оказывается под атакой; например, 7.Ke1? Qh4+! ведёт к дальнейшим тактическим потерям. Само взятие не проигрывает автоматически, но требует очень точной защиты.">6.Kxf2?! Nxe4+</button>
-    </div>
-    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>Сравни осторожное уклонение с принятием жертвы.</span></div>
-    <button class="tactic-reset" type="button">↺ Reset</button>
-    <small>Разбор: <a href="https://en.wikipedia.org/wiki/Traxler_Counterattack" target="_blank" rel="noopener">Traxler Counterattack</a> · <a href="https://www.chessreps.com/openings/traxler-counterattack" target="_blank" rel="noopener">вариант 6.Kf1</a></small>
-   </article>
-   <article class="tactic-card" data-demo="vienna">
-    <span class="tactic-sticker brilliant">!! · Жертва слона и выигрыш ферзя</span>
-    <h4>Венская партия · Giraffe Attack</h4>
-    <p><b>Позиция после 5...Bxf2+!</b> Чёрные жертвуют слона с шахом. Белым нельзя автоматически забирать его: король должен уйти от шаха, не подставляя ферзя.</p>
-    <div class="tactic-board playable-tactic-board" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1bPP/R1B1KBNR" aria-label="Позиция после 5...Bxf2+ в атаке Жирафа"></div>
-    <div class="tactic-choices">
-     <button type="button" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1bPP/R1BK1BNR" data-grade="! Лучший ответ" data-score="Белые сохраняют лучшие шансы" data-class="best" data-note="6.Kd1! Белые не принимают слона. Король уходит с e1, а ферзь остаётся на h6. В классическом разборе Эрика Шиллера приводится продолжение 6...Rg6 7.Qh3 d5: чёрные сохраняют активную игру, но не выигрывают ферзя тактически.">6.Kd1!</button>
-     <button type="button" data-position="rnbqk1r1/pppp1p1p/5n1Q/4p3/4P3/2N5/PPPP1KPP/R1B2BNR" data-grade="?? · Очень плохо" data-score="Чёрные выигрывают ферзя" data-class="bad" data-note="6.Kxf2?? Ng4+! Белый король берёт слона, но конь с f6 прыгает на g4 с шахом и одновременно атакует ферзя h6. После 7.Ke1 Nxh6 чёрные забирают ферзя. Именно это и произошло в приведённой тобой партии.">6.Kxf2??</button>
-    </div>
-    <div class="tactic-result" aria-live="polite"><b>Выбери ответ белых</b><span>6.Kd1! уклоняется от жертвы; 6.Kxf2?? позволяет выиграть ферзя.</span></div>
-    <button class="tactic-reset" type="button">↺ Reset</button>
-    <small>Источники: <a href="https://en.wikipedia.org/wiki/Vienna_Game" target="_blank" rel="noopener">Vienna Game · Tsikhelashvili–Karpov, 1968</a> · <a href="https://pdfcoffee.com/unorthodox-chess-openings-pdf-free.html" target="_blank" rel="noopener">Eric Schiller, Unorthodox Chess Openings</a></small>
-   </article>
-   <article class="tactic-card" data-demo="scholars-mate">
-    <span class="tactic-sticker bad">?? · Зевок мата</span>
-    <h4>Детский мат · 4.Qxf7#</h4>
-    <p><b>Ферзь и слон атакуют слабое поле f7.</b> После 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? чёрные не заметили угрозу: ферзь берёт пешку f7 под защитой слона и ставит мат.</p>
-    <div class="tactic-board playable-tactic-board" data-position="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1KBNR" aria-label="Позиция перед детским матом"></div>
-    <div class="tactic-choices">
-     <button type="button" data-position="r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1KBNR" data-grade="?? · Мат в один ход" data-score="Белые выигрывают партию" data-class="bad" data-note="4.Qxf7# — детский мат. Белый ферзь берёт пешку f7, а слон c4 защищает ферзя. Король e8 не может взять ферзя, поскольку поле f7 защищено слоном; пути отхода перекрыты собственными фигурами. Чёрные могли предотвратить мат раньше, например 3...g6 или 3...Qe7.">4.Qxf7#</button>
-    </div>
-    <div class="tactic-result" aria-live="polite"><b>Найди мат за белых</b><span>После 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? белые ставят мат одним ходом.</span></div>
-    <button class="tactic-reset" type="button">↺ Reset</button>
-    <small>Источники: <a href="https://www.chess.com/terms/scholars-mate-chess" target="_blank" rel="noopener">Chess.com · Scholar’s Mate</a> · <a href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Chess.pdf#page=36" target="_blank" rel="noopener">Chess Merit Badge · Figure 16</a></small>
-   </article>
-   <article class="tactic-card" data-demo="queen-blunder">
-    <span class="tactic-sticker bad">?? · Зевок ферзя</span>
-    <h4>Ферзь под слоном · Qd3??</h4>
-    <p><b>Ферзь встал на диагональ слона.</b> Белые сыграли Qd3??, не заметив, что чёрный слон g6 уже контролирует поле d3.</p>
-    <div class="tactic-board playable-tactic-board" data-position="6k1/8/6b1/8/8/3Q4/8/6K1" aria-label="Ферзь белых под ударом слона на g6"></div>
-    <div class="tactic-choices">
-     <button type="button" data-position="6k1/8/8/8/8/3b4/8/6K1" data-grade="?? · Ферзь теряется" data-score="Чёрные выигрывают ферзя" data-class="bad" data-note="Bxd3! Слон проходит по диагонали g6–f5–e4–d3 и забирает ферзя. Белые не могут ответить взятием: король g1 слишком далеко, а на доске нет фигуры, которая могла бы немедленно отбить слона.">Bxd3!</button>
-    </div>
-    <div class="tactic-result" aria-live="polite"><b>Найди нападение на ферзя</b><span>Чёрные забирают ферзя слоном с g6.</span></div>
-    <button class="tactic-reset" type="button">↺ Reset</button>
-   </article>
-  </div>
-  <p class="tactic-note">Доски показывают позиции после выбранных продолжений. В Тракслере 6.Kf1! считается наиболее надёжной защитой, а 6.Kxf2?! требует точной игры. В атаке Жирафа после 5...Bxf2+! лучший ответ — 6.Kd1!, а 6.Kxf2?? Ng4+! позволяет выиграть ферзя. Два новых примера показывают простые мотивы: мат в один ход после ослабления короля и потерю ферзя из-за зевка диагонали. Иллюстрации объясняют тактические идеи, а не являются фактическими оценками Weytzeug.</p>
 
   <h3 style="margin-top:26px">Основные направления</h3>
   <div class="grid">
