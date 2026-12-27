@@ -434,6 +434,14 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .wc-example-status{width:min(100%,390px);margin:4px auto 0;text-align:center;font-size:.74rem;color:#62584b;min-height:18px}
 .concept-tools,.tactic-draw-control{display:none!important}
 
+
+/* Android TV / older WebView compatibility */
+.engine-piece-svg{display:block;width:88%;height:88%;max-width:100%;max-height:100%;pointer-events:none}
+.engine-demo-board{width:290px;max-width:100%;height:290px;aspect-ratio:1}
+.engine-demo-square{overflow:hidden;min-width:0;min-height:0}
+button,.engine-demo-controls button{touch-action:manipulation}
+@media(max-width:540px){.engine-demo-board{width:100%;height:auto;aspect-ratio:1;max-width:330px}}
+@media(min-width:900px){main{max-width:1180px}.engine-board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.engine-demo-board{width: min(100%,340px);height:auto;aspect-ratio:1}}
 </style>
 </head>
 <body>
@@ -1106,6 +1114,20 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
  };
  const glyph={r:"♜",n:"♞",b:"♝",q:"♛",k:"♚",p:"♟",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",P:"♙",j:"Ж",J:"Ж",c:"C",C:"C",f:"F",F:"F",h:"H",H:"H",e:"E",E:"E",t:"T",T:"T",D:"🦆","!":"×"};
+ function renderChessPiece(ch){
+  const key=ch.toLowerCase(),white=ch===ch.toUpperCase();
+  const paths={
+   p:'<circle cx="50" cy="27" r="13"/><path d="M37 43h26l-5 12 13 25H29l13-25z"/><path d="M23 82h54v7H23z"/>',
+   r:'<path d="M24 13h13v13h10V13h10v13h10V13h13v29H24zM31 43h38l-5 35H36z"/><path d="M22 81h56v8H22z"/>',
+   n:'<path d="M24 81h54v8H24zM30 77c0-17 8-27 21-34-8-8-7-19 1-30 5 9 13 12 22 10-3 13-1 22 7 31 5 6 7 13 7 23z"/><circle cx="60" cy="36" r="3" fill="#6b4a2d"/>',
+   b:'<path d="M50 10c-13 9-17 19-11 30 3 6 8 9 11 12-12 8-17 17-18 28h36c-1-11-6-20-18-28 4-4 9-7 11-13 4-11 0-21-11-29z"/><path d="M23 82h54v7H23z"/><path d="M42 25l16 16" stroke="#6b4a2d" stroke-width="4"/>',
+   q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
+   k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
+  };
+  if(!paths[key])return '';
+  const fill=white?'#f7edcf':'#252a32',stroke=white?'#705a3d':'#090c11';
+  return '<svg class="engine-piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.8" stroke-linejoin="round">'+paths[key]+'</g></svg>';
+ }
  function pieceSvg(ch,variant){
   const white=ch===ch.toUpperCase(), key=ch.toLowerCase();
   if("prnbqk".includes(key)){
@@ -1268,7 +1290,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   function reset(){
    state=initial.map(r=>r.slice());turn="white";selected=null;selectedReserve=null;targets=[];last=null;inspect=null;pendingDuck=false;effectSquares=[];reserves.white=[];reserves.black=[];
    controls.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===all));
-   draw.replaceChildren();paint.checked=false;draw.classList.remove("enabled");
+   while(draw.firstChild){draw.removeChild(draw.firstChild)};paint.checked=false;draw.classList.remove("enabled");
    help.textContent="Ход белых · выберите фигуру, затем клетку для хода.";render();
   }
   all.addEventListener("click",reset);
@@ -1437,7 +1459,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   }
   buttons.forEach(button=>button.addEventListener("click",()=>show(button)));
   board.addEventListener("click",event=>{const cell=event.target.closest(".tactic-square");if(!cell)return;if(selected)selected.classList.remove("selected");selected=cell;cell.classList.add("selected");});
-  reset.addEventListener("click",()=>{selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));draw.replaceChildren();result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";});
+  reset.addEventListener("click",()=>{selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));while(draw.firstChild){draw.removeChild(draw.firstChild)};result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";});
   reset.click();
  });
 })();
@@ -1669,10 +1691,10 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   function stopDrawing(){drawing=false;currentPath=null;}
   overlay.addEventListener("pointerup",stopDrawing);overlay.addEventListener("pointercancel",stopDrawing);
   drawToggle.addEventListener("change",()=>overlay.classList.toggle("enabled",drawToggle.checked));
-  tools.querySelector(".concept-reset").addEventListener("click",()=>{overlay.replaceChildren();drawToggle.checked=false;overlay.classList.remove("enabled");setState("before");});
+  tools.querySelector(".concept-reset").addEventListener("click",()=>{while(overlay.firstChild){overlay.removeChild(overlay.firstChild)};drawToggle.checked=false;overlay.classList.remove("enabled");setState("before");});
   let active="before",selected=null;
   function render(fen){
-   const rows=decode(fen);board.replaceChildren();selected=null;
+   const rows=decode(fen);while(board.firstChild){board.removeChild(board.firstChild)};selected=null;
    rows.forEach((row,y)=>row.forEach((piece,x)=>{
     const square=files[x]+(8-y),cell=document.createElement("button");
     cell.type="button";cell.className="concept-square "+(((x+y)%2)?"dark":"light");
@@ -1717,6 +1739,20 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 <script>
 (function(){
  const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+ function renderChessPiece(ch){
+  const key=ch.toLowerCase(),white=ch===ch.toUpperCase();
+  const paths={
+   p:'<circle cx="50" cy="27" r="13"/><path d="M37 43h26l-5 12 13 25H29l13-25z"/><path d="M23 82h54v7H23z"/>',
+   r:'<path d="M24 13h13v13h10V13h10v13h10V13h13v29H24zM31 43h38l-5 35H36z"/><path d="M22 81h56v8H22z"/>',
+   n:'<path d="M24 81h54v8H24zM30 77c0-17 8-27 21-34-8-8-7-19 1-30 5 9 13 12 22 10-3 13-1 22 7 31 5 6 7 13 7 23z"/><circle cx="60" cy="36" r="3" fill="#6b4a2d"/>',
+   b:'<path d="M50 10c-13 9-17 19-11 30 3 6 8 9 11 12-12 8-17 17-18 28h36c-1-11-6-20-18-28 4-4 9-7 11-13 4-11 0-21-11-29z"/><path d="M23 82h54v7H23z"/><path d="M42 25l16 16" stroke="#6b4a2d" stroke-width="4"/>',
+   q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
+   k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
+  };
+  if(!paths[key])return '';
+  const fill=white?'#f7edcf':'#252a32',stroke=white?'#705a3d':'#090c11';
+  return '<svg class="engine-piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.8" stroke-linejoin="round">'+paths[key]+'</g></svg>';
+ }
  const data={
  "1":[
  ["3qk3/8/8/8/8/8/8/3RK2R","Белая ладья d1 атакует чёрного ферзя d8 по открытой вертикали. Белая ладья сама под боем, но может взять ферзя первой."],
@@ -1748,16 +1784,16 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  ["8/2r1k3/8/3N4/8/8/8/4K3","После Nd5+ возникла вилка: король под шахом, а ладья c7 атакована. Учебная задача — проверить, замечает ли поиск обе угрозы и правильно ли оценивает ответ чёрных."]
  ]
  };
- function decode(fen){return fen.split("/").flatMap(row=>{const out=[];for(const c of row){if(/[1-8]/.test(c))for(let i=0;i<+c;i++)out.push(".");else out.push(c);}return out;});}
+ function decode(fen){const out=[];const rows=fen.split("/");for(let r=0;r<rows.length;r++){for(let j=0;j<rows[r].length;j++){const c=rows[r][j];if(/[1-8]/.test(c)){for(let n=0;n<Number(c);n++)out.push(".");}else out.push(c);}}return out;}
  document.querySelectorAll(".engine-board-demo").forEach(card=>{
   const id=card.dataset.demo,items=data[id],board=card.querySelector(".engine-demo-board"),caption=card.querySelector(".engine-demo-caption"),info=card.querySelector(".engine-square-info");
   let step=0,selected=null;
   function render(){
-   const cells=decode(items[step][0]);board.replaceChildren();selected=null;
+   const cells=decode(items[step][0]);while(board.firstChild){board.removeChild(board.firstChild)};selected=null;
    cells.forEach((piece,i)=>{
     const row=Math.floor(i/8),col=i%8,square="abcdefgh"[col]+(8-row),cell=document.createElement("button");
     cell.type="button";cell.className="engine-demo-square "+(((row+col)%2)?"dark":"light");
-    if(piece!=="."){cell.textContent=glyph[piece];cell.classList.add(piece===piece.toUpperCase()?"white-piece":"black-piece");}
+    if(piece!=="."){cell.innerHTML=renderChessPiece(piece);cell.classList.add(piece===piece.toUpperCase()?"white-piece":"black-piece");}
     const coord=document.createElement("span");coord.className="coord";if(col===0)coord.textContent=8-row;else if(row===7)coord.textContent="abcdefgh"[col];cell.appendChild(coord);
     cell.setAttribute("aria-label",square+(piece==="."?", пусто":", "+(piece===piece.toUpperCase()?"белая ":"чёрная ")+({k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"}[piece.toLowerCase()])));
     cell.addEventListener("click",()=>{board.querySelectorAll(".selected").forEach(x=>x.classList.remove("selected"));if(selected===square){selected=null;info.textContent="Выбор снят.";}else{selected=square;cell.classList.add("selected");info.textContent=square+": "+(piece==="."?"пустая клетка":(piece===piece.toUpperCase()?"Белые: ":"Чёрные: ")+({k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"}[piece.toLowerCase()]));}});
@@ -1811,10 +1847,10 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   const tools=document.createElement("div");tools.className="wc-example-tools";tools.innerHTML='<button type="button" data-wc-reset>↺ Reset</button><button type="button" data-wc-side>Ход: белые</button><label><input type="checkbox" data-wc-draw> Рисовать</label>';wrap.after(tools);
   const status=document.createElement("div");status.className="wc-example-status";tools.after(status);
   function legal(from){const side=col(pieces[from]);return pseudo(pieces,from,side,rights,ep).filter(to=>!check(apply(pieces,from,to,side,ep),side));}
-  function render(){board.replaceChildren();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const s=sq(r,c),p=at(pieces,r,c),cell=document.createElement("button");cell.type="button";cell.className="wc-example-cell "+(((r+c)%2)?"dark":"light");if(p){cell.textContent=glyph[p];cell.classList.add(col(p)==="w"?"white-piece":"black-piece");}if(s===selected)cell.classList.add("selected");if(targets.includes(s))cell.classList.add(p?"capture":"target");cell.setAttribute("aria-label",s+": "+(p?(col(p)==="w"?"белый ":"чёрный ")+names[p.toLowerCase()]:"пусто"));cell.addEventListener("click",()=>clickSquare(s));board.appendChild(cell);}tools.querySelector("[data-wc-side]").textContent="Ход: "+(turn==="w"?"белые":"чёрные");const has=Object.keys(pieces).some(s=>col(pieces[s])===turn&&legal(s).length);status.textContent=(check(pieces,turn)?"Шах! ":"")+(!has?(check(pieces,turn)?"Мат.":"Пат."):"Выбери фигуру и клетку. "+(turn==="w"?"Белые":"Чёрные")+" ходят.");}
+  function render(){while(board.firstChild){board.removeChild(board.firstChild)};for(let r=0;r<8;r++)for(let c=0;c<8;c++){const s=sq(r,c),p=at(pieces,r,c),cell=document.createElement("button");cell.type="button";cell.className="wc-example-cell "+(((r+c)%2)?"dark":"light");if(p){cell.innerHTML=renderChessPiece(p);cell.classList.add(col(p)==="w"?"white-piece":"black-piece");}if(s===selected)cell.classList.add("selected");if(targets.includes(s))cell.classList.add(p?"capture":"target");cell.setAttribute("aria-label",s+": "+(p?(col(p)==="w"?"белый ":"чёрный ")+names[p.toLowerCase()]:"пусто"));cell.addEventListener("click",()=>clickSquare(s));board.appendChild(cell);}tools.querySelector("[data-wc-side]").textContent="Ход: "+(turn==="w"?"белые":"чёрные");const has=Object.keys(pieces).some(s=>col(pieces[s])===turn&&legal(s).length);status.textContent=(check(pieces,turn)?"Шах! ":"")+(!has?(check(pieces,turn)?"Мат.":"Пат."):"Выбери фигуру и клетку. "+(turn==="w"?"Белые":"Чёрные")+" ходят.");}
   function move(from,to){const p=pieces[from],side=turn,[fr,fc]=coord(from),[tr,tc]=coord(to),oldEp=ep;if(p.toLowerCase()==="k"){rights[side+"K"]=false;rights[side+"Q"]=false;}if(from==="h1"||to==="h1")rights.wK=false;if(from==="a1"||to==="a1")rights.wQ=false;if(from==="h8"||to==="h8")rights.bK=false;if(from==="a8"||to==="a8")rights.bQ=false;ep=null;if(p.toLowerCase()==="p"&&Math.abs(tr-fr)===2)ep=sq((tr+fr)/2,tc);pieces=apply(pieces,from,to,side,oldEp);last=[from,to];selected=null;targets=[];turn=side==="w"?"b":"w";render();}
   function clickSquare(s){const p=pieces[s];if(selected&&targets.includes(s)){move(selected,s);return;}if(p&&col(p)===turn){selected=s;targets=legal(s);render();return;}selected=null;targets=[];render();}
-  function load(f,clear=true){position=f;pieces=parse(f);turn="w";selected=null;targets=[];ep=null;rights={wK:true,wQ:true,bK:true,bQ:true};last=null;if(clear)draw.replaceChildren();render();}
+  function load(f,clear=true){position=f;pieces=parse(f);turn="w";selected=null;targets=[];ep=null;rights={wK:true,wQ:true,bK:true,bQ:true};last=null;if(clear)while(draw.firstChild){draw.removeChild(draw.firstChild)};render();}
   function reset(){if(isDemo){const oldReset=card.querySelector("[data-reset]");if(oldReset)oldReset.click();stage=0;}load(baseFen());if(isDemo){const cap=card.querySelector(".engine-demo-caption");if(cap)cap.textContent="Этап 1 из "+demo[card.dataset.demo].length;card.querySelectorAll("[data-step]").forEach(b=>b.disabled=b.dataset.step==="-1");} }
   tools.querySelector("[data-wc-reset]").addEventListener("click",reset);
   tools.querySelector("[data-wc-side]").addEventListener("click",()=>{turn=turn==="w"?"b":"w";selected=null;targets=[];render();});
