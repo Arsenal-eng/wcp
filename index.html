@@ -378,6 +378,29 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .engine-section details p{font-size:.8rem;line-height:1.5;color:#554d43}
 @media(max-width:600px){.engine-section{padding:12px}.engine-table{font-size:.72rem}.engine-table th,.engine-table td{padding:7px 5px}.engine-table td:first-child{white-space:normal}}
 
+
+/* Interactive boards for the seven engine examples */
+.engine-board-lab{margin-top:16px;padding:15px;background:#f5f0e5;border:1px solid #e4d7bd;border-radius:12px}
+.engine-board-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;color:#4f392a}
+.engine-board-head span{font-size:.76rem;color:#71675b;max-width:560px}
+.engine-board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.engine-board-demo{min-width:0;background:#fffdf7;border:1px solid #e4d7bd;border-radius:10px;padding:11px}
+.engine-board-demo h6{margin:0 0 8px;color:#4f392a;font-size:.84rem}
+.engine-demo-board{width:min(100%,290px);aspect-ratio:1;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:6px solid #51351f;border-radius:5px;overflow:hidden;box-shadow:0 5px 13px #24170f25}
+.engine-demo-square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;border:0;padding:0;font:clamp(17px,3.8vw,30px)/1 Georgia,serif;cursor:pointer}
+.engine-demo-square.light{background:linear-gradient(145deg,#f6e8c9,#d9bd8c)}
+.engine-demo-square.dark{background:linear-gradient(145deg,#9b7049,#68452d)}
+.engine-demo-square.white-piece{color:#fffdf1;text-shadow:0 1px 2px #49351f,1px 1px 2px #49351f}
+.engine-demo-square.black-piece{color:#20232a;text-shadow:0 1px 1px #fff5}
+.engine-demo-square.selected{outline:3px solid #e6bd4c;outline-offset:-3px;z-index:2}
+.engine-demo-square .coord{position:absolute;left:2px;top:1px;font:8px/1 sans-serif;color:#493725;opacity:.72}
+.engine-demo-controls{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:9px 0}
+.engine-demo-controls button{border:1px solid #bda77f;background:#fffaf0;color:#51351f;border-radius:6px;padding:6px 9px;font-size:.72rem;font-weight:800;cursor:pointer}
+.engine-demo-controls button:hover{background:#51351f;color:#fff8e9}
+.engine-demo-caption{min-height:48px;padding:8px;background:#f4efe4;border-radius:6px;color:#514638;font-size:.75rem;line-height:1.4}
+.engine-square-info{display:block;min-height:18px;margin-top:6px;color:#766b5d;font-size:.68rem}
+@media(max-width:540px){.engine-board-grid{grid-template-columns:1fr}.engine-demo-board{width:min(100%,330px)}}
+
 </style>
 </head>
 <body>
@@ -687,6 +710,18 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       </div>
       <div class="engine-note"><b>Главная мысль:</b> Weytzeug не ищет «самый красивый ход». Он сравнивает продолжения, проверяет ответы соперника и старается выбрать позицию, которая останется выгодной после тактических возражений.</div>
     </article>
+      <div class="engine-board-lab" aria-label="Интерактивные доски к семи примерам">
+        <div class="engine-board-head"><b>Интерактивные позиции</b><span>Переключай этапы партии кнопками под доской. Нажатие на клетку показывает фигуру и координату.</span></div>
+        <div class="engine-board-grid">
+          <div class="engine-board-demo" data-demo="1"><h6>1. Материальный баланс</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="2"><h6>2. Итальянская партия</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="3"><h6>3. Конь на форпосте</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="4"><h6>4. Тактическая вилка</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+        </div>
+      </div>
   <div class="concept-heading">
     <div><div class="kicker">Шахматная база</div><h3>Шахматные понятия и игровые стили</h3></div>
     <p>Каждый пример можно переключить между исходной позицией и ключевым моментом. Нажми на клетку, чтобы увидеть её координату и фигуру.</p>
@@ -1620,4 +1655,64 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 })();
 </script>
 
+
+<script>
+(function(){
+ const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+ const data={
+ "1":[
+ ["4k3/8/8/8/8/8/8/4K2R","Иллюстративная позиция: сравни материальные значения фигур Weytzeug. Ладья стоит 500 cp, ферзь в таблице оценки стоит 900 cp."],
+ ["4k3/8/8/8/8/8/8/3RK2R","Разница между ферзём и ладьёй — 400 cp. Это примерно четыре пешки, но тактика и безопасность короля всё равно важнее голой арифметики."]
+ ],
+ "2":[
+ ["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N5/PPPP1PPP/R1BQKBNR","После 1.e4 e5 2.Nc3 Bc5: развивается слон, но белые ещё не сыграли Nf3."],
+ ["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R","После 3.Nf3: конь атакует e5, белые готовят развитие и рокировку."],
+ ["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQK2R","Позиция после 3.Bc4 в Итальянской партии: слон нацелен на f7, а белые развили обе лёгкие фигуры."]
+ ],
+ "3":[
+ ["4k3/pp3ppp/8/8/4P3/8/PP3PPP/4K1N1","Пешка e4 занимает центр. Конь пока на g1 и не контролирует сильное центральное поле."],
+ ["4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3","Конь занял d5. Пешка e4 поддерживает его, а отсутствие пешек соперника, способных прогнать коня, делает поле устойчивым форпостом."]
+ ],
+ "4":[
+ ["r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","После 4...h6?? чёрные пытаются прогнать коня с g5. Теперь белые находят тактический ответ."],
+ ["r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R","5.Nxf7! Конь с f7 нападает на ферзя d8 и ладью h8. Слон c4 защищает коня, поэтому король не может его забрать."]
+ ],
+ "5":[
+ ["4k3/8/8/8/8/8/8/4K2R","Ход A условно оценивается как +0,8. Поиск сохраняет этот результат как текущую границу альфа."],
+ ["4k3/8/8/8/8/8/8/4K2R","В ветви B ответ соперника ограничивает результат до +0,2. Это хуже уже найденного +0,8, поэтому дальнейший перебор ветви можно отсечь."]
+ ],
+ "6":[
+ ["4k3/8/8/3p4/4P3/8/8/4K2R","Белая пешка e4 может взять чёрную пешку d5. Если остановиться сразу после взятия, оценка будет преждевременной."],
+ ["4k3/8/8/3P4/8/8/8/4K2R","После exd5 белые временно выиграли пешку. Но поиск должен проверить, нет ли немедленного ответа чёрных и продолжения размена."]
+ ],
+ "7":[
+ ["4k3/8/8/8/8/2n5/8/4K2R","Учебная позиция с конём на c3: система сохраняет такие позиции, если в партии повторяется мотив пропущенной вилки."],
+ ["4k3/8/8/8/8/3n4/8/4K2R","Пример контрольной позиции после изменения учебного задания. Кандидат должен показать улучшение не на одной диаграмме, а в тестах и матчах."]
+ ]
+ };
+ function decode(fen){return fen.split("/").flatMap(row=>{const out=[];for(const c of row){if(/[1-8]/.test(c))for(let i=0;i<+c;i++)out.push(".");else out.push(c);}return out;});}
+ document.querySelectorAll(".engine-board-demo").forEach(card=>{
+  const id=card.dataset.demo,items=data[id],board=card.querySelector(".engine-demo-board"),caption=card.querySelector(".engine-demo-caption"),info=card.querySelector(".engine-square-info");
+  let step=0,selected=null;
+  function render(){
+   const cells=decode(items[step][0]);board.replaceChildren();selected=null;
+   cells.forEach((piece,i)=>{
+    const row=Math.floor(i/8),col=i%8,square="abcdefgh"[col]+(8-row),cell=document.createElement("button");
+    cell.type="button";cell.className="engine-demo-square "+(((row+col)%2)?"dark":"light");
+    if(piece!=="."){cell.textContent=glyph[piece];cell.classList.add(piece===piece.toUpperCase()?"white-piece":"black-piece");}
+    const coord=document.createElement("span");coord.className="coord";if(col===0)coord.textContent=8-row;else if(row===7)coord.textContent="abcdefgh"[col];cell.appendChild(coord);
+    cell.setAttribute("aria-label",square+(piece==="."?", пусто":", "+(piece===piece.toUpperCase()?"белая ":"чёрная ")+({k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"}[piece.toLowerCase()])));
+    cell.addEventListener("click",()=>{board.querySelectorAll(".selected").forEach(x=>x.classList.remove("selected"));if(selected===square){selected=null;info.textContent="Выбор снят.";}else{selected=square;cell.classList.add("selected");info.textContent=square+": "+(piece==="."?"пустая клетка":(piece===piece.toUpperCase()?"Белые: ":"Чёрные: ")+({k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"}[piece.toLowerCase()]));}});
+    board.appendChild(cell);
+   });
+   caption.textContent=items[step][1]+" (Этап "+(step+1)+" из "+items.length+")";
+   card.querySelector('[data-step="-1"]').disabled=step===0;card.querySelector('[data-step="1"]').disabled=step===items.length-1;
+   info.textContent="Нажми на клетку, чтобы узнать её координату и фигуру.";
+  }
+  card.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{step=Math.max(0,Math.min(items.length-1,step+Number(b.dataset.step)));render();}));
+  card.querySelector("[data-reset]").addEventListener("click",()=>{step=0;render();});
+  render();
+ });
+})();
+</script>
 </body></html>
