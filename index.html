@@ -465,6 +465,12 @@ button,.engine-demo-controls button{touch-action:manipulation}
 .variant-board-wrap{width:100%;max-width:330px;margin-left:auto;margin-right:auto;}
 @media (pointer:coarse){.variant-square,.variant-controls button,.variant-reset{touch-action:manipulation}.variant-controls button,.variant-reset{min-height:44px;padding:10px 13px}.variant-square{user-select:none;-webkit-user-select:none}}
 @media (max-width:900px){.variant-grid{grid-template-columns:1fr}.variant-board{max-width:330px}}
+
+/* ES5 fallback renderer: deliberately independent from the modern variant scripts. */
+.variant-board.variant-es5-fallback{display:block!important;position:relative!important;overflow:hidden!important;padding:0!important;line-height:0!important;font-size:0!important;box-sizing:border-box!important;}
+.variant-board.variant-es5-fallback .variant-square{display:inline-block!important;vertical-align:top!important;position:relative!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;}
+.variant-board.variant-es5-fallback .variant-square:after{display:none!important;}
+.variant-board.variant-es5-fallback .piece-icon{display:block!important;width:88%!important;height:88%!important;margin:6%!important;position:relative!important;z-index:2!important;}
 </style>
 </head>
 <body>
@@ -1853,6 +1859,67 @@ button,.engine-demo-controls button{touch-action:manipulation}
   window.addEventListener("load",schedule);
   window.addEventListener("resize",schedule);
   window.addEventListener("orientationchange",schedule);
+})();
+</script>
+
+<script>
+/* ES5-only visual fallback for old embedded browsers and classroom panels. */
+(function(){
+ function trimBoard(board){while(board.firstChild){board.removeChild(board.firstChild);}}
+ function svgPiece(ch){
+  var key=ch.toLowerCase(),white=(ch===ch.toUpperCase()),fill=white?"#f7edcf":"#252a32",stroke=white?"#705a3d":"#090c11";
+  var shapes={
+   p:'<circle cx="50" cy="27" r="13"/><path d="M37 43h26l-5 12 13 25H29l13-25z"/><path d="M23 82h54v7H23z"/>',
+   r:'<path d="M24 13h13v13h10V13h10v13h10V13h13v29H24zM31 43h38l-5 35H36z"/><path d="M22 81h56v8H22z"/>',
+   n:'<path d="M24 81h54v8H24zM30 77c0-17 8-27 21-34-8-8-7-19 1-30 5 9 13 12 22 10-3 13-1 22 7 31 5 6 7 13 7 23z"/><circle cx="60" cy="36" r="3" fill="#6b4a2d"/>',
+   b:'<path d="M50 10c-13 9-17 19-11 30 3 6 8 9 11 12-12 8-17 17-18 28h36c-1-11-6-20-18-28 4-4 9-7 11-13 4-11 0-21-11-29z"/><path d="M23 82h54v7H23z"/>',
+   q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
+   k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
+  };
+  if(!shapes[key]){
+   shapes[key]='<path d="M50 10 76 25 76 70 50 88 24 70 24 25z"/><path d="M31 78h38v8H31z"/><path d="M35 32h30" fill="none" stroke="#9b3d2c" stroke-width="5"/>';
+  }
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("class","piece-icon");svg.setAttribute("aria-hidden","true");
+  var group=document.createElementNS("http://www.w3.org/2000/svg","g");
+  group.setAttribute("fill",fill);group.setAttribute("stroke",stroke);group.setAttribute("stroke-width","2.8");group.setAttribute("stroke-linejoin","round");
+  group.innerHTML=shapes[key];svg.appendChild(group);return svg;
+ }
+ function render(){
+  var boards=document.querySelectorAll(".variant-board"),i;
+  for(i=0;i<boards.length;i++){
+   var board=boards[i],raw=board.getAttribute("data-board")||"",rows=raw.split("/"),size=rows.length,files=0,r,c,count=0;
+   for(r=0;r<rows.length;r++){if(rows[r].length>files)files=rows[r].length;}
+   if(!files)continue;
+   var existing=board.querySelectorAll(".variant-square");
+   if(existing.length===size*files)continue;
+   trimBoard(board);board.classList.add("variant-es5-fallback");board.classList.toggle("board-7",size===7);
+   var width=board.getBoundingClientRect().width;
+   if(!width||width<80)width=size===7?280:320;
+   board.style.width=Math.round(width)+"px";board.style.height=Math.round(width)+"px";
+   for(r=0;r<size;r++){
+    for(c=0;c<files;c++){
+     var ch=rows[r].charAt(c)||".",cell=document.createElement("span");
+     cell.className="variant-square "+(((r+c)%2)?"dark":"light");
+     cell.style.width=(100/files)+"%";cell.style.height=(100/size)+"%";
+     cell.style.background=((r+c)%2)?"#805638":"#ead7ad";
+     cell.style.border="1px solid rgba(65,42,24,.25)";
+     cell.style.display="inline-block";cell.style.verticalAlign="top";cell.style.boxSizing="border-box";
+     if(ch==="*" ){cell.style.background="#d3ad45";}
+     else if(ch==="x"||ch==="!"){cell.textContent=ch;cell.style.color="#fff";cell.style.fontSize="24px";cell.style.textAlign="center";cell.style.lineHeight="1";}
+     else if(ch==="D"){cell.textContent="D";cell.style.fontSize="24px";cell.style.textAlign="center";}
+     else if(ch!=="."&&ch!==" "){cell.appendChild(svgPiece(ch));}
+     board.appendChild(cell);count++;
+    }
+   }
+   board.setAttribute("data-es5-rendered",String(count));
+  }
+ }
+ function schedule(){render();setTimeout(render,250);setTimeout(render,900);}
+ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",schedule);}
+ else{schedule();}
+ window.addEventListener("load",schedule);
+ window.addEventListener("resize",schedule);
 })();
 </script>
 </body></html>
