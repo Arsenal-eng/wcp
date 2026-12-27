@@ -259,6 +259,27 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .rank-tier .rank-step small{white-space:normal;font-size:.65rem}
 @media(max-width:760px){.rank-tier-grid,.rank-tier:nth-child(2) .rank-tier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:430px){.rank-tier-grid,.rank-tier:nth-child(2) .rank-tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Three-position evaluation demonstration */
+.eval-lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:14px;margin-top:14px;align-items:stretch}
+.eval-main{padding:16px}
+.eval-board-wrap{width:100%;display:flex;justify-content:center;padding:5px 0}
+.screen-board.eval-board{width:min(100%,390px);max-width:390px;margin:6px auto 12px}
+.eval-slider-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;margin:8px 0}
+.eval-slider{width:100%;accent-color:#e4bd59;cursor:pointer}
+.eval-stops{display:flex;justify-content:space-between;gap:5px;color:#d7dce2;font-size:10px}
+.eval-status{margin-top:12px;background:#151b22;border:1px solid #48515c;border-radius:7px;padding:11px 12px;color:#f2f4f8;font-size:13px;line-height:1.45;min-height:60px}
+.eval-meters{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.eval-meters .analysis-screen{display:flex;flex-direction:column;justify-content:center;padding:16px}
+.eval-track{height:16px;position:relative;margin:14px 2px 8px;border-radius:9px;border:1px solid #7c8792;background:linear-gradient(to right,#e9e3d6 0%,#b5b2aa 50%,#343a42 100%)}
+.eval-track-center{position:absolute;left:50%;top:-3px;height:20px;width:2px;background:#fff;opacity:.8}
+.eval-track-marker{position:absolute;left:50%;top:-6px;width:5px;height:26px;transform:translateX(-50%);border-radius:4px;background:#f2c65b;border:1px solid #fff;box-shadow:0 1px 5px #0009;transition:left .2s}
+.eval-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.eval-preset{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fffaf0;border:1px solid #e2d2ad;border-radius:8px;padding:11px 12px;color:#4f392a;cursor:pointer;font:inherit;transition:.15s}
+.eval-preset b{font-size:12px}.eval-preset small{font-size:11px;line-height:1.35;color:#70665a}
+.eval-preset.active{border:2px solid #8a623e;background:#f4e9c9;box-shadow:0 0 0 2px #8a623e20}
+.eval-preset:focus-visible{outline:3px solid #d5a83b;outline-offset:2px}
+@media(max-width:720px){.eval-lab{grid-template-columns:1fr}.eval-meters{grid-template-rows:auto auto}.eval-presets{grid-template-columns:1fr}.screen-board.eval-board{width:min(100%,390px)}}
 </style>
 </head>
 <body>
@@ -415,28 +436,42 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <article class="feature-card"><div class="feature-icon">📖</div><strong>Теоретические ходы</strong><small>Отмечает ходы из дебютной книги отдельно от обычных оценок движка. Помогает распознать известную дебютную теорию.</small></article>
   </div>
 
-  <h3 style="margin-top:28px">Шкалы оценки позиции</h3>
-  <div class="analysis-demo">
-    <article class="analysis-screen">
-      <div class="screen-top"><b>Материальное преимущество</b><span>Материал</span></div>
-      <div class="scale-readout"><b id="material-readout">Материальный баланс: 0.0</b><span id="material-description">Равный материал</span></div>
-      <input class="position-slider" id="material-slider" type="range" min="-20" max="20" step="0.1" value="0" aria-label="Материальное преимущество: от белых к чёрным">
-      <div class="bar-labels"><span>Белые +</span><span>0</span><span>Чёрные +</span></div>
-      <div class="material-values">
-        <span>♟ Пешка<br><b>1.0</b></span><span>♞ Конь<br><b>3.2</b></span><span>♝ Слон<br><b>3.35</b></span>
-        <span>♜ Ладья<br><b>5.0</b></span><span>♛ Ферзь<br><b>9.0</b></span><span>♚ Король<br><b>∞</b></span>
+  <h3 style="margin-top:28px">Как материал отличается от реального преимущества</h3>
+  <p class="muted">Ползунок переключает три учебные позиции. Сравни: количество фигур само по себе ещё не определяет, кто выигрывает.</p>
+  <div class="eval-lab">
+    <article class="analysis-screen eval-main">
+      <div class="screen-top"><b id="eval-case-title">1. Материальное и позиционное равенство</b><span>Интерактивный пример</span></div>
+      <div class="eval-board-wrap">
+        <div class="screen-board eval-board" data-fen="r3k3/8/8/8/8/8/8/R3K3" aria-label="Белые: король и ладья. Чёрные: король и ладья."></div>
       </div>
+      <div class="eval-slider-head"><b>Выбери позицию</b><span id="eval-step-label">Пример 1 из 3</span></div>
+      <input class="position-slider eval-slider" id="eval-case-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Переключение между тремя шахматными позициями">
+      <div class="eval-stops"><span>Равенство</span><span>Мат чёрных</span><span>Мат белых</span></div>
+      <div class="eval-status" id="eval-explanation">У обеих сторон король и ладья. Материальный баланс и оценка позиции равны.</div>
     </article>
-    <article class="analysis-screen">
-      <div class="screen-top"><b>Общая оценка WGE</b><span>Позиция</span></div>
-      <div class="screen-board" data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR" aria-label="Начальная шахматная позиция"></div>
-      <div class="scale-readout"><b id="position-readout">Оценка позиции: 0.0</b><span id="position-description">Равная позиция</span></div>
-      <input class="position-slider" id="position-slider" type="range" min="-10" max="10" step="0.1" value="0" aria-label="Общая оценка позиции: от преимущества белых к преимуществу чёрных">
-      <div class="bar-labels"><span>Белые лучше</span><span>0</span><span>Чёрные лучше</span></div>
-      <small style="display:block;margin-top:12px">Учитывает не только фигуры, но и безопасность короля, структуру пешек, активность фигур, тактику и позиционные планы.</small>
-    </article>
+    <div class="eval-meters">
+      <article class="analysis-screen">
+        <div class="screen-top"><b>Материальный баланс</b><span>Пешечные единицы</span></div>
+        <div class="scale-readout"><b id="eval-material-value">0.0</b><span id="eval-material-side">Равенство</span></div>
+        <div class="eval-track"><div class="eval-track-center"></div><div class="eval-track-marker" id="eval-material-marker"></div></div>
+        <div class="bar-labels"><span>Белые +</span><span>0</span><span>Чёрные +</span></div>
+        <small id="eval-material-detail">У каждой стороны по одной ладье и королю.</small>
+      </article>
+      <article class="analysis-screen">
+        <div class="screen-top"><b>Общая оценка позиции</b><span>По смыслу позиции</span></div>
+        <div class="scale-readout"><b id="eval-position-value">0.0</b><span id="eval-position-side">Равная позиция</span></div>
+        <div class="eval-track"><div class="eval-track-center"></div><div class="eval-track-marker" id="eval-position-marker"></div></div>
+        <div class="bar-labels"><span>Белые лучше</span><span>0</span><span>Чёрные лучше</span></div>
+        <small id="eval-position-detail">Ни у одной стороны нет решающего преимущества.</small>
+      </article>
+    </div>
   </div>
-  <p class="muted" style="margin-top:12px">Материальные веса Weytzeug: пешка 100 · конь 320 · слон 335 · ладья 500 · ферзь 900 cp. Король не имеет обычной материальной цены. Положение общей шкалы — оценка позиции в пешечных единицах; это не вероятность победы.</p>
+  <div class="eval-presets" id="eval-presets">
+    <button type="button" class="eval-preset active" data-case="0"><b>1 · Равенство</b><small>Король + ладья против короля + ладьи</small></button>
+    <button type="button" class="eval-preset" data-case="1"><b>2 · Мат чёрных</b><small>Три ферзя против одинокого короля</small></button>
+    <button type="button" class="eval-preset" data-case="2"><b>3 · Мат белых</b><small>Ладья против четырёх ладей и двух пешек</small></button>
+  </div>
+  <p class="muted" style="margin-top:12px">Материальные веса Weytzeug: пешка 1.0 · конь 3.2 · слон 3.35 · ладья 5.0 · ферзь 9.0. Король не имеет обычной материальной цены. Значения шкал в этих трёх примерах иллюстрируют принцип оценки, а не являются результатом реального поиска Weytzeug.</p>
 
   <h3 style="margin-top:28px">Как выглядит анализ хода</h3>
   <div class="analysis-demo">
@@ -933,20 +968,60 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 
 <script>
 (function(){
- function bindSlider(id,readoutId,descriptionId,label){
-  const slider=document.getElementById(id),readout=document.getElementById(readoutId),description=document.getElementById(descriptionId);
-  if(!slider||!readout||!description)return;
-  function update(){
-   const value=Number(slider.value),abs=Math.abs(value).toFixed(1);
-   const side=value<0?"Белые":value>0?"Чёрные":"никто";
-   readout.textContent=label+": "+(value>0?"+":"")+value.toFixed(1);
-   description.textContent=value===0?"Равный баланс":side+" имеют преимущество примерно "+abs+" "+(id==="material-slider"?"пеш. ед.":"пеш. ед.");
+ const slider=document.getElementById("eval-case-slider");
+ if(!slider)return;
+ const board=document.querySelector(".eval-board");
+ const title=document.getElementById("eval-case-title");
+ const step=document.getElementById("eval-step-label");
+ const explanation=document.getElementById("eval-explanation");
+ const materialValue=document.getElementById("eval-material-value");
+ const materialSide=document.getElementById("eval-material-side");
+ const materialDetail=document.getElementById("eval-material-detail");
+ const positionValue=document.getElementById("eval-position-value");
+ const positionSide=document.getElementById("eval-position-side");
+ const positionDetail=document.getElementById("eval-position-detail");
+ const materialMarker=document.getElementById("eval-material-marker");
+ const positionMarker=document.getElementById("eval-position-marker");
+ const presets=[...document.querySelectorAll(".eval-preset")];
+ const cases=[
+  {title:"1. Материальное и позиционное равенство",fen:"r3k3/8/8/8/8/8/8/R3K3",label:"Пример 1 из 3",explanation:"У обеих сторон король и ладья. Материальный баланс и оценка позиции равны.",material:0,materialSide:"Равенство",materialDetail:"У каждой стороны по одной ладье и королю.",position:0,positionSide:"Равная позиция",positionDetail:"Ни у одной стороны нет решающего преимущества.",aria:"У белых король и ладья. У чёрных король и ладья."},
+  {title:"2. Мат чёрных в один ход",fen:"7q/8/7q/8/8/1k6/2q5/K7",label:"Пример 2 из 3",explanation:"У чёрных три ферзя и король, у белых только король. Чёрные могут поставить мат в один ход: Qb2#. Здесь и материал, и реальное преимущество на стороне чёрных.",material:27,materialSide:"Чёрные впереди",materialDetail:"Три ферзя против одинокого короля: +27 пешечных единиц у чёрных.",position:10,positionSide:"Мат в один ход",positionDetail:"У чёрных форсированный мат в один ход.",aria:"У чёрных король и три ферзя, у белых один король. Чёрные могут поставить мат ходом ферзя на b2."},
+  {title:"3. Мат белых в один ход",fen:"6k1/5p1p/5K2/8/8/8/8/rrrrR3",label:"Пример 3 из 3",explanation:"У чёрных четыре ладьи и две пешки, но белые ходом Re8# ставят мат. Материально чёрные впереди, однако решающее преимущество и победа в позиции у белых.",material:17,materialSide:"Чёрные впереди",materialDetail:"Четыре ладьи и две пешки против одной ладьи: +17 пешечных единиц у чёрных.",position:-10,positionSide:"Мат белыми в один ход",positionDetail:"Белые выигрывают немедленно: Re8#.",aria:"У чёрных король, четыре ладьи и две пешки. У белых король и ладья. Белые ставят мат ходом ладьи на e8."}
+ ];
+ function setMarker(el,value){el.style.left=(50+Math.max(-1,Math.min(1,value/30))*48)+"%";}
+ function renderBoard(fen){
+  const pos=fen.split("/").map(row=>{const out=[];for(const ch of row){if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push(".");}else out.push(ch);}return out;});
+  board.innerHTML="";
+  const shapes={
+   K:'<path d="M45 8h10v13h13v9H55v12H45V30H32v-9h13z"/><path d="M50 43c-17 0-25 12-24 29l-5 9h58l-5-9c1-17-7-29-24-29z"/><path d="M19 82h62v8H19z"/>',
+   Q:'<path d="M20 24l13 13 17-25 17 25 13-13-5 34H25z"/><circle cx="20" cy="19" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="80" cy="19" r="5"/><path d="M29 61h42l7 18H22zM20 82h60v8H20z"/>',
+   R:'<path d="M20 12h14v14h10V12h12v14h10V12h14v31H20z"/><path d="M29 43h42l-5 36H35z"/><path d="M19 81h62v9H19z"/>',
+   P:'<circle cx="50" cy="27" r="15"/><path d="M37 43q13 7 26 0l-3 13q13 10 14 23H26q1-13 14-23z"/><path d="M19 81h62v9H19z"/>'
+  };
+  function pieceSvg(piece){
+   const white=piece===piece.toUpperCase(),key=piece.toUpperCase(),fill=white?"url(#evalIvory)":"url(#evalDark)",edge=white?"#806344":"#080c12";
+   return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="evalIvory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef2"/><stop offset=".48" stop-color="#e8d8b8"/><stop offset="1" stop-color="#a98a5e"/></linearGradient><linearGradient id="evalDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87919e"/><stop offset=".48" stop-color="#343c48"/><stop offset="1" stop-color="#10151d"/></linearGradient></defs><ellipse cx="50" cy="92" rx="30" ry="4" fill="#17120d" opacity=".28"/><g fill="'+fill+'" stroke="'+edge+'" stroke-width="2.8" stroke-linejoin="round">'+(shapes[key]||'')+'</g><path d="M29 77h42M23 86h54" stroke="'+(white?'#fff8df':'#aab0b8')+'" stroke-width="2.2" opacity=".75"/></svg>';
   }
-  slider.addEventListener("input",update);
-  update();
+  pos.forEach((row,y)=>row.forEach((piece,x)=>{
+   const cell=document.createElement("span");cell.className="screen-square "+(((x+y)%2)?"dark":"light");
+   if(piece!=="."){cell.classList.add(piece===piece.toUpperCase()?"white-piece":"black-piece");cell.innerHTML=pieceSvg(piece);}
+   board.appendChild(cell);
+  }));
  }
- bindSlider("material-slider","material-readout","material-description","Материальный баланс");
- bindSlider("position-slider","position-readout","position-description","Оценка позиции");
+ function update(){
+  const index=Number(slider.value),item=cases[index];
+  title.textContent=item.title;step.textContent=item.label;explanation.textContent=item.explanation;
+  materialValue.textContent=(item.material>0?"+":"")+item.material.toFixed(1);
+  materialSide.textContent=item.materialSide;materialDetail.textContent=item.materialDetail;
+  positionValue.textContent=item.position===0?"0.0":item.position===10?"M1":"M1";
+  positionSide.textContent=item.positionSide;positionDetail.textContent=item.positionDetail;
+  setMarker(materialMarker,item.material);setMarker(positionMarker,item.position);
+  board.setAttribute("aria-label",item.aria);renderBoard(item.fen);
+  presets.forEach((button,i)=>{button.classList.toggle("active",i===index);button.setAttribute("aria-pressed",i===index?"true":"false");});
+ }
+ slider.addEventListener("input",update);
+ presets.forEach(button=>button.addEventListener("click",()=>{slider.value=button.dataset.case;update();}));
+ update();
 })();
 </script>
 
