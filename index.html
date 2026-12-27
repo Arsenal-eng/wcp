@@ -165,6 +165,14 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .playable-tactic-board{cursor:pointer;touch-action:manipulation;user-select:none}
 .playable-tactic-board .tactic-square{aspect-ratio:1;cursor:pointer}
 .playable-tactic-board .tactic-square.selected{outline:3px solid #e6bd4c;outline-offset:-3px;z-index:2}
+.tactic-board-wrap{position:relative;width:min(100%,340px);margin:10px auto}
+.tactic-board-wrap .playable-tactic-board{width:100%;margin:0}
+.tactic-draw-layer{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;touch-action:none;overflow:visible}
+.tactic-draw-layer.enabled{pointer-events:auto;cursor:crosshair}
+.tactic-draw-layer path{fill:none;stroke:#e32626;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tactic-draw-control{display:flex;align-items:center;justify-content:center;gap:7px;margin:-2px auto 8px;font-size:.82rem;font-weight:800;color:#6e2924}
+.tactic-draw-control input{width:17px;height:17px;accent-color:#c92e2e;cursor:pointer}
+.tactic-draw-control label{cursor:pointer}
 .tactic-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:9px 0}
 .tactic-choices button,.tactic-reset{border:1px solid #bda77f;background:#fffaf0;color:#51351f;border-radius:7px;padding:8px 11px;font-weight:800;cursor:pointer}
 .tactic-choices button:hover,.tactic-choices button.active{background:#51351f;color:#fff8e9}
@@ -804,6 +812,27 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  document.querySelectorAll(".interactive-tactics .tactic-card").forEach(card=>{
   const board=card.querySelector(".playable-tactic-board"),buttons=[...card.querySelectorAll(".tactic-choices button")],result=card.querySelector(".tactic-result"),reset=card.querySelector(".tactic-reset"),initial=board.dataset.position;
   let selected=null;
+  const wrap=document.createElement("div");wrap.className="tactic-board-wrap";
+  board.parentNode.insertBefore(wrap,board);wrap.appendChild(board);
+  const draw=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  draw.setAttribute("class","tactic-draw-layer");draw.setAttribute("viewBox","0 0 1000 1000");draw.setAttribute("preserveAspectRatio","none");draw.setAttribute("aria-label","Слой для рисования красных пометок");
+  wrap.appendChild(draw);
+  const control=document.createElement("div");control.className="tactic-draw-control";
+  const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.id="draw-"+Math.random().toString(36).slice(2);
+  const label=document.createElement("label");label.htmlFor=checkbox.id;label.textContent="Рисовать";
+  control.append(checkbox,label);wrap.insertAdjacentElement("afterend",control);
+  checkbox.addEventListener("change",()=>draw.classList.toggle("enabled",checkbox.checked));
+  let stroke=null,drawing=false;
+  function point(event){const r=draw.getBoundingClientRect();return [Math.max(0,Math.min(1000,(event.clientX-r.left)/r.width*1000)),Math.max(0,Math.min(1000,(event.clientY-r.top)/r.height*1000))];}
+  draw.addEventListener("pointerdown",event=>{
+   if(!checkbox.checked)return;event.preventDefault();event.stopPropagation();drawing=true;draw.setPointerCapture(event.pointerId);
+   const [x,y]=point(event);stroke=document.createElementNS("http://www.w3.org/2000/svg","path");stroke.setAttribute("d","M"+x+" "+y);draw.appendChild(stroke);
+  });
+  draw.addEventListener("pointermove",event=>{
+   if(!drawing||!stroke)return;event.preventDefault();event.stopPropagation();const [x,y]=point(event);stroke.setAttribute("d",stroke.getAttribute("d")+" L"+x+" "+y);
+  });
+  function stopDrawing(){drawing=false;stroke=null;}
+  draw.addEventListener("pointerup",stopDrawing);draw.addEventListener("pointercancel",stopDrawing);
   function show(button){
    render(board,button.dataset.position);buttons.forEach(b=>b.classList.toggle("active",b===button));
    result.className="tactic-result "+button.dataset.class;
@@ -811,7 +840,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   }
   buttons.forEach(button=>button.addEventListener("click",()=>show(button)));
   board.addEventListener("click",event=>{const cell=event.target.closest(".tactic-square");if(!cell)return;if(selected)selected.classList.remove("selected");selected=cell;cell.classList.add("selected");});
-  reset.addEventListener("click",()=>{selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";});
+  reset.addEventListener("click",()=>{selected=null;render(board,initial);buttons.forEach(b=>b.classList.remove("active"));draw.replaceChildren();result.className="tactic-result";result.innerHTML="<b>Оценка: выбери ход</b><span>Позиция сброшена. Выбери один из вариантов.</span>";});
   reset.click();
  });
 })();
