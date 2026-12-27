@@ -703,8 +703,8 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
         <div class="engine-example">
           <span class="example-tag">Форпост и мобильность</span>
           <h5>3. Когда конь на d5 становится сильным</h5>
-          <span class="sequence">Белый конь: d5 · белая пешка: e4</span>
-          <p>Пешка e4 поддерживает коня d5. Если у соперника больше нет пешек, способных прогнать его с этого поля, конь получает устойчивый форпост.</p>
+          <span class="sequence">Белый конь: c3 → d5 · белая пешка: e4</span>
+          <p>Конь начинает на c3 и переходит на d5. Пешка e4 поддерживает его. Если у соперника больше нет пешек, способных прогнать коня с этого поля, d5 становится устойчивым форпостом.</p>
           <p>С d5 конь контролирует важные поля, атакует фигуры и не может быть легко вытеснен пешками. Это позиционная ценность, даже если материал у сторон одинаковый.</p>
           <div class="branch good">Материал не изменился, но одна фигура стала заметно активнее.</div>
         </div>
@@ -726,19 +726,19 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
           <p>Белые не выберут B вместо A. Поэтому оставшиеся ответы внутри этой ветви можно отсечь. Так альфа-бета экономит время, не меняя итог выбора при корректных границах поиска.</p>
         </div>
         <div class="engine-example">
-          <span class="example-tag">Quiescence search</span>
+          <span class="example-tag">Quiescence search · поиск до спокойной позиции</span>
           <h5>6. Почему нельзя остановиться посреди размена</h5>
-          <p>Допустим, поиск дошёл до своей обычной глубины сразу после того, как белые взяли фигуру. На этом мгновении белые выглядят выигравшими материал.</p>
-          <div class="branch">Но позиция ещё не закончилась: чёрные могут немедленно ответить взятием, а белые — продолжить размен.</div>
-          <p>Quiescence search проверяет такие тактические продолжения, прежде чем окончательно оценивать позицию. Иначе движок мог бы принять временный выигрыш за настоящий.</p>
-          <div class="branch good">Идея: сначала закончить очевидный размен, потом подводить материальный итог.</div>
+          <p>Чёрная пешка d5 защищена слоном c6. Если белые играют exd5, слон может ответить Bxd5 и вернуть пешку.</p>
+          <div class="branch">Если обычный поиск остановится сразу после exd5, он увидит временное +1 пешку и ошибочно сочтёт, что белые выиграли материал.</div>
+          <p>Quiescence search продолжает считать важные тактические взятия, пока позиция не станет достаточно спокойной для статической оценки. Здесь он должен увидеть ответ Bxd5.</p>
+          <div class="branch good">Идея: оценивать не промежуточный кадр размена, а его тактическое завершение.</div>
         </div>
         <div class="engine-example">
-          <span class="example-tag">Learning Core</span>
-          <h5>7. Как ошибка превращается в учебный материал</h5>
-          <p><b>Условный пример:</b> в нескольких партиях движок пропускает коневую вилку.</p>
-          <ol><li>Позиции с вилкой сохраняются.</li><li>Stockfish 19 помогает оценить лучший ответ.</li><li>Система отмечает повторяющийся мотив.</li><li>Кандидат с изменённым коэффициентом проходит тесты и матч против чемпиона.</li></ol>
-          <p>Если кандидат не показывает статистически подтверждённого улучшения, он не заменяет действующую версию. Именно поэтому последняя проверка кандидата закончилась решением «продолжить», а не автоматическим обновлением.</p>
+          <span class="example-tag">Контрольный тест · тактика</span>
+          <h5>7. Учебная позиция: проверяем поиск вилки</h5>
+          <p>Это не «обучение движка на лету», а контрольная задача для проверки качества поиска. В позиции белые должны заметить ход Nd5+.</p>
+          <ol><li>Движок получает позицию с конём на c3.</li><li>Он должен рассмотреть прыжок на d5.</li><li>После Nd5+ конь одновременно шахует короля e7 и атакует ладью c7.</li><li>Результат можно сравнить между версиями: лучший ход, оценку, глубину и число узлов.</li></ol>
+          <p>Если новая версия перестаёт находить эту вилку, это признак возможной регрессии. Один пример не доказывает силу движка, но помогает поймать конкретную ошибку.</p>
         </div>
       </div>
       <div class="engine-note"><b>Главная мысль:</b> Weytzeug не ищет «самый красивый ход». Он сравнивает продолжения, проверяет ответы соперника и старается выбрать позицию, которая останется выгодной после тактических возражений.</div>
@@ -750,9 +750,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
           <div class="engine-board-demo" data-demo="2"><h6>2. Итальянская партия</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
           <div class="engine-board-demo" data-demo="3"><h6>3. Конь на форпосте</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
           <div class="engine-board-demo" data-demo="4"><h6>4. Тактическая вилка</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="5"><h6>5. Отсечение ветви (alpha-beta)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
           <div class="engine-board-demo" data-demo="6"><h6>6. Размен и quiescence (поиск до спокойной позиции)</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
-          <div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
+          <div class="engine-board-demo" data-demo="7"><h6>7. Учебная позиция: проверка вилки</h6><div class="engine-demo-board"></div><div class="engine-demo-controls"><button data-step="-1">← Назад</button><button data-step="1">Далее →</button><button data-reset>Сначала</button></div><div class="engine-demo-caption" aria-live="polite"></div><small class="engine-square-info">Выбери клетку на доске.</small></div>
         </div>
       </div>
   <div class="concept-heading">
@@ -1010,7 +1010,9 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
       <div class="benchmark-row"><span>Обычный</span><div class="benchmark-track"><i style="width:73.1%"></i></div><b>11 975</b></div>
       <div class="benchmark-row"><span>Быстрый</span><div class="benchmark-track"><i style="width:100%"></i></div><b>16 387</b></div>
     </div>
-    <small>Быстрый режим показал примерно на 36,8% больше узлов в секунду. Оба прогона: 8 одинаковых позиций, глубина 4  <div class="chart-note human-engine">
+    <small>Быстрый режим показал примерно на 36,8% больше узлов в секунду. Оба прогона: 8 одинаковых позиций, глубина 4.</small>
+  </div>
+  <div class="chart-note human-engine">
     <h3>Человек и шахматный движок: два разных способа думать</h3>
     <p>Человек обычно распознаёт знакомые схемы, выбирает несколько перспективных ходов и глубже просчитывает самые важные варианты. Движок перебирает гораздо больше продолжений, оценивает позиции по численным признакам и отсекает ветви, которые уже не могут повлиять на лучший результат.</p>
     <div class="table-scroll"><table class="comparison-table">
@@ -1721,7 +1723,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  ["3k4/8/8/8/8/8/8/4K2R","После Rxd8+ Kxd8 белые отдали ладью за ферзя. Это выигрыш примерно 400 cp: ферзь стоит около 900, ладья — около 500."]
  ],
  "2":[
- ["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/8/PPPP1PPP/RNBQKBNR","После 1.e4 e5 2...Nc6: центр занят пешками, чёрный конь развит на c6."],
+ ["rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","После 1.e4 e5: пешки заняли центр, теперь белые начинают развитие."],
  ["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","После 3.Nf3: белый конь атакует e5, развивается и готовит рокировку."],
  ["r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","После 3.Bc4: слон действительно переместился с f1 на c4 и нацелен на f7. Это классическая Итальянская партия."]
  ],
@@ -1778,7 +1780,7 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  const names={k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"};
  const demo={
  "1":["3qk3/8/8/8/8/8/8/3RK2R","3k4/8/8/8/8/8/8/4K2R"],
- "2":["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/8/PPPP1PPP/RNBQKBNR","r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"],
+ "2":["rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"],
  "3":["4k3/pp3ppp/8/8/4P3/8/PP3PPP/2N1K3","4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3"],
  "4":["r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R"],
  "5":["4k3/8/8/8/8/8/8/4K2R","4k3/8/8/8/8/8/8/4K2R"],
