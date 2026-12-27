@@ -1179,6 +1179,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
   const edge=white?"#806344":"#080c12";
   return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="customMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+metal[0]+'"/><stop offset=".48" stop-color="'+metal[1]+'"/><stop offset="1" stop-color="'+metal[2]+'"/></linearGradient><linearGradient id="pieceBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+metal[0]+'"/><stop offset="1" stop-color="'+metal[2]+'"/></linearGradient></defs><ellipse cx="50" cy="91" rx="29" ry="4" fill="#17120d" opacity=".22"/><g fill="url(#customMetal)" stroke="'+edge+'" stroke-width="2.8" stroke-linejoin="round">'+shape+'</g><path d="M31 22Q50 7 68 23M27 72h46" fill="none" stroke="'+(white?"#fff9e6":"#c4ccd5")+'" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="M35 76h30M39 81h22" fill="none" stroke="'+(white?"#765a37":"#0b1119")+'" stroke-width="2" stroke-linecap="round" opacity=".72"/><path d="M24 86h52l-4 6H28z" fill="url(#pieceBase)" stroke="'+edge+'" stroke-width="2"/><path d="M28 91h44" stroke="'+(white?"#fff8df":"#aab0b8")+'" stroke-width="1.7" opacity=".8"/></svg>';
  }
+ window.variantPieceSvg=pieceSvg;
  document.querySelectorAll(".variant-board").forEach(board=>{
   const rows=(board.dataset.board||"").split("/");
   const variant=board.closest(".variant-card-v2")?.dataset.variant;
@@ -1340,7 +1341,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
      if(color!==turn)btn.disabled=true;
      if(selectedReserve===type&&color===turn)btn.style.background="#e5c76d";
      const holder=document.createElement("span");
-     holder.innerHTML=pieceSvg(ch,variant);
+     holder.innerHTML=window.variantPieceSvg(ch,variant);
      const icon=holder.firstElementChild;
      if(icon){icon.style.width="27px";icon.style.height="27px";btn.appendChild(icon);}
      else btn.textContent=ch;
@@ -1374,7 +1375,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
     else if(ch==='x'||ch==='!'){const m=document.createElement("b");m.textContent=ch==='x'?"✹":"×";m.style.cssText="position:relative;z-index:1;font-size:clamp(17px,2.4vw,27px);color:#fff8e9";cell.appendChild(m);}
     else if(ch!=='.'&&ch!=='*'&&ch!==' '){
      const holder=document.createElement("span");
-     holder.innerHTML=pieceSvg(ch,variant);
+     holder.innerHTML=window.variantPieceSvg(ch,variant);
      if(holder.firstElementChild)cell.appendChild(holder.firstElementChild);
      else cell.textContent=ch;
     }
