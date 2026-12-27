@@ -1756,6 +1756,20 @@ button,.engine-demo-controls button{touch-action:manipulation}
 (function(){
  const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
  const names={k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"};
+ function renderChessPiece(ch){
+  const key=ch.toLowerCase(),white=ch===ch.toUpperCase();
+  const paths={
+   p:'<circle cx="50" cy="27" r="13"/><path d="M37 43h26l-5 12 13 25H29l13-25z"/><path d="M23 82h54v7H23z"/>',
+   r:'<path d="M24 13h13v13h10V13h10v13h10V13h13v29H24zM31 43h38l-5 35H36z"/><path d="M22 81h56v8H22z"/>',
+   n:'<path d="M24 81h54v8H24zM30 77c0-17 8-27 21-34-8-8-7-19 1-30 5 9 13 12 22 10-3 13-1 22 7 31 5 6 7 13 7 23z"/><circle cx="60" cy="36" r="3" fill="#6b4a2d"/>',
+   b:'<path d="M50 10c-13 9-17 19-11 30 3 6 8 9 11 12-12 8-17 17-18 28h36c-1-11-6-20-18-28 4-4 9-7 11-13 4-11 0-21-11-29z"/><path d="M23 82h54v7H23z"/><path d="M42 25l16 16" stroke="#6b4a2d" stroke-width="4"/>',
+   q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
+   k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
+  };
+  if(!paths[key])return "";
+  const fill=white?"#f7edcf":"#252a32",stroke=white?"#705a3d":"#090c11";
+  return '<svg class="engine-piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.8" stroke-linejoin="round">'+paths[key]+'</g></svg>';
+ }
  const demo={
  "1":["3qk3/8/8/8/8/8/8/3RK2R","3k4/8/8/8/8/8/8/4K2R"],
  "2":["rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R"],
