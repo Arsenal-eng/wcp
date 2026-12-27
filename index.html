@@ -401,6 +401,28 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .engine-square-info{display:block;min-height:18px;margin-top:6px;color:#766b5d;font-size:.68rem}
 @media(max-width:540px){.engine-board-grid{grid-template-columns:1fr}.engine-demo-board{width:min(100%,330px)}}
 
+
+/* Unified playable example boards */
+.wc-example-wrap{position:relative;width:min(100%,390px);margin:10px auto;touch-action:manipulation}
+.wc-example-wrap>.engine-demo-board,.wc-example-wrap>.concept-board,.wc-example-wrap>.playable-tactic-board{width:100%;margin:0}
+.wc-example-draw{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;touch-action:none}
+.wc-example-draw.enabled{pointer-events:auto;cursor:crosshair}
+.wc-example-draw path{fill:none;stroke:#e32626;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.wc-example-tools{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin:8px auto 10px;font-size:.78rem;color:#5a432f}
+.wc-example-tools button{border:1px solid #bda77f;background:#fffaf0;color:#51351f;border-radius:7px;padding:7px 10px;font-weight:800;cursor:pointer}
+.wc-example-tools button.active{background:#51351f;color:#fff8e9}
+.wc-example-tools label{display:flex;align-items:center;gap:5px;font-weight:800}
+.wc-example-tools input{accent-color:#c92e2e;width:16px;height:16px}
+.wc-example-cell{display:grid;place-items:center;position:relative;min-width:0;min-height:0;border:0;padding:0;cursor:pointer;line-height:1;font-family:Georgia,serif;font-size:clamp(20px,4vw,36px);user-select:none;touch-action:manipulation}
+.wc-example-cell.light{background:linear-gradient(145deg,#f3e5c7,#d6bd91)}
+.wc-example-cell.dark{background:linear-gradient(145deg,#a77b51,#704a30)}
+.wc-example-cell.white-piece{color:#fffdf1;text-shadow:0 1px 2px #49351f,1px 1px 2px #49351f,-1px -1px 1px #49351f}
+.wc-example-cell.black-piece{color:#20232a;text-shadow:0 1px 1px #fff5}
+.wc-example-cell.selected{box-shadow:inset 0 0 0 4px #e6bd4c;z-index:2}
+.wc-example-cell.target:after{content:"";position:absolute;width:27%;aspect-ratio:1;border-radius:50%;background:#286d38b8}
+.wc-example-cell.capture{box-shadow:inset 0 0 0 4px #d16c52}
+.wc-example-status{width:min(100%,390px);margin:4px auto 0;text-align:center;font-size:.74rem;color:#62584b;min-height:18px}
+
 </style>
 </head>
 <body>
@@ -1712,6 +1734,63 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
   card.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{step=Math.max(0,Math.min(items.length-1,step+Number(b.dataset.step)));render();}));
   card.querySelector("[data-reset]").addEventListener("click",()=>{step=0;render();});
   render();
+ });
+})();
+</script>
+
+<script>
+(function(){
+ const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+ const names={k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"};
+ const demo={
+ "1":["3rk3/8/8/8/8/8/8/3QK2R","3k4/8/8/8/8/8/8/4K2R"],
+ "2":["r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N5/PPPP1PPP/R1BQKBNR","r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R","r1bqk1nr/pppp1ppp/2n5/2b1p3/4P3/2N2N2/PPPP1PPP/R1BQK2R"],
+ "3":["4k3/pp3ppp/8/8/4P3/8/PP3PPP/4K1N1","4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3"],
+ "4":["r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R"],
+ "5":["4k3/8/8/8/8/8/8/4K2R","4k3/8/8/8/8/8/8/4K2R"],
+ "6":["4k3/8/8/3p4/4P3/8/8/4K2R","4k3/8/8/3P4/8/8/8/4K2R"],
+ "7":["4k3/8/8/8/8/2n5/8/4K2R","4k3/8/8/8/8/3n4/8/4K2R"]
+ };
+ const files="abcdefgh";
+ function parse(fen){const rows=fen.split("/");if(rows.length!==8)throw Error("FEN должен содержать 8 рядов");const b={};rows.forEach((row,r)=>{let c=0;for(const x of row){if(/[1-8]/.test(x))c+=+x;else if("prnbqkPRNBQK".includes(x)){if(c>7)throw Error("Некорректный FEN");b[files[c]+(8-r)]=x;c++;}else throw Error("Символ FEN: "+x);}if(c!==8)throw Error("В ряду FEN должно быть 8 клеток");});return b;}
+ const sq=(r,c)=>files[c]+(8-r),coord=s=>[8-(+s[1]),files.indexOf(s[0])],inside=(r,c)=>r>=0&&r<8&&c>=0&&c<8,col=p=>p?(p===p.toUpperCase()?"w":"b"):null,at=(b,r,c)=>inside(r,c)?b[sq(r,c)]||"": "";
+ function attacked(b,r,c,by){for(const [s,p] of Object.entries(b)){if(col(p)!==by)continue;const [pr,pc]=coord(s),dr=r-pr,dc=c-pc,t=p.toLowerCase();if(t==="p"&&dr===(by==="w"?-1:1)&&Math.abs(dc)===1)return true;if(t==="n"&&((Math.abs(dr)===2&&Math.abs(dc)===1)||(Math.abs(dr)===1&&Math.abs(dc)===2)))return true;if(t==="k"&&Math.max(Math.abs(dr),Math.abs(dc))===1)return true;const diag=Math.abs(dr)===Math.abs(dc)&&dr!==0,straight=(dr===0)!==(dc===0);if((t==="b"&&diag)||(t==="r"&&straight)||(t==="q"&&(diag||straight))){let rr=pr+Math.sign(dr),cc=pc+Math.sign(dc),ok=true;while(rr!==r||cc!==c){if(at(b,rr,cc)){ok=false;break;}rr+=Math.sign(dr);cc+=Math.sign(dc);}if(ok)return true;}}return false;}
+ function king(b,side){return Object.keys(b).find(s=>b[s]===(side==="w"?"K":"k"));}
+ function check(b,side){const k=king(b,side);if(!k)return false;const [r,c]=coord(k);return attacked(b,r,c,side==="w"?"b":"w");}
+ function pseudo(b,from,side,rights,ep){const p=b[from],t=p.toLowerCase(),[r,c]=coord(from),out=[],add=(rr,cc)=>{if(!inside(rr,cc))return;const x=at(b,rr,cc);if(col(x)!==side&&x.toLowerCase()!=="k")out.push(sq(rr,cc));};
+ if(t==="p"){const d=side==="w"?-1:1,start=side==="w"?6:1;if(inside(r+d,c)&&!at(b,r+d,c)){out.push(sq(r+d,c));if(r===start&&!at(b,r+2*d,c))out.push(sq(r+2*d,c));}for(const dc of [-1,1])if(inside(r+d,c+dc)){const to=sq(r+d,c+dc),x=at(b,r+d,c+dc);if((x&&col(x)!==side&&x.toLowerCase()!=="k")||to===ep)out.push(to);}}
+ else if(t==="n"){for(const [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(r+dr,c+dc);}
+ else if(t==="k"){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);const row=side==="w"?7:0,home=side==="w"?"1":"8",enemy=side==="w"?"b":"w";if(from==="e"+home&&!check(b,side)){if(rights[side+"K"]&&b["h"+home]===(side==="w"?"R":"r")&&!at(b,row,5)&&!at(b,row,6)&&!attacked(b,row,5,enemy)&&!attacked(b,row,6,enemy))out.push("g"+home);if(rights[side+"Q"]&&b["a"+home]===(side==="w"?"R":"r")&&!at(b,row,1)&&!at(b,row,2)&&!at(b,row,3)&&!attacked(b,row,3,enemy)&&!attacked(b,row,2,enemy))out.push("c"+home);}}
+ else{const dirs=t==="b"?[[1,1],[1,-1],[-1,1],[-1,-1]]:t==="r"?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];for(const [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(inside(rr,cc)){const x=at(b,rr,cc);if(col(x)===side)break;if(x.toLowerCase()==="k")break;out.push(sq(rr,cc));if(x)break;rr+=dr;cc+=dc;}}}return out;}
+ function apply(b,from,to,side,ep){const n={...b},p=n[from],t=p.toLowerCase(),[fr,fc]=coord(from),[tr,tc]=coord(to);delete n[from];if(t==="p"&&to===ep)delete n[sq(tr+(side==="w"?1:-1),tc)];if(t==="k"&&Math.abs(tc-fc)===2){const rank=side==="w"?"1":"8";if(to==="g"+rank){n["f"+rank]=side==="w"?"R":"r";delete n["h"+rank];}else{n["d"+rank]=side==="w"?"R":"r";delete n["a"+rank];}}n[to]=t==="p"&&(to[1]==="8"||to[1]==="1")?(side==="w"?"Q":"q"):p;return n;}
+ function fen(b){const rows=[];for(let r=0;r<8;r++){let row="",empty=0;for(let c=0;c<8;c++){const p=at(b,r,c);if(!p)empty++;else{if(empty)row+=empty;empty=0;row+=p;}}if(empty)row+=empty;rows.push(row);}return rows.join("/");}
+ document.querySelectorAll(".engine-board-demo,.concept-card,.interactive-tactics .tactic-card").forEach((card,idx)=>{
+  const board=card.querySelector(".engine-demo-board,.concept-board,.playable-tactic-board");if(!board)return;
+  const isDemo=card.classList.contains("engine-board-demo"),isConcept=card.classList.contains("concept-card"),isTactic=card.classList.contains("tactic-card");
+  let stage=0,position="",initial="",pieces={},turn="w",selected=null,targets=[],ep=null,rights={wK:true,wQ:true,bK:true,bQ:true},last=null;
+  if(isDemo)stage=0;
+  function baseFen(){if(isDemo)return demo[card.dataset.demo][stage];if(isConcept)return stage===0?board.dataset.before:stage===1?board.dataset.after:(board.dataset.worst||board.dataset.after);return board.dataset.position;}
+  const parent=board.parentNode,wrap=document.createElement("div");wrap.className="wc-example-wrap";parent.insertBefore(wrap,board);wrap.appendChild(board);
+  const draw=document.createElementNS("http://www.w3.org/2000/svg","svg");draw.setAttribute("class","wc-example-draw");draw.setAttribute("viewBox","0 0 800 800");wrap.appendChild(draw);
+  const tools=document.createElement("div");tools.className="wc-example-tools";tools.innerHTML='<button type="button" data-wc-reset>↺ Reset</button><button type="button" data-wc-side>Ход: белые</button><label><input type="checkbox" data-wc-draw> Рисовать</label>';wrap.after(tools);
+  const status=document.createElement("div");status.className="wc-example-status";tools.after(status);
+  function legal(from){const side=col(pieces[from]);return pseudo(pieces,from,side,rights,ep).filter(to=>!check(apply(pieces,from,to,side,ep),side));}
+  function render(){board.replaceChildren();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const s=sq(r,c),p=at(pieces,r,c),cell=document.createElement("button");cell.type="button";cell.className="wc-example-cell "+(((r+c)%2)?"dark":"light");if(p){cell.textContent=glyph[p];cell.classList.add(col(p)==="w"?"white-piece":"black-piece");}if(s===selected)cell.classList.add("selected");if(targets.includes(s))cell.classList.add(p?"capture":"target");cell.setAttribute("aria-label",s+": "+(p?(col(p)==="w"?"белый ":"чёрный ")+names[p.toLowerCase()]:"пусто"));cell.addEventListener("click",()=>clickSquare(s));board.appendChild(cell);}tools.querySelector("[data-wc-side]").textContent="Ход: "+(turn==="w"?"белые":"чёрные");const has=Object.keys(pieces).some(s=>col(pieces[s])===turn&&legal(s).length);status.textContent=(check(pieces,turn)?"Шах! ":"")+(!has?(check(pieces,turn)?"Мат.":"Пат."):"Выбери фигуру и клетку. "+(turn==="w"?"Белые":"Чёрные")+" ходят.");}
+  function move(from,to){const p=pieces[from],side=turn,[fr,fc]=coord(from),[tr,tc]=coord(to),oldEp=ep;if(p.toLowerCase()==="k"){rights[side+"K"]=false;rights[side+"Q"]=false;}if(from==="h1"||to==="h1")rights.wK=false;if(from==="a1"||to==="a1")rights.wQ=false;if(from==="h8"||to==="h8")rights.bK=false;if(from==="a8"||to==="a8")rights.bQ=false;ep=null;if(p.toLowerCase()==="p"&&Math.abs(tr-fr)===2)ep=sq((tr+fr)/2,tc);pieces=apply(pieces,from,to,side,oldEp);last=[from,to];selected=null;targets=[];turn=side==="w"?"b":"w";render();}
+  function clickSquare(s){const p=pieces[s];if(selected&&targets.includes(s)){move(selected,s);return;}if(p&&col(p)===turn){selected=s;targets=legal(s);render();return;}selected=null;targets=[];render();}
+  function load(f,clear=true){position=f;pieces=parse(f);turn="w";selected=null;targets=[];ep=null;rights={wK:true,wQ:true,bK:true,bQ:true};last=null;if(clear)draw.replaceChildren();render();}
+  function reset(){if(isDemo){stage=0;const b=card.querySelector('[data-step="-1"]');if(b){/* step controls below are synchronized */}}load(baseFen());if(isDemo){const cap=card.querySelector(".engine-demo-caption");if(cap)cap.textContent="Этап 1 из "+demo[card.dataset.demo].length;card.querySelectorAll("[data-step]").forEach(b=>b.disabled=b.dataset.step==="-1");} }
+  tools.querySelector("[data-wc-reset]").addEventListener("click",reset);
+  tools.querySelector("[data-wc-side]").addEventListener("click",()=>{turn=turn==="w"?"b":"w";selected=null;targets=[];render();});
+  const toggle=tools.querySelector("[data-wc-draw]");toggle.addEventListener("change",()=>draw.classList.toggle("enabled",toggle.checked));
+  let drawing=false,path=null;function pt(e){const r=draw.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*800,y:(e.clientY-r.top)/r.height*800};}
+  draw.addEventListener("pointerdown",e=>{if(!toggle.checked)return;e.preventDefault();drawing=true;const p=pt(e);path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","M"+p.x+" "+p.y);draw.appendChild(path);draw.setPointerCapture(e.pointerId);});
+  draw.addEventListener("pointermove",e=>{if(!drawing||!path)return;const p=pt(e);path.setAttribute("d",path.getAttribute("d")+" L"+p.x+" "+p.y);});
+  draw.addEventListener("pointerup",()=>{drawing=false;path=null;});draw.addEventListener("pointercancel",()=>{drawing=false;path=null;});
+  if(isDemo){card.querySelectorAll("[data-step]").forEach(btn=>btn.addEventListener("click",()=>{stage=Math.max(0,Math.min(demo[card.dataset.demo].length-1,stage+Number(btn.dataset.step)));load(baseFen());const cap=card.querySelector(".engine-demo-caption");if(cap){const dataText={1:["Белый ферзь и чёрная ладья стоят на одной линии. Сравним их материальные значения: ферзь — 900 cp, ладья — 500 cp.","После условного размена Qxd8+ Kxd8 ферзь отдал себя за ладью. Разница стоимости — 400 cp, то есть примерно четыре пешки."],2:["После 1.e4 e5 2.Nc3 Bc5: развивается слон, но белые ещё не сыграли Nf3.","После 3.Nf3: конь атакует e5, белые готовят развитие и рокировку.","Позиция после 3.Bc4 в Итальянской партии: слон нацелен на f7, а белые развили обе лёгкие фигуры."],3:["Пешка e4 занимает центр. Конь пока на g1 и не контролирует сильное центральное поле.","Конь занял d5. Пешка e4 поддерживает его, а отсутствие пешек соперника, способных прогнать коня, делает поле устойчивым форпостом."],4:["После 4...h6?? чёрные пытаются прогнать коня с g5. Теперь белые находят тактический ответ.","5.Nxf7! Конь с f7 нападает на ферзя d8 и ладью h8. Слон c4 защищает коня, поэтому король не может его забрать."],5:["Ход A условно оценивается как +0,8. Поиск сохраняет этот результат как текущую границу альфа.","В ветви B ответ соперника ограничивает результат до +0,2. Это хуже уже найденного +0,8, поэтому дальнейший перебор ветви можно отсечь."],6:["Белая пешка e4 может взять чёрную пешку d5. Если остановиться сразу после взятия, оценка будет преждевременной.","После exd5 белые временно выиграли пешку. Но поиск должен проверить, нет ли немедленного ответа чёрных и продолжения размена."],7:["Учебная позиция с конём на c3: система сохраняет такие позиции, если в партии повторяется мотив пропущенной вилки.","Пример контрольной позиции после изменения учебного задания. Кандидат должен показать улучшение не на одной диаграмме, а в тестах и матчах."]};cap.textContent=dataText[card.dataset.demo][stage]+" (Этап "+(stage+1)+" из "+demo[card.dataset.demo].length+")";}card.querySelectorAll("[data-step]").forEach(b=>b.disabled=(b.dataset.step==="-1"?stage===0:stage===demo[card.dataset.demo].length-1));}));}
+  if(isConcept){card.querySelectorAll(".concept-state").forEach(btn=>btn.addEventListener("click",()=>{stage=btn.dataset.state==="before"?0:1;load(baseFen());}));}
+  if(isTactic){card.querySelectorAll(".tactic-choices button[data-position]").forEach(btn=>btn.addEventListener("click",()=>{load(btn.dataset.position);const result=card.querySelector(".tactic-result");if(result)result.innerHTML="<b>"+btn.dataset.grade+"</b><span>"+btn.dataset.note+"</span>";}));}
+  load(baseFen());
  });
 })();
 </script>
