@@ -1321,8 +1321,10 @@ button,.engine-demo-controls button{touch-action:manipulation}
      btn.style.cssText="border:1px solid #bda77f;border-radius:6px;background:#fffaf0;padding:3px 7px;cursor:pointer;min-width:34px;min-height:34px";
      if(color!==turn)btn.disabled=true;
      if(selectedReserve===type&&color===turn)btn.style.background="#e5c76d";
-     const svg=templates.get(ch);
-     if(svg){const holder=document.createElement("span");holder.innerHTML=svg;const icon=holder.firstElementChild;if(icon){icon.style.width="27px";icon.style.height="27px";btn.appendChild(icon);}}
+     const holder=document.createElement("span");
+     holder.innerHTML=pieceSvg(ch,variant);
+     const icon=holder.firstElementChild;
+     if(icon){icon.style.width="27px";icon.style.height="27px";btn.appendChild(icon);}
      else btn.textContent=ch;
      btn.addEventListener("click",()=>{if(color!==turn)return;selectedReserve=type;selected=null;targets=[];help.textContent="Выбрана фигура из резерва. Нажмите на свободную клетку для выставления.";render();});
      row.appendChild(btn);
@@ -1352,10 +1354,9 @@ button,.engine-demo-controls button{touch-action:manipulation}
     if(ch==='D'){const d=document.createElement("span");d.className="duck-mark";d.textContent="🦆";cell.appendChild(d);}
     else if(ch==='x'||ch==='!'){const m=document.createElement("b");m.textContent=ch==='x'?"✹":"×";m.style.cssText="position:relative;z-index:1;font-size:clamp(17px,2.4vw,27px);color:#fff8e9";cell.appendChild(m);}
     else if(ch!=='.'&&ch!=='*'&&ch!==' '){
-     const old=[...initial.flat()].includes(ch);
-     const source=[...board.querySelectorAll(".piece-icon")].find(x=>x.dataset.piece===ch);
-     const template=templates.get(ch);
-     if(template){const holder=document.createElement("span");holder.innerHTML=template;cell.appendChild(holder.firstElementChild);}
+     const holder=document.createElement("span");
+     holder.innerHTML=pieceSvg(ch,variant);
+     if(holder.firstElementChild)cell.appendChild(holder.firstElementChild);
      else cell.textContent=ch;
     }
     cell.addEventListener("click",()=>clickSquare(r,c));board.appendChild(cell);
