@@ -1876,6 +1876,18 @@ button,.engine-demo-controls button{touch-action:manipulation}
    q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
    k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
   };
+  /* Custom pieces for Author Variant 2: f=footman, t=rook, c=camel,
+     e=bishop, h=helper. Keep these distinct from the generic fallback. */
+  var author2Shapes={
+   f:'<path d="M50 10c-12 0-19 9-19 20 0 8 4 14 10 18l-5 9-12 20h52L64 57l-5-9c6-4 10-10 10-18 0-11-7-20-19-20z"/><path d="M25 81h50v8H25z"/>',
+   t:'<path d="M25 13h12v13h10V13h10v13h10V13h8v28H25z"/><path d="M31 43h38l-4 34H35z"/><path d="M22 80h56v9H22z"/>',
+   c:'<path d="M19 70c2-13 8-22 20-28l-8-12 5-18 13 14 12-10 8 12-8 16c10 8 15 16 16 26z"/><path d="M26 70h49v10H26z"/><circle cx="57" cy="31" r="3" fill="#9b3d2c"/>',
+   e:'<path d="M50 8 72 27 66 49 50 61 34 49 28 27z"/><path d="M50 17v34M38 31h24" fill="none" stroke="#8b6a43" stroke-width="4"/><path d="M29 62h42l8 18H21zM18 82h64v7H18z"/>',
+   h:'<path d="M50 10 68 20 75 40 65 54 72 76H28l7-22-10-14 7-20z"/><path d="M38 36c6-8 18-8 24 0M36 62h28" fill="none" stroke="#8b6a43" stroke-width="4"/><path d="M20 81h60v8H20z"/>'
+  };
+  if(key==="f"||key==="t"||key==="c"||key==="e"||key==="h"){
+   shapes[key]=author2Shapes[key];
+  }
   if(!shapes[key]){
    shapes[key]='<path d="M50 10 76 25 76 70 50 88 24 70 24 25z"/><path d="M31 78h38v8H31z"/><path d="M35 32h30" fill="none" stroke="#9b3d2c" stroke-width="5"/>';
   }
