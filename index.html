@@ -456,6 +456,15 @@ button,.engine-demo-controls button{touch-action:manipulation}
 .special-board{max-width:390px}
 .concept-board{max-width:410px}
 .engine-demo-board{max-width:330px}
+
+/* Legacy browser and classroom-panel fallback: flex layout avoids CSS Grid dependency. */
+.variant-board{display:flex!important;flex-wrap:wrap!important;align-content:flex-start!important;justify-content:flex-start!important;}
+.variant-board .variant-square{display:flex!important;flex:0 0 12.5%;width:12.5%;height:12.5%;box-sizing:border-box;align-items:center;justify-content:center;}
+.variant-board.board-7 .variant-square{flex-basis:14.2857%;width:14.2857%;height:14.2857%;}
+.variant-board .piece-icon,.variant-board .engine-piece-svg{display:block;width:88%;height:88%;max-width:100%;max-height:100%;}
+.variant-board-wrap{width:100%;max-width:330px;margin-left:auto;margin-right:auto;}
+@media (pointer:coarse){.variant-square,.variant-controls button,.variant-reset{touch-action:manipulation}.variant-controls button,.variant-reset{min-height:44px;padding:10px 13px}.variant-square{user-select:none;-webkit-user-select:none}}
+@media (max-width:900px){.variant-grid{grid-template-columns:1fr}.variant-board{max-width:330px}}
 </style>
 </head>
 <body>
@@ -1205,7 +1214,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
   const drawControl=document.createElement("div");drawControl.className="variant-draw-control";
   const paint=document.createElement("input");paint.type="checkbox";paint.id="variant-paint-"+Math.random().toString(36).slice(2);
   const paintLabel=document.createElement("label");paintLabel.htmlFor=paint.id;paintLabel.textContent="Рисовать";
-  drawControl.append(paint,paintLabel);wrap.insertAdjacentElement("afterend",drawControl);
+  drawControl.appendChild(paint);drawControl.appendChild(paintLabel);wrap.insertAdjacentElement("afterend",drawControl);
   paint.addEventListener("change",()=>draw.classList.toggle("enabled",paint.checked));
   let stroke=null,drawing=false;
   const drawPoint=e=>{const r=draw.getBoundingClientRect();return [Math.max(0,Math.min(1000,(e.clientX-r.left)/r.width*1000)),Math.max(0,Math.min(1000,(e.clientY-r.top)/r.height*1000))];};
@@ -1218,13 +1227,13 @@ button,.engine-demo-controls button{touch-action:manipulation}
   const all=document.createElement("button");all.textContent="Все";all.className="active";
   controls.appendChild(all);
   const resetButton=document.createElement("button");resetButton.type="button";resetButton.className="variant-reset";resetButton.textContent="↺ Reset";resetButton.addEventListener("click",reset);controls.appendChild(resetButton);
-  const pieces=[...new Set(initial.flat().filter(c=>c!=='.'&&c!==' '&&c!=='x'&&c!=='!'&&c!=='*'&&c!=='D'))];
+  const pieceList=[];for(let pr=0;pr<initial.length;pr++){for(let pc=0;pc<initial[pr].length;pc++){const pcv=initial[pr][pc];if(pcv!=='.'&&pcv!==' '&&pcv!=='x'&&pcv!=='!'&&pcv!=='*'&&pcv!=='D'&&pieceList.indexOf(pcv)<0)pieceList.push(pcv);}}const pieces=pieceList;
   const types=[...new Set(pieces.map(c=>c.toLowerCase()))];
   types.forEach(type=>{
    const btn=document.createElement("button");btn.textContent=names[type]||type.toUpperCase();
    btn.addEventListener("click",()=>showPiece(type,btn));controls.appendChild(btn);
   });
-  board.after(controls,reserveBox,help);
+  board.parentNode.insertBefore(controls,board.nextSibling);board.parentNode.insertBefore(reserveBox,controls.nextSibling);board.parentNode.insertBefore(help,reserveBox.nextSibling);
   function side(ch){return !ch||ch==='.'||ch===' '||ch==='D'||ch==='x'||ch==='!'||ch==='*'?0:(ch===ch.toUpperCase()?1:-1);}
   function inside(r,c){return r>=0&&r<size&&c>=0&&c<files;}
   function pieceMoves(r,c,onlyGeometry=true){
@@ -1333,6 +1342,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
    });
   }
   function render(){
+   board.style.display="flex";board.style.flexWrap="wrap";board.style.alignContent="flex-start";
    if(variant==="duck"){
     let kept=false;
     for(let rr=0;rr<size;rr++)for(let cc=0;cc<files;cc++)if(state[rr][cc]==='D'){
@@ -1363,8 +1373,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
    }
    renderReserve();
   }
-  const templates=new Map();
-  [...board.querySelectorAll(".variant-square")].forEach((el,i)=>{const ch=initial[Math.floor(i/files)][i%files];if(ch!=='.'&&ch!=='*'&&ch!=='x'&&ch!=='!'&&ch!=='D'&&!templates.has(ch)){const svg=el.querySelector("svg");if(svg)templates.set(ch,svg.outerHTML);}});
+
   function clickSquare(r,c){
    if(inspect)return;
    const ch=state[r][c],color=side(ch);
