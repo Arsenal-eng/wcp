@@ -610,10 +610,10 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <article class="concept-card" data-concept="attack">
       <div class="concept-card-top"><span class="concept-number">07</span><span class="concept-kind">Игровой стиль</span></div>
       <h4>Атакующая игра: атака «Жареная печень»</h4>
-      <p>После 4.Ng5 белые угрожают Nxf7+: конь с шахом нападает одновременно на ферзя d8 и ладью h8. Чёрные могут немедленно ударить по центру ходом 4...d5.</p>
-      <div class="concept-board" data-before="r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R" data-after="r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R" data-before-label="После 4.Ng5: угроза вилки Nxf7+" data-after-label="4...d5 — контрудар по центру"></div>
-      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Угроза Nxf7+</button><button type="button" class="concept-state" data-state="after">Ответ чёрных</button></div>
-      <div class="concept-explain">PGN: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7. Позиция на первой доске — после 4.Ng5, ровно как в FEN. Ход 4...d5 — типичный ответ чёрных: он атакует слона c4 и не позволяет белым безнаказанно провести вилку. В продолжении после 5.exd5 Nxd5 белые снова получают возможность Nxf7.</div>
+      <p>После 4.Ng5 белые угрожают вилкой Nxf7, нападая на ферзя d8 и ладью h8. Чёрным важно не отвлекаться на погоню за конём: 4...d5! — контрудар по центру. А вот 4...h6?? — грубая ошибка.</p>
+      <div class="concept-board" data-before="r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R" data-after="r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R" data-worst="r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R" data-before-label="После 4.Ng5: белые угрожают вилкой" data-after-label="4...d5! — правильный контрудар" data-worst-label="4...h6?? — чёрные гонят коня, но получают вилку"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Исходная позиция</button><button type="button" class="concept-state" data-state="after">4...d5! — защита</button><button type="button" class="concept-state" data-state="worst">4...h6?? — ошибка</button></div>
+      <div class="concept-explain">PGN: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5. Если чёрные играют 4...h6??, белые не обязаны отводить коня: 5.Nxf7! — конь с f7 одновременно нападает на ферзя d8 и ладью h8. Конь защищён слоном c4, поэтому король e8 не может его забрать. Вариант 4...d5! гораздо сильнее: он атакует слона c4 и создаёт контригру в центре.</div>
       <small>Дебютный вариант: <a href="https://en.wikipedia.org/wiki/Fried_Liver_Attack" target="_blank" rel="noopener">Fried Liver Attack · история и основные варианты</a></small>
       <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
     </article>
@@ -1400,12 +1400,14 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
    board.setAttribute("aria-label",active==="before"?board.dataset.beforeLabel:board.dataset.afterLabel);
   }
   function setState(state){
-   active=state;render(state==="before"?before:after);
+   active=state;
+   const fen=state==="before"?before:state==="after"?after:board.dataset.worst;
+   render(fen);
    controls.forEach(button=>{
     const on=button.dataset.state===state;
     button.classList.toggle("active",on);button.setAttribute("aria-pressed",on?"true":"false");
    });
-   selection.textContent=state==="before"?board.dataset.beforeLabel:board.dataset.afterLabel;
+   selection.textContent=state==="before"?board.dataset.beforeLabel:state==="after"?board.dataset.afterLabel:board.dataset.worstLabel;
   }
   controls.forEach(button=>button.addEventListener("click",()=>setState(button.dataset.state)));
   try{setState("before");}
