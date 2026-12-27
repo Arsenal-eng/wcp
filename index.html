@@ -297,6 +297,34 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 .history-chart{overflow:visible}
 .history-chart .tick-label{font-size:13px}
 .history-chart .history-dot{r:5.5}
+
+/* Interactive chess concepts */
+.concept-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:30px 0 14px}
+.concept-heading h3{margin:0}.concept-heading p{max-width:510px;margin:0;color:var(--gray);font-size:.88rem}
+.concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.concept-card{min-width:0;padding:16px;background:#fffdf7;border:1px solid #e4d8bd;border-radius:13px;box-shadow:0 4px 14px #392a1710}
+.concept-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.concept-number{font-size:.72rem;font-weight:900;letter-spacing:.08em;color:#8a6746}
+.concept-kind{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#6b563d;background:#f2e7ca;border:1px solid #e6d6ad;border-radius:20px;padding:4px 8px}
+.concept-card h4{font-size:1.16rem;color:var(--dark);margin:0 0 6px}
+.concept-card>p{min-height:74px;font-size:.86rem;line-height:1.48;color:#514b42;margin:0 0 10px}
+.concept-board{width:min(100%,410px);aspect-ratio:1;margin:10px auto 9px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));border:7px solid #49301f;border-radius:6px;overflow:hidden;background:#49301f;box-shadow:0 7px 18px #0003,inset 0 0 0 2px #c59b61}
+.concept-square{position:relative;display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:0;cursor:pointer;touch-action:manipulation}
+.concept-square.light{background:linear-gradient(145deg,#f3e5c7,#d6bd91)}
+.concept-square.dark{background:linear-gradient(145deg,#a77b51,#704a30)}
+.concept-square .piece-icon{width:94%;height:94%;filter:drop-shadow(0 2px 2px #0008);pointer-events:none}
+.concept-square.selected{outline:3px solid #e6bd4c;outline-offset:-3px;z-index:2}
+.concept-square .coord{position:absolute;z-index:2;left:2px;top:1px;font:700 clamp(7px,1vw,10px)/1 sans-serif;color:#49301f;opacity:.72;pointer-events:none}
+.concept-square.dark .coord{color:#fff3dd}
+.concept-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+.concept-state{border:1px solid #bda77f;background:#fffaf0;color:#51351f;border-radius:7px;padding:8px 12px;font-weight:800;font-size:.78rem;cursor:pointer}
+.concept-state:hover,.concept-state.active{background:#51351f;color:#fff8e9;border-color:#51351f}
+.concept-state:focus-visible,.concept-square:focus-visible{outline:3px solid #d5a83b;outline-offset:2px}
+.concept-explain{min-height:72px;background:#f4efe4;border:1px solid #e5dac4;border-radius:8px;padding:10px 11px;color:#433526;font-size:.8rem;line-height:1.45}
+.concept-selection{margin-top:7px;min-height:18px;text-align:center;color:#81786c;font-size:.72rem}
+.concept-footnote{margin-top:15px;padding:12px 14px;border-left:4px solid var(--brown);background:#f4efe4;border-radius:5px;color:#514b42;font-size:.84rem}
+@media(max-width:720px){.concept-grid{grid-template-columns:1fr}.concept-card>p{min-height:0}.concept-board{width:min(100%,430px)}}
+
 </style>
 </head>
 <body>
@@ -444,6 +472,95 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
     <div class="node"><b>Оценка</b><small>Сравнение позиций</small></div><div class="arrow">→</div>
     <div class="node primary"><b>Лучший ход</b><small>Выбор решения</small></div>
   </div>
+
+
+  <div class="concept-heading">
+    <div><div class="kicker">Шахматная база</div><h3>Шахматные понятия и игровые стили</h3></div>
+    <p>Каждый пример можно переключить между исходной позицией и ключевым моментом. Нажми на клетку, чтобы увидеть её координату и фигуру.</p>
+  </div>
+  <div class="concept-grid">
+    <article class="concept-card" data-concept="fork">
+      <div class="concept-card-top"><span class="concept-number">01</span><span class="concept-kind">Тактика</span></div>
+      <h4>Вилка</h4>
+      <p>Одна фигура одновременно атакует две или более цели. Сопернику часто приходится спасать только одну из них. Особенно часто вилки ставят кони.</p>
+      <div class="concept-board" data-before="6k1/2q1r3/8/8/5N2/8/8/4K3" data-after="6k1/2q1r3/8/3N4/8/8/8/4K3" data-before-label="До: конь на f4" data-after-label="После: Nd5 — двойная атака"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Nd5</button></div>
+      <div class="concept-explain">Конь с d5 одновременно нападает на ферзя c7 и ладью e7. Чёрным трудно сохранить обе фигуры.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="pin">
+      <div class="concept-card-top"><span class="concept-number">02</span><span class="concept-kind">Тактика</span></div>
+      <h4>Связка</h4>
+      <p>Фигура не может или не должна отходить, потому что за ней стоит более ценная цель. При абсолютной связке отход запрещён правилами: он откроет шах королю.</p>
+      <div class="concept-board" data-before="4k3/8/2n5/8/2B5/8/8/4K3" data-after="4k3/8/2n5/1B6/8/8/8/4K3" data-before-label="До: слон на c4" data-after-label="После Bb5 — связка коня"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Bb5</button></div>
+      <div class="concept-explain">Слон b5 прижимает коня c6 к королю e8. Если конь уйдёт, слон откроет линию на короля и объявит шах.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="discovered">
+      <div class="concept-card-top"><span class="concept-number">03</span><span class="concept-kind">Тактика</span></div>
+      <h4>Вскрытый шах</h4>
+      <p>Шах объявляет одна фигура, когда другая уходит с её линии атаки. Уходящая фигура при этом может создать ещё одну угрозу.</p>
+      <div class="concept-board" data-before="4k3/8/8/8/8/8/4B3/4R1K1" data-after="4k3/8/8/8/6B1/8/8/4R1K1" data-before-label="До: слон закрывает ладью" data-after-label="После Bg4 — ладья открыла шах"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До хода</button><button type="button" class="concept-state" data-state="after">После Bg4</button></div>
+      <div class="concept-explain">Слон уходит с e2 на g4, освобождая вертикаль e1–e8. Ладья e1 теперь шахует короля e8. Это вскрытый шах.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="gambit">
+      <div class="concept-card-top"><span class="concept-number">04</span><span class="concept-kind">Дебют</span></div>
+      <h4>Гамбит</h4>
+      <p>Добровольная отдача материала, чаще пешки, ради других преимуществ: быстрого развития, контроля центра, открытых линий или атаки. Гамбит не обязательно объективно выгоден.</p>
+      <div class="concept-board" data-before="rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR" data-after="rnbqkbnr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RNBQKBNR" data-before-label="Королевский гамбит: 2.f4" data-after-label="2...exf4 — чёрные приняли пешку"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До принятия</button><button type="button" class="concept-state" data-state="after">После exf4</button></div>
+      <div class="concept-explain">Белые предлагают пешку f4 в Королевском гамбите. Если чёрные берут её, белые рассчитывают получить развитие и активную игру в центре и на королевском фланге.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="closed">
+      <div class="concept-card-top"><span class="concept-number">05</span><span class="concept-kind">Тип позиции</span></div>
+      <h4>Закрытая позиция</h4>
+      <p>Центр заблокирован пешками, открытых линий мало. Фигурам сложнее быстро проникнуть к королю соперника, поэтому важны манёвры, перегруппировка и пешечные прорывы.</p>
+      <div class="concept-board" data-before="4k3/8/2n1pn2/3pP3/3P4/2N2N2/8/4K3" data-after="4k3/8/2n2n2/8/8/2N2N2/8/4K3" data-before-label="Пешечный центр заблокирован" data-after-label="После размена центральных пешек"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Закрытый центр</button><button type="button" class="concept-state" data-state="after">После размена</button></div>
+      <div class="concept-explain">Пешки d4–d5 и e5–e6 блокируют друг друга. После размена центральных пешек пространство открывается, и дальнобойные фигуры получают больше линий.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="open">
+      <div class="concept-card-top"><span class="concept-number">06</span><span class="concept-kind">Тип позиции</span></div>
+      <h4>Открытая позиция</h4>
+      <p>На доске много свободных линий и диагоналей, часто после размена центральных пешек. Ладьи, слоны и ферзи получают простор для дальних атак.</p>
+      <div class="concept-board" data-before="4r1k1/8/8/4p3/4P3/8/8/4R1K1" data-after="4r1k1/8/8/8/8/8/8/4R1K1" data-before-label="Пешки закрывают вертикаль e" data-after-label="Пешки разменяны — линия открыта"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Закрытая линия</button><button type="button" class="concept-state" data-state="after">Открытая линия</button></div>
+      <div class="concept-explain">После исчезновения пешек e4 и e5 ладьи получают открытую вертикаль e и могут атаковать друг друга через всю доску.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="attack">
+      <div class="concept-card-top"><span class="concept-number">07</span><span class="concept-kind">Игровой стиль</span></div>
+      <h4>Атакующая игра</h4>
+      <p>Игрок стремится захватить инициативу: развивает фигуры с темпом, создаёт угрозы, открывает линии и направляет силы на короля соперника. Это не означает жертвовать фигуры без расчёта.</p>
+      <div class="concept-board" data-before="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR" data-after="r1bqkbnr/pppp1Qpp/2n5/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR" data-before-label="Ферзь и слон нацелены на f7" data-after-label="Qxf7# — детский мат"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">Подготовка атаки</button><button type="button" class="concept-state" data-state="after">Завершение</button></div>
+      <div class="concept-explain">Ферзь h5 и слон c4 совместно давят на слабое поле f7. В показанном примере белые завершают атаку ходом Qxf7# — детским матом.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+
+    <article class="concept-card" data-concept="defense">
+      <div class="concept-card-top"><span class="concept-number">08</span><span class="concept-kind">Игровой стиль</span></div>
+      <h4>Оборонительная игра</h4>
+      <p>Игрок прежде всего нейтрализует угрозы: укрепляет слабые поля, перекрывает линии атаки, защищает короля и ищет момент для контратаки. Защита не равна пассивному ожиданию.</p>
+      <div class="concept-board" data-before="r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR" data-after="r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR" data-before-label="Белые угрожают полю f7" data-after-label="...g6 — перекрытие диагонали"></div>
+      <div class="concept-controls"><button type="button" class="concept-state active" data-state="before">До защиты</button><button type="button" class="concept-state" data-state="after">После ...g6</button></div>
+      <div class="concept-explain">Ход ...g6 закрывает диагональ ферзя h5 к f7 и одновременно нападает на ферзя. Это пример конкретного защитного ресурса, а не универсальный рецепт.</div>
+      <div class="concept-selection" aria-live="polite">Нажми на клетку доски.</div>
+    </article>
+  </div>
+  <p class="concept-footnote">Важно: атакующая и оборонительная игра — не отдельные правила шахмат. Это способы вести партию. Сильный игрок умеет переходить от защиты к контратаке и обратно.</p>
+
 
   <h3 style="margin-top:26px">Инструменты анализа</h3>
   <div class="feature-grid">
@@ -1185,4 +1302,79 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
  boards.forEach(setup);
 })();
 </script>>
+
+<script>
+(function(){
+ const shapes={
+  p:'<circle cx="50" cy="27" r="13"/><path d="M37 43Q50 49 63 43L59 57Q72 67 73 79H27Q28 67 41 57z"/><path d="M22 82h56v8H22z"/>',
+  r:'<path d="M23 13h13v13h9V13h10v13h9V13h13v29H23z"/><path d="M31 43h38l-5 35H36z"/><path d="M22 81h56v9H22z"/>',
+  n:'<path d="M25 81h52v9H25zM30 77q-1-20 18-34-12-14 1-30 5 13 22 13-4 17 7 28 8 9 5 23z"/><path d="M49 32q8-8 17-2l-5 8-12-1z"/><circle cx="62" cy="29" r="2.5" fill="#6c4528"/>',
+  b:'<path d="M50 10Q25 27 43 48Q28 62 29 79h42q-1-17-16-31Q73 28 50 10z"/><path d="M42 25l16 16" stroke="#8c704e" stroke-width="4"/><path d="M22 82h56v8H22z"/>',
+  q:'<path d="M20 24l13 13 17-25 17 25 13-13-5 34H25z"/><circle cx="20" cy="19" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="80" cy="19" r="5"/><path d="M29 61h42l7 18H22zM20 82h60v8H20z"/>',
+  k:'<path d="M45 8h10v12h12v9H55v11H45V29H33v-9h12z"/><path d="M50 42q-23 0-22 25l-6 12h56l-6-12q1-25-22-25z"/><path d="M20 82h60v8H20z"/>'
+ };
+ const files="abcdefgh", names={k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"};
+ function pieceSvg(piece,uid){
+  const white=piece===piece.toUpperCase(),key=piece.toLowerCase(),fill=white?"url(#"+uid+"w)":"url(#"+uid+"b)",edge=white?"#806344":"#080c12";
+  return '<svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+uid+'w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef2"/><stop offset=".48" stop-color="#e8d8b8"/><stop offset="1" stop-color="#a98a5e"/></linearGradient><linearGradient id="'+uid+'b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87919e"/><stop offset=".48" stop-color="#343c48"/><stop offset="1" stop-color="#10151d"/></linearGradient></defs><ellipse cx="50" cy="92" rx="30" ry="4" fill="#17120d" opacity=".25"/><g fill="'+fill+'" stroke="'+edge+'" stroke-width="2.8" stroke-linejoin="round">'+shapes[key]+'</g><path d="M29 77h42M23 86h54" stroke="'+(white?"#fff8df":"#aab0b8")+'" stroke-width="2.2" opacity=".75"/></svg>';
+ }
+ function decode(fen){
+  const rows=fen.split("/");
+  if(rows.length!==8)throw new Error("FEN должен содержать 8 рядов");
+  return rows.map(row=>{
+   const out=[];
+   for(const ch of row){
+    if(/[1-8]/.test(ch)){for(let i=0;i<Number(ch);i++)out.push(".");}
+    else if("prnbqkPRNBQK".includes(ch))out.push(ch);
+    else throw new Error("Неизвестный символ FEN: "+ch);
+   }
+   if(out.length!==8)throw new Error("В ряду FEN должно быть 8 клеток");
+   return out;
+  });
+ }
+ document.querySelectorAll(".concept-card").forEach((card,cardIndex)=>{
+  const board=card.querySelector(".concept-board"),selection=card.querySelector(".concept-selection");
+  const controls=[...card.querySelectorAll(".concept-state")];
+  const before=board.dataset.before,after=board.dataset.after;
+  let active="before",selected=null;
+  function render(fen){
+   const rows=decode(fen);board.replaceChildren();selected=null;
+   rows.forEach((row,y)=>row.forEach((piece,x)=>{
+    const square=files[x]+(8-y),cell=document.createElement("button");
+    cell.type="button";cell.className="concept-square "+(((x+y)%2)?"dark":"light");
+    cell.dataset.square=square;
+    const rank=document.createElement("span");rank.className="coord";
+    if(x===0)rank.textContent=8-y;
+    else if(y===7)rank.textContent=files[x];
+    cell.appendChild(rank);
+    if(piece!=="."){
+     cell.classList.add(piece===piece.toUpperCase()?"white-piece":"black-piece");
+     cell.insertAdjacentHTML("beforeend",pieceSvg(piece,"concept-"+cardIndex+"-"+square));
+    }
+    const color=piece==="."?"пустая клетка":(piece===piece.toUpperCase()?"белый ":"чёрный ")+names[piece.toLowerCase()];
+    cell.setAttribute("aria-label",square+": "+color);
+    cell.addEventListener("click",()=>{
+     board.querySelectorAll(".concept-square.selected").forEach(el=>el.classList.remove("selected"));
+     if(selected===square){selected=null;selection.textContent="Выбор снят. Нажми на другую клетку.";}
+     else{selected=square;cell.classList.add("selected");selection.textContent=square+": "+color+"."; }
+    });
+    board.appendChild(cell);
+   }));
+   board.setAttribute("aria-label",active==="before"?board.dataset.beforeLabel:board.dataset.afterLabel);
+  }
+  function setState(state){
+   active=state;render(state==="before"?before:after);
+   controls.forEach(button=>{
+    const on=button.dataset.state===state;
+    button.classList.toggle("active",on);button.setAttribute("aria-pressed",on?"true":"false");
+   });
+   selection.textContent=state==="before"?board.dataset.beforeLabel:board.dataset.afterLabel;
+  }
+  controls.forEach(button=>button.addEventListener("click",()=>setState(button.dataset.state)));
+  try{setState("before");}
+  catch(error){board.textContent="Не удалось загрузить позицию: "+error.message;}
+ });
+})();
+</script>
+
 </body></html>
