@@ -445,6 +445,10 @@ button,.engine-demo-controls button{touch-action:manipulation}
 
 /* Square-board fallback for older Android TV browsers */
 .screen-board,.variant-board,.tactic-board,.special-board,.concept-board,.engine-demo-board,.playable-tactic-board{width:100%;height:auto;box-sizing:border-box}
+/* Explicit tracks prevent legacy WebViews from creating implicit, uneven rows. */
+.screen-board,.variant-board,.tactic-board,.special-board,.concept-board,.engine-demo-board,.playable-tactic-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(0,1fr);align-content:stretch;justify-content:stretch;min-width:0;min-height:0}
+.variant-board.board-7{grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}
+.engine-demo-square,.wc-example-cell,.variant-square{box-sizing:border-box;min-width:0;min-height:0;overflow:hidden}
 .screen-board{max-width:310px}
 .variant-board{max-width:330px}
 .variant-board.board-7{max-width:300px}
@@ -1746,79 +1750,7 @@ button,.engine-demo-controls button{touch-action:manipulation}
 </script>
 
 
-<script>
-(function(){
- const glyph={K:"♔",Q:"♕",R:"♖",B:"♗",N:"♘",P:"♙",k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
- function renderChessPiece(ch){
-  const key=ch.toLowerCase(),white=ch===ch.toUpperCase();
-  const paths={
-   p:'<circle cx="50" cy="27" r="13"/><path d="M37 43h26l-5 12 13 25H29l13-25z"/><path d="M23 82h54v7H23z"/>',
-   r:'<path d="M24 13h13v13h10V13h10v13h10V13h13v29H24zM31 43h38l-5 35H36z"/><path d="M22 81h56v8H22z"/>',
-   n:'<path d="M24 81h54v8H24zM30 77c0-17 8-27 21-34-8-8-7-19 1-30 5 9 13 12 22 10-3 13-1 22 7 31 5 6 7 13 7 23z"/><circle cx="60" cy="36" r="3" fill="#6b4a2d"/>',
-   b:'<path d="M50 10c-13 9-17 19-11 30 3 6 8 9 11 12-12 8-17 17-18 28h36c-1-11-6-20-18-28 4-4 9-7 11-13 4-11 0-21-11-29z"/><path d="M23 82h54v7H23z"/><path d="M42 25l16 16" stroke="#6b4a2d" stroke-width="4"/>',
-   q:'<path d="M50 18 31 37 19 23l4 34h54l4-34-12 14z"/><circle cx="19" cy="19" r="5"/><circle cx="50" cy="12" r="5"/><circle cx="81" cy="19" r="5"/><path d="M28 61h44l5 17H23zM20 81h60v8H20z"/>',
-   k:'<path d="M45 8h10v12h12v9H55v10h-10V29H33v-9h12z"/><path d="M50 40c-15 0-22 11-20 23l-7 15h54l-7-15c2-12-5-23-20-23z"/><path d="M20 81h60v8H20z"/>'
-  };
-  if(!paths[key])return '';
-  const fill=white?'#f7edcf':'#252a32',stroke=white?'#705a3d':'#090c11';
-  return '<svg class="engine-piece-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.8" stroke-linejoin="round">'+paths[key]+'</g></svg>';
- }
- const data={
- "1":[
- ["3qk3/8/8/8/8/8/8/3RK2R","Белая ладья d1 атакует чёрного ферзя d8 по открытой вертикали. Белая ладья сама под боем, но может взять ферзя первой."],
- ["3k4/8/8/8/8/8/8/4K2R","После Rxd8+ Kxd8 белые отдали ладью за ферзя. Это выигрыш примерно 400 cp: ферзь стоит около 900, ладья — около 500."]
- ],
- "2":[
- ["rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","После 1.e4 e5: пешки заняли центр, теперь белые начинают развитие."],
- ["r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","После 2.Nf3 Nc6: белый конь атакует e5, а чёрный конь развился на c6."],
- ["r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","После 3.Bc4: слон действительно переместился с f1 на c4 и нацелен на f7. Это классическая Итальянская партия."]
- ],
- "3":[
- ["4k3/pp3ppp/8/8/4P3/8/PP3PPP/2N1K3","Исходная позиция: белый конь уже стоит на c3, а пешка e4 контролирует поле d5."],
- ["4k3/pp3ppp/8/3N4/4P3/8/PP3PPP/4K3","Конь занял d5. Пешка e4 поддерживает его, а отсутствие пешек соперника, способных прогнать коня, делает поле устойчивым форпостом."]
- ],
- "4":[
- ["r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","После 4...h6?? чёрные пытаются прогнать коня с g5. Теперь белые находят тактический ответ."],
- ["r1bqkb1r/pppp1Np1/2n2n1p/4p3/2B1P3/8/PPPP1PPP/RNBQK2R","5.Nxf7! Конь с f7 нападает на ферзя d8 и ладью h8. Слон c4 защищает коня, поэтому король не может его забрать."]
- ],
- "5":[
- ["4k3/8/8/8/8/8/8/4K2R","Схематичная позиция для объяснения алгоритма: после хода A движок получил оценку +0,8. Это текущая граница alpha — лучший гарантированный результат для выбирающей стороны."],
- ["4k3/8/8/8/8/8/8/4K2R","В ветви B ответ соперника ограничивает результат сверху значением +0,2. Так как beta ≤ alpha (0,2 ≤ 0,8), alpha-beta может отсечь остаток ветви: он уже не улучшит выбор. Доска здесь условная, главное — дерево поиска."]
- ],
- "6":[
- ["4k3/8/2b5/3p4/4P3/8/8/4K3","Чёрная пешка d5 защищена слоном c6. Белые могут сыграть exd5, но это не бесплатная пешка: слон способен немедленно вернуть её."],
- ["4k3/8/2b5/3P4/8/8/8/4K3","После exd5 чёрные отвечают Bxd5. Quiescence Search продолжает тактический расчёт взятий, чтобы движок не остановился на промежуточной выгоде белых."]
- ],
- "7":[
- ["8/2r1k3/8/8/8/2N5/8/4K3","Учебная тактическая позиция: белые ходят. Конь c3 может прыгнуть на d5 с шахом королю e7 и одновременно напасть на ладью c7."],
- ["8/2r1k3/8/3N4/8/8/8/4K3","После Nd5+ возникла вилка: король под шахом, а ладья c7 атакована. Учебная задача — проверить, замечает ли поиск обе угрозы и правильно ли оценивает ответ чёрных."]
- ]
- };
- function decode(fen){const out=[];const rows=fen.split("/");for(let r=0;r<rows.length;r++){for(let j=0;j<rows[r].length;j++){const c=rows[r][j];if(/[1-8]/.test(c)){for(let n=0;n<Number(c);n++)out.push(".");}else out.push(c);}}return out;}
- document.querySelectorAll(".engine-board-demo").forEach(card=>{
-  const id=card.dataset.demo,items=data[id],board=card.querySelector(".engine-demo-board"),caption=card.querySelector(".engine-demo-caption"),info=card.querySelector(".engine-square-info");
-  let step=0,selected=null;
-  function render(){
-   const cells=decode(items[step][0]);while(board.firstChild){board.removeChild(board.firstChild)};selected=null;
-   cells.forEach((piece,i)=>{
-    const row=Math.floor(i/8),col=i%8,square="abcdefgh"[col]+(8-row),cell=document.createElement("button");
-    cell.type="button";cell.className="engine-demo-square "+(((row+col)%2)?"dark":"light");
-    if(piece!=="."){cell.innerHTML=renderChessPiece(piece);cell.classList.add(piece===piece.toUpperCase()?"white-piece":"black-piece");}
-    const coord=document.createElement("span");coord.className="coord";if(col===0)coord.textContent=8-row;else if(row===7)coord.textContent="abcdefgh"[col];cell.appendChild(coord);
-    cell.setAttribute("aria-label",square+(piece==="."?", пусто":", "+(piece===piece.toUpperCase()?"белая ":"чёрная ")+({k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"}[piece.toLowerCase()])));
-    cell.addEventListener("click",()=>{board.querySelectorAll(".selected").forEach(x=>x.classList.remove("selected"));if(selected===square){selected=null;info.textContent="Выбор снят.";}else{selected=square;cell.classList.add("selected");info.textContent=square+": "+(piece==="."?"пустая клетка":(piece===piece.toUpperCase()?"Белые: ":"Чёрные: ")+({k:"король",q:"ферзь",r:"ладья",b:"слон",n:"конь",p:"пешка"}[piece.toLowerCase()]));}});
-    board.appendChild(cell);
-   });
-   caption.textContent=items[step][1]+" (Этап "+(step+1)+" из "+items.length+")";
-   card.querySelector('[data-step="-1"]').disabled=step===0;card.querySelector('[data-step="1"]').disabled=step===items.length-1;
-   info.textContent="Нажми на клетку, чтобы узнать её координату и фигуру.";
-  }
-  card.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{step=Math.max(0,Math.min(items.length-1,step+Number(b.dataset.step)));render();}));
-  card.querySelector("[data-reset]").addEventListener("click",()=>{step=0;render();});
-  render();
- });
-})();
-</script>
+
 
 <script>
 (function(){
@@ -1877,17 +1809,20 @@ button,.engine-demo-controls button{touch-action:manipulation}
 })();
 </script>
 <script>
-/* aspect-ratio is missing in some Android TV WebViews; enforce square dimensions from rendered width. */
+/* Square sizing fallback for older Android TV WebViews. */
 (function(){
   var selectors=".screen-board,.variant-board,.tactic-board,.special-board,.concept-board,.engine-demo-board,.playable-tactic-board";
   function sizeSquareBoards(){
     var boards=document.querySelectorAll(selectors);
     for(var i=0;i<boards.length;i++){
       var board=boards[i],width=board.getBoundingClientRect().width;
-      if(width>0){board.style.height=Math.round(width)+"px";}
+      if(width>0){
+        board.style.height=Math.round(width)+"px";
+        board.style.gridTemplateRows=board.classList.contains("board-7")?"repeat(7,minmax(0,1fr))":"repeat(8,minmax(0,1fr))";
+      }
     }
   }
-  function schedule(){setTimeout(sizeSquareBoards,60);setTimeout(sizeSquareBoards,350);}
+  function schedule(){setTimeout(sizeSquareBoards,80);setTimeout(sizeSquareBoards,400);setTimeout(sizeSquareBoards,1000);}
   if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",schedule);}
   else{schedule();}
   window.addEventListener("load",schedule);
