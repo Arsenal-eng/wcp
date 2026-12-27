@@ -442,6 +442,16 @@ footer{text-align:center;color:var(--gray);font-size:.85rem;padding:10px 20px 30
 button,.engine-demo-controls button{touch-action:manipulation}
 @media(max-width:540px){.engine-demo-board{width:100%;height:auto;aspect-ratio:1;max-width:330px}}
 @media(min-width:900px){main{max-width:1180px}.engine-board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.engine-demo-board{width: min(100%,340px);height:auto;aspect-ratio:1}}
+
+/* Square-board fallback for older Android TV browsers */
+.screen-board,.variant-board,.tactic-board,.special-board,.concept-board,.engine-demo-board,.playable-tactic-board{width:100%;height:auto;box-sizing:border-box}
+.screen-board{max-width:310px}
+.variant-board{max-width:330px}
+.variant-board.board-7{max-width:300px}
+.tactic-board{max-width:340px}
+.special-board{max-width:390px}
+.concept-board{max-width:410px}
+.engine-demo-board{max-width:330px}
 </style>
 </head>
 <body>
@@ -1871,6 +1881,25 @@ button,.engine-demo-controls button{touch-action:manipulation}
   if(isTactic){card.querySelectorAll(".tactic-choices button[data-position]").forEach(btn=>btn.addEventListener("click",()=>{load(btn.dataset.position);const result=card.querySelector(".tactic-result");if(result)result.innerHTML="<b>"+btn.dataset.grade+"</b><span>"+btn.dataset.note+"</span>";}));const oldReset=card.querySelector(".tactic-reset");if(oldReset)oldReset.addEventListener("click",()=>load(baseFen()));}
   load(baseFen());
  });
+})();
+</script>
+<script>
+/* aspect-ratio is missing in some Android TV WebViews; enforce square dimensions from rendered width. */
+(function(){
+  var selectors=".screen-board,.variant-board,.tactic-board,.special-board,.concept-board,.engine-demo-board,.playable-tactic-board";
+  function sizeSquareBoards(){
+    var boards=document.querySelectorAll(selectors);
+    for(var i=0;i<boards.length;i++){
+      var board=boards[i],width=board.getBoundingClientRect().width;
+      if(width>0){board.style.height=Math.round(width)+"px";}
+    }
+  }
+  function schedule(){setTimeout(sizeSquareBoards,60);setTimeout(sizeSquareBoards,350);}
+  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",schedule);}
+  else{schedule();}
+  window.addEventListener("load",schedule);
+  window.addEventListener("resize",schedule);
+  window.addEventListener("orientationchange",schedule);
 })();
 </script>
 </body></html>
